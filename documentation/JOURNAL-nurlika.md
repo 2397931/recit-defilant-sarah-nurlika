@@ -1,12 +1,22 @@
-# INSPIRATIONS ANIMATIONS
+# Inspirations d'animations
 
-## The bear and his scarf
+- Lien FigJam : https://www.figma.com/board/cJAMEDvSo7xadUE9yLDO0g/Brainstorm-r%C3%A9cit-d%C3%A9filant?node-id=0-1&t=qq7Q7xQi75ZTjdjI-1
+
+### The bear and his scarf
 1. Lien : https://thebearandhisscarf.com/
 2. Ce que vous observez / ce qui bouge / est déclenché : Pour changer de page, le lecteur doit faire un scroll avec la souris et il y a une transition de fade out et de fade in qui se passerait. Ensuite, les éléments des pages font une animation douce comme une translation pour se placer.
 3. Ce que j'aimerais inclure dans le récit / la technique : Il y a une navigation pour les pages sur le côté de l'écran, j'aimerais inclure ça comme ça les lecteurs et lectrices seront au courant d'où ils sont rendus dans l'histoire.
 
 
-## A love story
+### A love story
 1. Lien : https://pudding.cool/2026/06/love-story/
 2. Ce que vous observez / ce qui bouge / est déclenché : Les personnages et les éléments bougent en stopmotion. Les scènes change lorsque le lecteur scroll.
 3. Ce que j'aimerais inclure dans le récit / la technique : J'aimerais inclure du stopmotion dans le récit parce que c'est un type d'animation que j'aime bien depuis longtemps.
+
+
+# Bloc 1
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc?
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+4. Quelle est ma prochaine étape concrète?
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
