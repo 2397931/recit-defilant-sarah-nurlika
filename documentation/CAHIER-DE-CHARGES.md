@@ -1,4 +1,4 @@
-# Cahier de charges : [Titre du récit]
+# Cahier de charges : Chatastrophe!
 
 **Équipe** : Nurlika Richard et Sarah Muller François
 
@@ -11,12 +11,12 @@
 ## 1. Le concept
 
 [En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
-Le récit raconte l'histoire d'un père qui souhaite faire le souper pour sa famille en suivant une recette qui s'est faite transmise de génération en génération. L'émotion 
+Le récit raconte l’histoire d’un père qui souhaite préparer le souper pour sa famille en suivant une recette transmise de génération en génération. L’objectif est de faire ressentir au public des émotions comiques et chaleureuses. Le récit s’adresse à un public qui apprécie les histoires à l’esthétique fantastique, à l’humour espiègle et à l’ambiance familiale.
 
 **En une phrase** : Un homme essaye de recréer une recette familiale pour sa famille avec précision, mais les déçoit.
 
 ## 2. Le storyboard
-
+[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
 https://www.figma.com/design/jh65LfTc3fts7s3ivYxo7I/Storyboard?node-id=2-280&t=r6ona9R7wDjEOn24-1
 
 ## 3. Les chapitres
