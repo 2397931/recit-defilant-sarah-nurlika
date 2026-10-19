@@ -11,6 +11,7 @@
 ## 1. Le concept
 
 [En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+Le récit raconte l'histoire d'un père qui souhaite faire le souper pour sa famille en suivant une recette qui s'est faite transmise de génération en génération. L'émotion 
 
 **En une phrase** : Un homme essaye de recréer une recette familiale pour sa famille avec précision, mais les déçoit.
 
