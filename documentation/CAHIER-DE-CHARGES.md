@@ -15,8 +15,9 @@ Le récit raconte l’histoire d’un père qui souhaite préparer le souper pou
 **En une phrase** : Un homme essaye de recréer une recette familiale pour sa famille avec précision, mais les déçoit.
 
 ## 2. Le storyboard
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
-https://www.figma.com/design/jh65LfTc3fts7s3ivYxo7I/Storyboard?node-id=2-280&t=r6ona9R7wDjEOn24-1
+**Storyboard Figma** : https://www.figma.com/design/jh65LfTc3fts7s3ivYxo7I/Storyboard?node-id=2-280&t=r6ona9R7wDjEOn24-1
+
+L’histoire raconte celle d’un père qui prépare un repas traditionnel pour sa famille en suivant une vieille recette familiale, mais son chat espiègle renverse accidentellement un ingrédient qui gâche le plat. Après avoir découvert la cause du désastre, la famille décide de commander une pizza.
 
 ## 3. Les chapitres
 
@@ -30,8 +31,6 @@ https://www.figma.com/design/jh65LfTc3fts7s3ivYxo7I/Storyboard?node-id=2-280&t=r
 | 4 | | | | | | |
 | 5 | | | | | | |
 | 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
