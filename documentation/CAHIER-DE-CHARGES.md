@@ -17,7 +17,7 @@ Le récit raconte l'histoire d'un père qui souhaite faire le souper pour sa fam
 
 ## 2. Le storyboard
 
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
+https://www.figma.com/design/jh65LfTc3fts7s3ivYxo7I/Storyboard?node-id=2-280&t=r6ona9R7wDjEOn24-1
 
 ## 3. Les chapitres
 
