@@ -2,7 +2,7 @@
 
 **Équipe** : Nurlika Richard et Sarah Muller François
 
-**Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
+**Thème** : Une fiction
 
 **Brainstorm FigJam** : https://www.figma.com/board/cJAMEDvSo7xadUE9yLDO0g/Brainstorm-r%C3%A9cit-d%C3%A9filant?node-id=0-1&t=qq7Q7xQi75ZTjdjI-1
 
@@ -12,7 +12,7 @@
 
 [En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
 
-**En une phrase** : [votre récit résumé en une seule phrase]
+**En une phrase** : Un homme essaye de recréer une recette familiale pour sa famille avec précision, mais les déçoit.
 
 ## 2. Le storyboard
 
