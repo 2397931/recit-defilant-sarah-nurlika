@@ -10,7 +10,6 @@
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
 Le récit raconte l’histoire d’un père qui souhaite préparer le souper pour sa famille en suivant une recette transmise de génération en génération. L’objectif est de faire ressentir au public des émotions comiques et chaleureuses. Le récit s’adresse à un public qui apprécie les histoires à l’esthétique fantastique, à l’humour espiègle et à l’ambiance familiale.
 
 **En une phrase** : Un homme essaye de recréer une recette familiale pour sa famille avec précision, mais les déçoit.
