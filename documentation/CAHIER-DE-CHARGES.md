@@ -27,11 +27,10 @@ L’histoire raconte celle d’un père qui prépare un repas traditionnel pour 
 |---|---|---|---|---|---|---|
 | 1 | La tradition | Présentation de la famille et du livre de recettes familial, créé et transmis de génération en génération. Le père prend le livre et cherche une recette qu’il pourra préparer pour sa famille. | On voit le livre de recette passer de main en main (contrôler par une animtion de scroll) | Animation au défilement | Image en calques, 2-3 plans | Nurlika |
 | 2 | La préparation | Le père se rend au magasin pour acheter les ingrédients, puis commence à cuisiner à son retour. Le chat saute sur le comptoir et renverse accidentellement un ingrédient dans le bol, sans que le père le remarque. | Les ingrédients tombent dans le panier. L’eau chauffe dans le chaudron, le rond de la cuisinière s’allume et des mains roulent la pâte. On voit aussi des traces de pattes dans la farine sur le comptoir. | Animation CSS avec défilement| 3-5 plans | Nurlika |
-| 3 | Le désastre | Le chat joue avec le contenant tombé par terre. Pendant ce temps, le père termine la recette sans remarquer le problème. Il est fier de son repas, mais il ne sait pas encore qu’il a fait une erreur. | Les assiettes sont placées sur la table avec les fourchettes, les verres et les serviettes. | Animation CSS | Illustrations du repas, 1-2 plans | Nurlika |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-
+| 3 | Le désastre | Le chat joue avec le contenant tombé par terre. Pendant ce temps, le père termine la recette sans remarquer le problème. Il est fier de son repas, mais il ne sait pas encore qu’il a fait une erreur. | Les assiettes sont placées sur la table avec les fourchettes, les verres et les serviettes. | Animation CSS et transitions | Illustrations du repas, 1-2 plans | Nurlika |
+| 4 | Le grand repas | Le père annonce que le souper est prêt. Toute la famille s’assoit à table et attend avec impatience. Mais dès la première bouchée, tout le monde est déçu par le goût du repas. | Toute la famille goûte au plat en même temps et fait une grimace de dégoût. | Animation au défilement et CSS | 3 à 4 plans | Sarah |
+| 5 | La découverte | Le père retourne voir le livre de recettes pour comprendre ce qui s’est passé. Il découvre une note cachée qui dit : « Attention : ne jamais mélanger ces deux ingrédients ! » Il voit ensuite le contenant par terre et comprend l’erreur du chat. | La page cachée apparaît progressivement. Le père regarde la note, puis le contenant au sol et comprend ce qui s’est passé. | Animation au défilement et zoom CSS | 3 à 4 plans | Sarah |
+| 6 | Mmm, PIZZA ! | Le père décide de commander une pizza pour toute la famille. Tout le monde est heureux de pouvoir manger autre chose. Le chat noir s’assoit fièrement devant le livre de recettes. Le livre se referme tout seul et l’écran devient noir. | Le mot « PIZZA ! » apparaît à l’écran. À la fin, le livre se referme et l’écran devient noir. | Animations CSS et transition | 3-4 plans | Sarah |
 
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
@@ -40,14 +39,14 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 
 | Élément | Responsable | Ce que ça comprend |
 |---|---|---|
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Média animable 1 : [format] | [Prénom] | Préparation et intégration |
-| Média animable 2 : [format] | [Prénom] | Préparation et intégration |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom] | |
-| *Fetch* externe et dataviz | [Prénom] | |
-| Chargement des chapitres (JSON) | [Prénom] | |
-| Structure commune (HTML, CSS de base, mise en page) | [Ensemble ou Prénom] | |
+| Chapitres 1, 2, 3 | Nurlika | Contenu, intégration, animations |
+| Chapitres 4, 5, 6 | Sarah | Contenu, intégration, animations |
+| Média animable 1 : livre de recettes | Nurlika | Préparation et intégration |
+| Média animable 2 : ingrédients et cuisine | Nurlika | Préparation et intégration |
+| Composant Vue : Navigateur de chapitres avec barre de progression | Sarah | Afficher la progression du lecteur dans l’histoire |
+| *Fetch* externe et dataviz | Sarah | Récupération de données (sons/visuels) |
+| Chargement des chapitres (JSON) | Ensemble | Charger les données des chapitres dans un fichier JSON |
+| Structure commune (HTML, CSS de base, mise en page) | Ensemble | Créer la structure des pages de façon cohérente |
 
 ## 5. Le modèle de données
 
@@ -55,16 +54,17 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 
 ```json
 {
-  "id": 1,
-  "titre": "La forêt s'éveille",
+  "id": "chapitre-1",
+  "titre": "La tradition",
+  "sous-titre": "01",
   "texte": "...",
   "medias": [
-    { "type": "image", "src": "assets/images/foret-fond.webp", "alt": "..." }
+    { "type": "image", "src": "assets/images/livre.webp", "alt": "..." }
   ]
 }
 ```
 
-[Ajoutez ou retirez des propriétés selon vos besoins, et expliquez en 1 ou 2 phrases vos choix.]
+Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chapitre. Le sous-titre permettra d'afficher le numéro de chaque chapitre et les médias seront pour les images.
 
 ## 6. La dataviz
 
