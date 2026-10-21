@@ -15,8 +15,8 @@
 
 
 # Bloc 1
-1. Qu'est-ce que j'ai accompli depuis le dernier bloc?
-2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
-3. Qu'est-ce que j'ai appris que je ne savais pas avant?
-4. Quelle est ma prochaine étape concrète?
-5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? J’ai terminé ma partie du storyboard pour les versions mobile et desktop. J’ai également avancé le cahier des charges autant que possible.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée? J'en ai pas eu encore.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant? Rien encore.
+4. Quelle est ma prochaine étape concrète? De chercher / créer tous les médias que je vais utiliser.
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même? Je n'ai pas utilisé l'IA.
