@@ -125,10 +125,10 @@ Médias animables choisis :
 |---|---|---|
 | 23 oct. |Arborescence + Média | Média + recherche de média|
 | 28 oct. |Commencer site web + Média| Continuer site web + Média |
-| 4 nov. | Faire animations dans le code + Javascript | Création|
+| 4 nov. | Faire animations dans le code + Javascript | Création de plus de médias au besoin |
 | 11 nov. | Vérification du code et correction de bogues au besoin | Faire dataviz|
 
 ## 10. Les risques et le plan B
 
-[2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
-
+Si on manque de temps, on simplifiera les animations en réduisant le nombre d'images et en priorisant les images d'animations essentielles
+Si l’API ne fonctionne pas, on va mettre les données directement dans notre fichier JSON.
