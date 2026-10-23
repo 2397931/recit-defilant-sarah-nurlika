@@ -96,7 +96,7 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 | Père | 5 | Krita | png | Sarah |
 | Livre | 5 | Krita | png | Sarah |
 | Cuisine + épices | 5 | Krita | png | Sarah |
-| Pentalon | 6 | Krita | png | Sarah |
+| Pantalon | 6 | Krita | png | Sarah |
 | Téléphone | 6 | Krita | png | Sarah |
 | Porte | 6 | Krita | png | Sarah |
 | Pizza | 6 | Krita | png | Sarah |
