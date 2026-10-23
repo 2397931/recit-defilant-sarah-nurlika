@@ -70,7 +70,7 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : [numéro]
+- **Chapitre** : 1
 - **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
 - **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
 - **Pistes d'API, si vous en avez trouvé** : [facultatif]
@@ -97,12 +97,12 @@ Médias animables choisis :
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
-| Semaine | [Prénom] | [Prénom] |
+| Semaine | Nurlika | Sarah |
 |---|---|---|
-| 23 oct. | | |
-| 28 oct. | | |
-| 4 nov. | | |
-| 11 nov. | | |
+| 23 oct. |Arborescence + Média | Arborescence + Média|
+| 28 oct. |Commencer site web + Média| Continuer site web + Média |
+| 4 nov. | Faire animations dans le code + Javascript | |
+| 11 nov. | | Faire dataviz|
 
 ## 10. Les risques et le plan B
 
