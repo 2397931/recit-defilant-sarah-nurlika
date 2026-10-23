@@ -70,38 +70,62 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : 1
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
-- **Pistes d'API, si vous en avez trouvé** : [facultatif]
+- **Chapitre** : 2
+- **Genre de données souhaitées** : Liste de ingrédients et coût
+- **Ce qu'elles racontent dans le récit** : Le coût des ingrédients que le père achète pour le souper.
+- **Pistes d'API, si vous en avez trouvé** : X
 
 ## 7. L'inventaire des médias
 
 | Média | Chapitre | Source (produit, banque, IA) | Format | Responsable |
 |---|---|---|---|---|
-| | | | | |
+| Livre | 1 | Krita | png | Nurlika |
+| Génération | 1 | Krita | png | Nurlika |
+| Étoiles | 1 | Krita | png | Nurlika |
+| Titre | 1 | Krita | png | Nurlika |
+| Légumes + fruit | 2 | Krita | png | Nurlika |
+| Cuisine | 2 | Krita | png | Nurlika |
+| Patte de chat | 2 | Krita | png | Nurlika |
+| Chat | 3 | Krita | png | Nurlika |
+| Père | 3 | Krita | png | Nurlika |
+| Table | 3 | Krita | png | Nurlika |
+| Nourriture | 4 | Krita | png | Sarah |
+| Fils | 4 | Krita | png | Sarah |
+| Famille (reste) | 4 | Krita | png | Sarah |
+| Père | 4 | Krita | png | Sarah |
+| Père | 5 | Krita | png | Sarah |
+| Livre | 5 | Krita | png | Sarah |
+| Cuisine + épices | 5 | Krita | png | Sarah |
+| Pentalon | 6 | Krita | png | Sarah |
+| Téléphone | 6 | Krita | png | Sarah |
+| Porte | 6 | Krita | png | Sarah |
+| Pizza | 6 | Krita | png | Sarah |
+| Famille | 6 | Krita | png | Sarah |
+| Chat x2 | 6 | Krita | png | Sarah |
+| Livre fermer | 6 | Krita | png | Sarah |
+
 
 Médias animables choisis :
 
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
+- Nurlika : image en calques , pour le chapitre 1 à 3
+- Sarah : image en calques, pour le chapitre 4 à 6
 
 ## 8. Les choix technologiques
 
 [Pour chaque outil, 1 ou 2 phrases : pourquoi lui, pour ce projet.]
 
-- **GSAP + ScrollTrigger** : [...]
+- **GSAP + ScrollTrigger** : Faire notre projet avoir l'air plus professionnel et quand même facile à utiliser.
 - **Vue.js (CDN)** : [...]
-- **Hébergement** : [...]
-- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : [...]
+- **Hébergement** : Json puisque c'est plus facile à utiliser et nous sommes habitués.
+- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : Anime.js puisque qu'on la déjà appris!
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
 | Semaine | Nurlika | Sarah |
 |---|---|---|
-| 23 oct. |Arborescence + Média | Arborescence + Média|
+| 23 oct. |Arborescence + Média | Média + recherche de média|
 | 28 oct. |Commencer site web + Média| Continuer site web + Média |
-| 4 nov. | Faire animations dans le code + Javascript | |
+| 4 nov. | Faire animations dans le code + Javascript | Création|
 | 11 nov. | | Faire dataviz|
 
 ## 10. Les risques et le plan B
