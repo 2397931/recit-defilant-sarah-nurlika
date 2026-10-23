@@ -126,8 +126,9 @@ Médias animables choisis :
 | 23 oct. |Arborescence + Média | Média + recherche de média|
 | 28 oct. |Commencer site web + Média| Continuer site web + Média |
 | 4 nov. | Faire animations dans le code + Javascript | Création|
-| 11 nov. | | Faire dataviz|
+| 11 nov. | Vérification du code et correction de bogues au besoin | Faire dataviz|
 
 ## 10. Les risques et le plan B
 
 [2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
+
