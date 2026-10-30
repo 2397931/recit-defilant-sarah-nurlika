@@ -1,0 +1,13 @@
+{
+  "id": "la-foret",
+  "numero": 1,
+  "titre": "Dans la forêt",
+  "responsable": "Zoé",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "calques": [
+      { "src": "assets/images/foret-fond.webp", "vitesse": "lente" },
+      { "src": "assets/images/foret-avant.webp", "vitesse": "rapide" }
+    ]
+  }
+}
