@@ -1,5 +1,5 @@
 export function animate() {
-  gsap.from("#chapitre-1 h2", {
+  gsap.from("#la-tradition h2", {
     x: 70,
     opacity: 0,
     yoyo: true,
