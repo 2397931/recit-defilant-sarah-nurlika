@@ -31,3 +31,25 @@ De créer tous mes médias que je vais utiliser.
 
 Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même? 
 Je n'ai pas encore utiliser l’IA.
+
+## Bloc 2 — À compléter et personnaliser par Sarah
+
+**1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
+
+Les sections HTML des chapitres 4, 5 et 6 ont été remplies avec leurs titres et des textes provisoires. Une animation test GSAP du titre du chapitre 4 a été ajoutée dans `js/chapitres/ch-04.js` et lancée depuis `js/main.js`.
+
+**2. Quelle a été ma principale difficulté et comment je l'ai surmontée ?**
+
+[À compléter avec une difficulté réellement rencontrée et la solution utilisée.]
+
+**3. Qu'est-ce que j'ai appris que je ne savais pas avant ?**
+
+[À compléter selon les apprentissages personnels de Sarah.]
+
+**4. Quelle est ma prochaine étape concrète ?**
+
+Créer et déposer les illustrations prévues dans le storyboard pour les chapitres 4 à 6, puis les intégrer au HTML et préparer leurs animations.
+
+**5. Est-ce que j'ai utilisé l'IA pour un média ? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même ?**
+
+[À compléter honnêtement. L'assistance au code et au texte n'est pas un média créé.]
