@@ -10,8 +10,14 @@
     ],
     "contenu": {
       "calques": [
-        { "src": "assets/images/foret-fond.webp", "vitesse": "lente" },
-        { "src": "assets/images/foret-avant.webp", "vitesse": "rapide" }
+        {
+          "src": "assets/images/foret-fond.webp",
+          "vitesse": "lente"
+        },
+        {
+          "src": "assets/images/foret-avant.webp",
+          "vitesse": "rapide"
+        }
       ]
     }
   },
@@ -26,8 +32,14 @@
     ],
     "contenu": {
       "calques": [
-        { "src": "assets/images/foret-fond.webp", "vitesse": "lente" },
-        { "src": "assets/images/foret-avant.webp", "vitesse": "rapide" }
+        {
+          "src": "assets/images/foret-fond.webp",
+          "vitesse": "lente"
+        },
+        {
+          "src": "assets/images/foret-avant.webp",
+          "vitesse": "rapide"
+        }
       ]
     }
   },
@@ -42,9 +54,54 @@
     ],
     "contenu": {
       "calques": [
-        { "src": "assets/images/foret-fond.webp", "vitesse": "lente" },
-        { "src": "assets/images/foret-avant.webp", "vitesse": "rapide" }
+        {
+          "src": "assets/images/foret-fond.webp",
+          "vitesse": "lente"
+        },
+        {
+          "src": "assets/images/foret-avant.webp",
+          "vitesse": "rapide"
+        }
       ]
+    }
+  },
+  {
+    "id": "le-grand-repas",
+    "numero": 4,
+    "titre": "Le grand repas",
+    "responsable": "Sarah",
+    "texte": [
+      "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "contenu": {
+      "calques": []
+    }
+  },
+  {
+    "id": "la-decouverte",
+    "numero": 5,
+    "titre": "La découverte",
+    "responsable": "Sarah",
+    "texte": [
+      "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "contenu": {
+      "calques": []
+    }
+  },
+  {
+    "id": "mmm-pizza",
+    "numero": 6,
+    "titre": "Mmm, PIZZA !",
+    "responsable": "Sarah",
+    "texte": [
+      "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "contenu": {
+      "calques": []
     }
   }
 ]
