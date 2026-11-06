@@ -17,34 +17,39 @@
 
 ## Bloc 1
 
-Qu'est-ce que j'ai accompli depuis le dernier bloc? 
+**Qu'est-ce que j'ai accompli depuis le dernier bloc?**
+
 J’ai fait le storyboard des chapitre 4 à 6 et la deuxième partie du cahier de charge.
 
-Quelle a été ma principale difficulté et comment je l'ai surmontée? 
+**Quelle a été ma principale difficulté et comment je l'ai surmontée?** 
+
 Je n’ai pas encore eu de difficultés.
 
-Qu'est-ce que j'ai appris que je ne savais pas avant? 
+**Qu'est-ce que j'ai appris que je ne savais pas avant?** 
+
 Rien encore.
 
-Quelle est ma prochaine étape concrète? 
+**Quelle est ma prochaine étape concrète?** 
+
 De créer tous mes médias que je vais utiliser.
 
-Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même? 
+**Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?** 
+
 Je n'ai pas encore utiliser l’IA.
 
 ## Bloc 2 — À compléter et personnaliser par Sarah
 
 **1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
 
-Les sections HTML des chapitres 4, 5 et 6 ont été remplies avec leurs titres et des textes provisoires. Une animation test GSAP du titre du chapitre 4 a été ajoutée dans `js/chapitres/ch-04.js` et lancée depuis `js/main.js`.
+Les sections HTML des chapitres 4, 5 et 6 ont été remplies avec leurs titres et des textes provisoires. Une animation test GSAP du titre du chapitre 4 a été ajoutée dans javascript chapitres/ch-04.js et lancée depuis main.js. J'ai commencé à dessiner mes médias.
 
 **2. Quelle a été ma principale difficulté et comment je l'ai surmontée ?**
 
-[À compléter avec une difficulté réellement rencontrée et la solution utilisée.]
+Faire mes médias et les exercices.
 
 **3. Qu'est-ce que j'ai appris que je ne savais pas avant ?**
 
-[À compléter selon les apprentissages personnels de Sarah.]
+Comment utiliser GSAP : tweens et timelines et GSAP: ScrollTrigger
 
 **4. Quelle est ma prochaine étape concrète ?**
 
@@ -52,4 +57,4 @@ Créer et déposer les illustrations prévues dans le storyboard pour les chapit
 
 **5. Est-ce que j'ai utilisé l'IA pour un média ? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même ?**
 
-[À compléter honnêtement. L'assistance au code et au texte n'est pas un média créé.]
+Je n'ai pas encore utiliser l’IA.
