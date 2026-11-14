@@ -1,3 +1,4 @@
+/*SCÈNE 1*/
 .intro-recit {
     width: 100%;
     height: 100vh;
@@ -17,4 +18,43 @@
     to {
         transform: translateX(-100%);
     }
+}
+
+/*SCÈNE 2*/
+.scene2 {
+    width: 100%;
+    height: 100vh;
+    overflow: clip;
+    position: relative;
+    scale: .5;
+}
+
+.scene2 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: animation-visages 1.3s steps(4) infinite;
+}
+
+@keyframes animation-visages {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/*Pour paragraphe 1 du chapitre 1*/
+#la-tradition p {
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 100px auto 40px;
+    padding: 0 20px;
+    font-family: "SchoolBell";
+}
+
+/* MASQUE DES LIGNES DU PARAGRAPHE */
+
+#la-tradition p .line {
+    overflow: hidden;
 }

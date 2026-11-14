@@ -7,6 +7,7 @@
   <title>Chatastrophe!</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/chapitres/ch-01.css">
+  <link rel="stylesheet" href="css/commun.css">
 </head>
 
 <body>
@@ -18,9 +19,12 @@
 
   <main id="recit">
 
-    <section class="intro-recit" id="titre-chatastrophe" data-chapitre="intro">
-      <img src="./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png" alt="Image du titre Chatastrophe!">
-    </section>
+    <div class="scene1">
+      <!-- Image titre chatastrophe -->
+      <section class="intro-recit" id="titre-chatastrophe" data-chapitre="intro">
+        <img src="./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png" alt="Image du titre Chatastrophe!">
+      </section>
+    </div>
 
     <!-- ==================================
   CHAPITRES DE NURLIKA
@@ -29,15 +33,14 @@
     <!-- Chapitre 1 : Nurlika -->
     <section class="chapitre" id="la-tradition" data-chapitre="1">
       <h2>Chapitre 1 : La tradition</h2>
-      <p>Présentation de la famille et du livre de recettes familial, créé et transmis de génération en génération.</p>
-      <p>Le père prend le livre et cherche une recette qu’il pourra préparer pour sa famille.</p>
+      <p>Dans une jolie maison vivait une famille composée d’un père, d’une mère, de deux enfants et d’un chat. Depuis
+        plusieurs générations, la famille possédait un vieux livre de recettes transmis de parents en enfants. Ce livre,
+        créé par leur arrière-grand-mère, contenait de nombreuses recettes traditionnelles ainsi que des secrets
+        culinaires écrits à la main.</p>
 
-
-      <div class="scene1">
-        <!-- Image titre chatastrophe -->
-      </div>
       <div class="scene2">
-        <img src="" alt="">
+        <img src="./assets/images/ch-01/sc-02/spritesheet-ch-1_sc2.png"
+          alt="Spritesheet de présentation des visages des générations passées.">
       </div>
 
     </section>
@@ -92,6 +95,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <!-- type="module" : main.js peut importer les fichiers des chapitres -->
   <script type="module" src="js/main.js"></script>
 </body>
