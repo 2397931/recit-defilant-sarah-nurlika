@@ -37,7 +37,7 @@ De créer tous mes médias que je vais utiliser.
 
 Je n'ai pas encore utiliser l’IA.
 
-## Bloc 2 — À compléter et personnaliser par Sarah
+## Bloc 2
 
 **1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
 
@@ -61,7 +61,7 @@ Je n'ai pas encore utiliser l’IA.
 
 
 
-## Bloc 3 — À compléter et personnaliser par Sarah
+## Bloc 3
 
 **1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
 
