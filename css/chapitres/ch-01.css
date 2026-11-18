@@ -123,3 +123,30 @@
 }
 
 }
+
+/* Médias supplémentaires chargés depuis data/data.json */
+.media-nurlika {
+    width: min(90%, 1100px);
+    margin: 3rem auto;
+    text-align: center;
+}
+
+.media-nurlika img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.media-scene5 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.media-scene5 img {
+    width: min(100%, 900px);
+}
