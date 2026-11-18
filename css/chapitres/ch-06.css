@@ -43,7 +43,8 @@
   z-index: 2;
   background-image: url("../../assets/images/ch-06/sc-02/spritesheet.webp");
   background-repeat: no-repeat;
-  background-size: 500% 100%;
+  /* 2048×576 : 4 colonnes × 2 rangées, chaque frame = 512×288. */
+  background-size: 400% 200%;
   background-position: 0% 0%;
   will-change: background-position;
 }
