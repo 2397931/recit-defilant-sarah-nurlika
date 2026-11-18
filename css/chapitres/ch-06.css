@@ -1,0 +1,19 @@
+/* Chapitre 6 — Sarah */
+#mmm-pizza {
+  padding: 50px 24px 120px;
+  overflow: clip;
+}
+
+#mmm-pizza p {
+  max-width: 800px;
+  margin: 90px auto;
+  font-family: "SchoolBell", cursive;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.8;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #mmm-pizza { padding-inline: 18px; }
+  #mmm-pizza p { margin: 65px auto; }
+}
