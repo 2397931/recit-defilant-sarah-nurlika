@@ -1,128 +1,82 @@
-/*SCÈNE 1*/
-.intro-recit {
+/* INTRO — spritesheet horizontal de 13 images */
+.scene1 {
     width: 100%;
-    height: 100vh;
-    overflow: clip;
-    position: relative;
-    scale: .5;
-}
-
-.intro-recit img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: animation-chatastrophe 1.3s steps(4) infinite;
-}
-
-@keyframes animation-chatastrophe {
-    to {
-        transform: translateX(-100%);
-    }
-}
-
-
-
-/*Pour les paragraphes du chapitre 1*/
-#la-tradition p {
-    position: relative;
-    top: 10vw;
-    text-align: center;
-    font-size: 1.5rem;
-    line-height: 1.8;
-    max-width: 800px;
-    margin: 100px auto 40px;
-    padding: 0 20px;
-    font-family: "SchoolBell";
-}
-
-/* MASQUE DES LIGNES DES PARAGRAPHES */
-
-#la-tradition p .line {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 3rem);
     overflow: hidden;
 }
 
-
-
-/*SCÈNE 4*/
-.scene4 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
+.intro-recit {
     position: relative;
-    bottom: 22vw;
-    scale: .4;
+    width: min(100%, 1920px);
+    height: auto;
+    margin-inline: auto;
+    overflow: hidden;
+    line-height: 0;
 }
 
-.scene4 img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: livre-mains 1.3s steps(13) infinite;
-}
-
-@keyframes livre-mains {
-    to {
-        transform: translateX(-100%);
-    }
-}
-
-
-/*SCÈNE 7*/
-.scene7 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
+.intro-recit img {
     position: relative;
-    scale: .4;
+    display: block;
+    width: 1300%;
+    max-width: none;
+    height: auto;
+    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
+    will-change: transform;
 }
 
-.scene7 img {
-    position: absolute;
+@keyframes animation-chatastrophe {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-92.3076923%); }
+}
+
+/* Paragraphes du chapitre 1 */
+#la-tradition p {
+    position: relative;
     top: 0;
-    left: 0;
-    animation: livre-ouvert 1.3s steps(13) infinite;
+    width: min(100% - 2rem, 800px);
+    text-align: center;
+    font-size: clamp(1.1rem, 1.25vw, 1.5rem);
+    line-height: 1.8;
+    margin: clamp(3rem, 6vw, 6rem) auto 2.5rem;
+    padding-inline: 1rem;
+    font-family: "SchoolBell";
 }
 
-@keyframes livre-ouvert {
-    to {
-        transform: translateX(-100%);
-    }
-}
+#la-tradition p .line { overflow: hidden; }
 
-
-
-/*SCÈNE 8*/
+/* Scènes animées du chapitre 1 */
+.scene4,
+.scene7,
 .scene8 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
     position: relative;
-    scale: .4;
+    width: min(100%, 1920px);
+    height: clamp(280px, 55vw, 100vh);
+    margin: 2rem auto;
+    overflow: hidden;
 }
 
+.scene4 img,
+.scene7 img,
 .scene8 img {
     position: absolute;
     top: 0;
     left: 0;
-    animation: pere-livre 1.3s steps(13) infinite;
+    width: 250%;
+    max-width: none;
+    height: auto;
 }
 
-@keyframes pere-livre {
-    to {
-        transform: translateX(-100%);
-    }
-}
+.scene4 img { animation: livre-mains 1.3s steps(13, end) infinite; }
+.scene7 img { animation: livre-ouvert 1.3s steps(13, end) infinite; }
+.scene8 img { animation: pere-livre 1.3s steps(13, end) infinite; }
 
-/* RESPONSIVE - GROS ÉCRANS */
-
-@media (max-width: 2000px) {
-
-.intro-recit  {
-    position: absolute;
-    width: 800%;
-}
-
-}
+@keyframes livre-mains { to { transform: translateX(-60%); } }
+@keyframes livre-ouvert { to { transform: translateX(-60%); } }
+@keyframes pere-livre { to { transform: translateX(-60%); } }
 
 /* Médias supplémentaires chargés depuis data/data.json */
 .media-nurlika {
@@ -130,7 +84,6 @@
     margin: 3rem auto;
     text-align: center;
 }
-
 .media-nurlika img {
     display: block;
     width: 100%;
@@ -138,7 +91,6 @@
     object-fit: contain;
     margin: 0 auto;
 }
-
 .media-scene5 {
     display: flex;
     align-items: center;
@@ -146,7 +98,22 @@
     flex-wrap: wrap;
     gap: 1rem;
 }
+.media-scene5 img { width: min(100%, 900px); }
 
-.media-scene5 img {
-    width: min(100%, 900px);
+@media (min-width: 1921px) {
+    .scene1 { padding-block: 4rem; }
+    #la-tradition p { max-width: 900px; }
+}
+
+@media (max-width: 700px) {
+    .scene1 { min-height: 75svh; padding: 1rem; }
+    .scene4, .scene7, .scene8 { height: 55vw; min-height: 220px; }
+    #la-tradition p { margin-block: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-recit img,
+    .scene4 img,
+    .scene7 img,
+    .scene8 img { animation: none; }
 }
