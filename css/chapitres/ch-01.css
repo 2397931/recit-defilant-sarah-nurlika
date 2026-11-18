@@ -20,30 +20,12 @@
     }
 }
 
-/*SCÈNE 2*/
-.scene2 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
-    position: relative;
-    scale: .5;
-}
 
-.scene2 img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: animation-visages 1.3s steps(4) infinite;
-}
 
-@keyframes animation-visages {
-    to {
-        transform: translateX(-100%);
-    }
-}
-
-/*Pour paragraphe 1 du chapitre 1*/
+/*Pour les paragraphes du chapitre 1*/
 #la-tradition p {
+    position: relative;
+    top: 10vw;
     text-align: center;
     font-size: 1.5rem;
     line-height: 1.8;
@@ -53,8 +35,80 @@
     font-family: "SchoolBell";
 }
 
-/* MASQUE DES LIGNES DU PARAGRAPHE */
+/* MASQUE DES LIGNES DES PARAGRAPHES */
 
 #la-tradition p .line {
     overflow: hidden;
+}
+
+
+
+/*SCÈNE 4*/
+.scene4 {
+    width: 100%;
+    height: 100vh;
+    overflow: clip;
+    position: relative;
+    bottom: 22vw;
+    scale: .4;
+}
+
+.scene4 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: livre-mains 1.3s steps(13) infinite;
+}
+
+@keyframes livre-mains {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+
+/*SCÈNE 7*/
+.scene7 {
+    width: 100%;
+    height: 100vh;
+    overflow: clip;
+    position: relative;
+    scale: .4;
+}
+
+.scene7 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: livre-ouvert 1.3s steps(13) infinite;
+}
+
+@keyframes livre-ouvert {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+
+
+/*SCÈNE 8*/
+.scene8 {
+    width: 100%;
+    height: 100vh;
+    overflow: clip;
+    position: relative;
+    scale: .4;
+}
+
+.scene8 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: pere-livre 1.3s steps(13) infinite;
+}
+
+@keyframes pere-livre {
+    to {
+        transform: translateX(-100%);
+    }
 }
