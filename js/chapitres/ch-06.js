@@ -18,22 +18,32 @@ export function animate() {
     });
   });
 
-  // Scène 2 : les images s'enchaînent automatiquement, indépendamment du scroll.
+  // Scène 2 : spritesheet en 5 colonnes, lecture automatique.
   const scene = document.querySelector(".scene-ch06-02");
-  const images = gsap.utils.toArray(".scene-ch06-02-frame");
+  const spritesheet = document.querySelector(".scene-ch06-02-spritesheet");
 
-  if (scene && images.length) {
-    gsap.set(images, { opacity: 0 });
-    gsap.set(images[0], { opacity: 1 });
+  if (scene && spritesheet) {
+    const nombreImages = 5;
+    const dureeImage = 0.18;
+    const positions = Array.from(
+      { length: nombreImages },
+      (_, i) => `${(i / (nombreImages - 1)) * 100}% 0%`
+    );
 
-    const animation = gsap.timeline({ repeat: -1 });
-    images.forEach((image, index) => {
-      animation.set(images, { opacity: 0 }, index * 0.18);
-      animation.set(image, { opacity: 1 }, index * 0.18);
+    // Les frames changent à intervalles fixes, sans être liées au scroll.
+    const lecture = { frame: 0 };
+    gsap.to(lecture, {
+      frame: nombreImages,
+      duration: nombreImages * dureeImage,
+      ease: "none",
+      repeat: -1,
+      onUpdate: () => {
+        const index = Math.min(nombreImages - 1, Math.floor(lecture.frame));
+        spritesheet.style.backgroundPosition = positions[index];
+      }
     });
-    animation.set({}, {}, images.length * 0.18);
 
-    // Le défilement ne contrôle que l'apparition du bloc complet.
+    // Seule l'opacité de la scène dépend de l'entrée dans l'écran.
     gsap.fromTo(scene,
       { opacity: 0 },
       {
