@@ -1,6 +1,6 @@
 /* INTRO — spritesheet horizontal de 13 images.
    Une frame occupe toute la fenêtre .intro-recit. */
-/* Chatastrophe title: 13 horizontal frames, without distortion. */
+/* Chatastrophe: stationary 1920 x 1080 viewport; display one of 13 horizontal frames at a time. */
 .scene1 {
     width: 100%;
     min-height: 100svh;
@@ -12,7 +12,7 @@
 
 .intro-recit {
     position: relative;
-    width: min(100%, 1000px);
+    width: min(100%, 1920px);
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
@@ -27,6 +27,7 @@
     width: 1300%;
     height: auto;
     max-width: none;
+    /* Discrete frame changes: no visible horizontal sliding. */
     animation: animation-chatastrophe 1.3s steps(13, end) infinite;
     will-change: transform;
 }
