@@ -1,13 +1,19 @@
-// Chapitre 4 — Sarah
-// Animation test GSAP : le titre apparaît au chargement de la page.
+// Chapitre 4 — Sarah : les paragraphes apparaissent au défilement.
 export function animate() {
-  const titre = document.querySelector("#le-grand-repas h2");
-  if (!titre) return;
+  const paragraphes = gsap.utils.toArray("#le-grand-repas p");
 
-  gsap.from(titre, {
-    y: 50,
-    opacity: 0,
-    duration: 1,
-    ease: "power2.out"
+  paragraphes.forEach((paragraphe, index) => {
+    gsap.from(paragraphe, {
+      x: index % 2 === 0 ? -80 : 80,
+      y: 25,
+      opacity: 0,
+      duration: 1,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: paragraphe,
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      }
+    });
   });
 }
