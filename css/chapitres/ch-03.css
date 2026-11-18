@@ -1,0 +1,17 @@
+/*Pour paragraphe 1 du chapitre 1*/
+#le-desastre p {
+    position: relative;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 100px auto 40px;
+    padding: 0 20px;
+    font-family: "SchoolBell";
+}
+
+/* MASQUE DES LIGNES DU PARAGRAPHE */
+
+#le-desastre p .line {
+    overflow: hidden;
+}

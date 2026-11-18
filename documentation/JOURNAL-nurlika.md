@@ -27,3 +27,10 @@
 3. Qu'est-ce que j'ai appris que je ne savais pas avant? GSAP et ScrollTrigger. 
 4. Quelle est ma prochaine étape concrète? Terminer la création de mes médias et assurer que la structure de mon code est bien.
 5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même? Je n'ai pas utilisé l'IA.
+
+# Bloc 3
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? J'ai avancé mon code pour le prototype et continué de créer mes médias.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée? Visualiser comment je peux bien intégrer mes médias puisque j'ai décidé de changer certains choses du storyboard.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant? Comment faire des parallaxes.
+4. Quelle est ma prochaine étape concrète? J'espère terminer la création de mes médias.
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris? Je n'ai pas utilisé l'IA.

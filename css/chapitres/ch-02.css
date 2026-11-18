@@ -1,0 +1,183 @@
+/*Pour paragraphe 1 du chapitre 1*/
+#la-preparation p {
+    position: relative;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 100px auto 40px;
+    padding: 0 20px;
+    font-family: "SchoolBell";
+}
+
+/* MASQUE DES LIGNES DU PARAGRAPHE */
+
+#la-preparation p .line {
+    overflow: hidden;
+}
+
+
+
+
+
+
+
+/* SCÈNE 1 - PARALLAXE CHAPITRE 2 */
+
+.scene-parallax {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: clip;
+
+    view-timeline-name: --parallax;
+}
+
+/* STYLE COMMUN DES CALQUES */
+
+.scene-parallax>div {
+    position: absolute;
+
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    right: 0;
+
+    overflow: clip;
+
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --parallax;
+}
+
+/* IMAGES - TAILLE ET POSITION */
+
+.scene-parallax img {
+    display: block;
+
+    position: absolute;
+
+    width: 55%;
+    height: 55%;
+
+    object-fit: contain;
+    object-position: center;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* CALQUE 1 - ARRIÈRE-PLAN */
+
+.parallax-arriere {
+    z-index: 1;
+    animation-name: mouvement-arriere;
+}
+
+/* CALQUE 2 - MILIEU 3 */
+
+.parallax-milieu3 {
+    z-index: 2;
+    animation-name: mouvement-milieu3;
+}
+
+/* CALQUE 3 - MILIEU 2 */
+
+.parallax-milieu2 {
+    z-index: 3;
+    animation-name: mouvement-milieu2;
+}
+
+/* CALQUE 4 - MILIEU 1 */
+
+.parallax-milieu1 {
+    z-index: 4;
+    animation-name: mouvement-milieu1;
+}
+
+/* CALQUE 5 - AVANT-PLAN */
+
+.parallax-avant {
+    z-index: 5;
+    animation-name: mouvement-avant;
+}
+
+/* ANIMATIONS PARALLAXE */
+
+@keyframes mouvement-arriere {
+    from {
+        transform: translateY(-4%);
+    }
+
+    to {
+        transform: translateY(4%);
+    }
+}
+
+@keyframes mouvement-milieu3 {
+    from {
+        transform: translateY(-7%);
+    }
+
+    to {
+        transform: translateY(7%);
+    }
+}
+
+@keyframes mouvement-milieu2 {
+    from {
+        transform: translateY(-10%);
+    }
+
+    to {
+        transform: translateY(10%);
+    }
+}
+
+@keyframes mouvement-milieu1 {
+    from {
+        transform: translateY(-13%);
+    }
+
+    to {
+        transform: translateY(13%);
+    }
+}
+
+@keyframes mouvement-avant {
+    from {
+        transform: translateY(-16%);
+    }
+
+    to {
+        transform: translateY(16%);
+    }
+}
+
+/* RESPONSIVE - MOBILE */
+
+@media (max-width: 600px) {
+
+    .scene-parallax {
+        height: 80vh;
+    }
+
+    .scene-parallax img {
+        width: 75%;
+        height: 75%;
+    }
+
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scene-parallax>div {
+        animation: none;
+        transform: none;
+    }
+
+}
