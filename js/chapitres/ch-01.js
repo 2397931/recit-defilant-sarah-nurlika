@@ -84,18 +84,7 @@ export function animate() {
     }
   );
 
-    gsap.to(".scene7",
-    {
-      x: -400,
-      scrollTrigger: {
-        trigger: paragraphe2,
-        start: "top 50%",
-        end: "bottom 35%",
-        toggleActions: "play reverse play reverse",
-        markers: true
-      },
-    }
-  );
+  // Scene 7 remains fixed; its 13 frames animate through CSS only.
 
   gsap.to(paragraphe3,
     {

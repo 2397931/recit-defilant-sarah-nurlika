@@ -24,10 +24,9 @@
     top: 0;
     left: 0;
     display: block;
-    width: 1300%;
+    width: 400%;
     height: auto;
     max-width: none;
-    /* Discrete frame changes: no visible horizontal sliding. */
     animation: animation-chatastrophe 1.3s steps(13, end) infinite;
     will-change: transform;
 }
@@ -191,4 +190,18 @@
     .scene7 img,
     .scene8 img,
     .scene7 { animation: none; }
+}
+
+@media (max-width: 1950px) {
+   .intro-recit img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 400%;
+    height: auto;
+    max-width: none;
+    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
+    will-change: transform;
+} 
 }
