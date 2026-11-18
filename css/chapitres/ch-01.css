@@ -91,29 +91,43 @@
 }
 
 
-/*SCÈNE 7*/
+/* SCÈNE 7 : grille de 4 colonnes x 4 lignes, 13 images utiles.
+   Le conteneur reste immobile : seule la case affichée change. */
 .scene7 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
     position: relative;
-    scale: .4;
+    width: min(100%, 960px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    scale: 1;
+    background-image: url("../../assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp");
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    animation: scene7-images 1.3s steps(1, end) infinite;
 }
 
+/* L'image HTML est conservée comme contenu de secours, sans doubler la grille. */
 .scene7 img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: livre-ouvert 1.3s steps(13) infinite;
+    display: none;
 }
 
-@keyframes livre-ouvert {
-    to {
-        transform: translateX(-100%);
-    }
+@keyframes scene7-images {
+    0.00000000% { background-position: 0% 0%; }
+    7.69230769% { background-position: 33.333333% 0%; }
+    15.38461538% { background-position: 66.666667% 0%; }
+    23.07692308% { background-position: 100% 0%; }
+    30.76923077% { background-position: 0% 33.333333%; }
+    38.46153846% { background-position: 33.333333% 33.333333%; }
+    46.15384615% { background-position: 66.666667% 33.333333%; }
+    53.84615385% { background-position: 100% 33.333333%; }
+    61.53846154% { background-position: 0% 66.666667%; }
+    69.23076923% { background-position: 33.333333% 66.666667%; }
+    76.92307692% { background-position: 66.666667% 66.666667%; }
+    84.61538462% { background-position: 100% 66.666667%; }
+    92.30769231% { background-position: 0% 100%; }
+    100% { background-position: 0% 100%; }
 }
-
-
 
 /*SCÈNE 8*/
 .scene8 {
@@ -166,7 +180,8 @@
 
 @media (max-width: 700px) {
     .scene1 { min-height: 75svh; padding: 1rem; }
-    .scene4, .scene7, .scene8 { height: 55vw; min-height: 220px; }
+    .scene4, .scene8 { height: 55vw; min-height: 220px; }
+    .scene7 { height: auto; min-height: 0; }
     #la-tradition p { margin-block: 2.5rem; }
 }
 
@@ -174,5 +189,6 @@
     .intro-recit img,
     .scene4 img,
     .scene7 img,
-    .scene8 img { animation: none; }
+    .scene8 img,
+    .scene7 { animation: none; }
 }
