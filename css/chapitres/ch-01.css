@@ -11,7 +11,7 @@
 
 .intro-recit {
     position: relative;
-    width: min(100%, 2560px);
+    width: 100%;
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
