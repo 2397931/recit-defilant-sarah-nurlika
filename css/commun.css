@@ -1,90 +1,62 @@
-/* BARRE DE PROGRESSION VERTICALE */
-
+/* Barre de progression */
 .progression {
     position: fixed;
     top: 0;
     left: 0;
-
     width: 10px;
     height: 100vh;
     height: 100svh;
-
     z-index: 5;
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255,255,255,.2);
     pointer-events: none;
 }
-
-/* BARRE QUI DESCEND */
-
 .barre_progression {
     width: 100%;
     height: 100%;
     transform: scaleY(0);
     transform-origin: top;
-    background-color: #ffffff;
-    transition: background-color 0.4s ease;
+    background-color: #fff;
+    transition: background-color .4s ease;
 }
+.progression[data-chapitre="intro"] .barre_progression { background-color: #fff; }
+.progression[data-chapitre="1"] .barre_progression { background-color: #e85d75; }
+.progression[data-chapitre="2"] .barre_progression { background-color: #f4a261; }
+.progression[data-chapitre="3"] .barre_progression { background-color: #e9c46a; }
+.progression[data-chapitre="4"] .barre_progression { background-color: #2a9d8f; }
+.progression[data-chapitre="5"] .barre_progression { background-color: #457b9d; }
+.progression[data-chapitre="6"] .barre_progression { background-color: #9b5de5; }
 
-/* COULEURS DES CHAPITRES */
-
-.progression[data-chapitre="intro"] .barre_progression {
-    background-color: #ffffff;
-}
-
-.progression[data-chapitre="1"] .barre_progression {
-    background-color: #e85d75;
-}
-
-.progression[data-chapitre="2"] .barre_progression {
-    background-color: #f4a261;
-}
-
-.progression[data-chapitre="3"] .barre_progression {
-    background-color: #e9c46a;
-}
-
-.progression[data-chapitre="4"] .barre_progression {
-    background-color: #2a9d8f;
-}
-
-.progression[data-chapitre="5"] .barre_progression {
-    background-color: #457b9d;
-}
-
-.progression[data-chapitre="6"] .barre_progression {
-    background-color: #9b5de5;
-}
-
-
-/* ANIMATION AU DÉFILEMENT */
-
-@keyframes progression-scroll {
-    to {
-        transform: scaleY(1);
-    }
-}
-
+@keyframes progression-scroll { to { transform: scaleY(1); } }
 @supports (animation-timeline: scroll()) {
-
     .barre_progression {
         animation: progression-scroll linear both;
         animation-timeline: scroll();
     }
-
 }
 
-
-/* TITRES DES CHAPITRES */
-
+/* Mise en page fluide et lisible sur toutes les largeurs */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+#recit { width: 100%; }
+.chapitre {
+    width: min(100%, 1920px);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 5rem);
+}
 #la-tradition h2,
 #la-preparation h2,
 #le-desastre h2,
 #le-grand-repas h2,
 #la-decouverte h2,
 #mmm-pizza h2 {
+    width: 100%;
     text-align: center;
-    font-size: 4rem;
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    line-height: 1.15;
     font-weight: 700;
-    margin: 80px auto 40px;
+    margin: clamp(3rem, 6vw, 5rem) auto clamp(1.5rem, 3vw, 2.5rem);
     font-family: "Leckerli";
+}
+@media (min-width: 1921px) {
+    .chapitre { padding-inline: clamp(5rem, 8vw, 10rem); }
 }
