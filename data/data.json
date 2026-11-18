@@ -71,11 +71,39 @@
     "titre": "Le grand repas",
     "responsable": "Sarah",
     "texte": [
-      "Premier paragraphe...",
-      "Deuxième paragraphe..."
+      "Le père annonce que le souper est prêt. La famille s'installe à table, impatiente de goûter le repas traditionnel.",
+      "Mais à la première bouchée, tout le monde fait la grimace : le plat est loin d'être réussi !"
     ],
     "contenu": {
-      "calques": []
+      "calques": [
+        {
+          "src": "assets/images/ch-04/sc-02/sc-02-fils.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-02/sc-02-forchette.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-04/sc-04-face.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-04/sc-04-sourcils.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-1.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-2.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-3.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-4.png"
+        },
+        {
+          "src": "assets/images/ch-04/sc-05/sc-05-shock-lines.png"
+        }
+      ]
     }
   },
   {
@@ -84,11 +112,15 @@
     "titre": "La découverte",
     "responsable": "Sarah",
     "texte": [
-      "Premier paragraphe...",
-      "Deuxième paragraphe..."
+      "Le père retourne au livre de recettes pour comprendre son erreur. Il découvre une note cachée qui interdit de mélanger deux ingrédients.",
+      "En apercevant le contenant tombé par terre, il comprend ce que le chat a fait."
     ],
     "contenu": {
-      "calques": []
+      "calques": [
+        {
+          "src": "assets/images/ch-05/sc-01/sc-01-marche.png"
+        }
+      ]
     }
   },
   {
@@ -97,11 +129,84 @@
     "titre": "Mmm, PIZZA !",
     "responsable": "Sarah",
     "texte": [
-      "Premier paragraphe...",
-      "Deuxième paragraphe..."
+      "Finalement, le père commande une pizza. Toute la famille est heureuse de partager un nouveau repas.",
+      "Le chat noir s'installe fièrement devant le livre de recettes, qui se referme sur cette aventure."
     ],
     "contenu": {
-      "calques": []
+      "calques": [
+        {
+          "src": "assets/images/ch-06/sc-01/sc-01-pere.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-01/sc-01-line-0001.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-01/sc-01-line-0002.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-01/sc-01-line-0003.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-01/sc-01-line-0004.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-01/sc-01-line-0005.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-02/sc-02-phone.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-02/sc-02-line-0001.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-02/sc-02-line-0002.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-02/sc-02-line-0003.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-02/sc-02-line-0004.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-02/sc-02-line-0005.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-03/sc-03-porte.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-03/sc-03-line-0001.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-03/sc-03-line-0002.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-03/sc-03-line-0003.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-03/sc-03-line-0004.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-03/sc-03-line-0005.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-04/sc-04-pizza.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-bas-droit.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-bas-gauche.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-droite.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-gauche.png"
+        },
+        {
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-haut.png"
+        }
+      ]
     }
   }
 ]
