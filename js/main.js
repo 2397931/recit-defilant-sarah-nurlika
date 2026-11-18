@@ -17,13 +17,17 @@ import * as chap6 from "./css/chapitres/ch-06.css";
 
 
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
+import { animate as animateChapitre5 } from "./chapitres/ch-05.js";
+import { animate as animateChapitre6 } from "./chapitres/ch-06.js";
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 
 // Enregistrer ScrollTrigger une seule fois, même si le test ne l'utilise pas.
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-// Animation test : joue au chargement, sans scrollTrigger.
+// Animations des paragraphes déclenchées au défilement.
 animateChapitre4();
+animateChapitre5();
+animateChapitre6();
 animateChapitre1();
 
 
