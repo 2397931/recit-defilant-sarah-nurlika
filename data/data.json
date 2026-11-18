@@ -9,14 +9,60 @@
       "Deuxième paragraphe..."
     ],
     "contenu": {
-      "calques": [
+      "medias": [
         {
-          "src": "assets/images/foret-fond.webp",
-          "vitesse": "lente"
+          "id": "ch01-intro",
+          "src": "assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png",
+          "cible": ".intro-recit img",
+          "alt": "Image animée du titre Chatastrophe"
         },
         {
-          "src": "assets/images/foret-avant.webp",
-          "vitesse": "rapide"
+          "id": "ch01-sc02",
+          "src": "assets/images/ch-01/sc-02/spritesheet-ch-1_sc2.png",
+          "cible": null,
+          "alt": "Spritesheet de la scène 2 du chapitre 1"
+        },
+        {
+          "id": "ch01-sc03",
+          "src": "assets/images/ch-01/sc-03/spritesheet-ch1_sc3.png",
+          "cible": null,
+          "alt": "Spritesheet de la scène 3 du chapitre 1"
+        },
+        {
+          "id": "ch01-sc04",
+          "src": "assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png",
+          "cible": ".scene4 img",
+          "alt": "Spritesheet du livre passé d'une main à une autre"
+        },
+        {
+          "id": "ch01-sc05-c1",
+          "src": "assets/images/ch-01/sc-05/sc5-c1.webp",
+          "cible": null,
+          "alt": "Image 1 de la scène 5 du chapitre 1"
+        },
+        {
+          "id": "ch01-sc05-c2",
+          "src": "assets/images/ch-01/sc-05/sc5-c2.webp",
+          "cible": null,
+          "alt": "Image 2 de la scène 5 du chapitre 1"
+        },
+        {
+          "id": "ch01-sc05-c3",
+          "src": "assets/images/ch-01/sc-05/sc5-c3.webp",
+          "cible": null,
+          "alt": "Image 3 de la scène 5 du chapitre 1"
+        },
+        {
+          "id": "ch01-sc07",
+          "src": "assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp",
+          "cible": ".scene7 img",
+          "alt": "Spritesheet du livre ouvert"
+        },
+        {
+          "id": "ch01-sc08",
+          "src": "assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp",
+          "cible": ".scene8 img",
+          "alt": "Spritesheet du père qui retrace les mots dans le livre"
         }
       ]
     }
@@ -31,14 +77,36 @@
       "Deuxième paragraphe..."
     ],
     "contenu": {
-      "calques": [
+      "medias": [
         {
-          "src": "assets/images/foret-fond.webp",
-          "vitesse": "lente"
+          "id": "ch02-fond",
+          "src": "assets/images/ch-02/sc-01/c50000.png",
+          "cible": ".parallax-arriere img",
+          "alt": "Calque d'arrière-plan"
         },
         {
-          "src": "assets/images/foret-avant.webp",
-          "vitesse": "rapide"
+          "id": "ch02-milieu3",
+          "src": "assets/images/ch-02/sc-01/c40000.png",
+          "cible": ".parallax-milieu3 img",
+          "alt": "Calque intermédiaire 3"
+        },
+        {
+          "id": "ch02-milieu2",
+          "src": "assets/images/ch-02/sc-01/c30000.png",
+          "cible": ".parallax-milieu2 img",
+          "alt": "Calque intermédiaire 2"
+        },
+        {
+          "id": "ch02-milieu1",
+          "src": "assets/images/ch-02/sc-01/c20000.png",
+          "cible": ".parallax-milieu1 img",
+          "alt": "Calque intermédiaire 1"
+        },
+        {
+          "id": "ch02-avant",
+          "src": "assets/images/ch-02/sc-01/c10000.png",
+          "cible": ".parallax-avant img",
+          "alt": "Calque de premier plan"
         }
       ]
     }
@@ -53,16 +121,7 @@
       "Deuxième paragraphe..."
     ],
     "contenu": {
-      "calques": [
-        {
-          "src": "assets/images/foret-fond.webp",
-          "vitesse": "lente"
-        },
-        {
-          "src": "assets/images/foret-avant.webp",
-          "vitesse": "rapide"
-        }
-      ]
+      "medias": []
     }
   },
   {
