@@ -112,3 +112,14 @@
         transform: translateX(-100%);
     }
 }
+
+/* RESPONSIVE - GROS ÉCRANS */
+
+@media (max-width: 2000px) {
+
+.intro-recit  {
+    position: absolute;
+    width: 800%;
+}
+
+}
