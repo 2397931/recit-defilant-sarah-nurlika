@@ -21,4 +21,24 @@ export function animate() {
       }
     });
   });
+
+  // Scène 1 : les pieds partent de la droite et retrouvent leur position initiale.
+  const pieds = document.querySelector(".scene-ch05-01-pieds");
+  const scene = document.querySelector(".scene-ch05-01");
+
+  if (pieds && scene) {
+    gsap.fromTo(pieds,
+      { xPercent: 35 },
+      {
+        xPercent: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: scene,
+          start: "top 85%",
+          end: "center 45%",
+          scrub: true
+        }
+      }
+    );
+  }
 }
