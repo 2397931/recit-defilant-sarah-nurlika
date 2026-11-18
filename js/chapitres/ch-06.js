@@ -23,15 +23,19 @@ export function animate() {
   const spritesheet = document.querySelector(".scene-ch06-02-spritesheet");
 
   if (scene && spritesheet) {
-    const nombreImages = 5;
-    const dureeImage = 0.18;
-    const positions = Array.from(
-      { length: nombreImages },
-      (_, i) => `${(i / (nombreImages - 1)) * 100}% 0%`
-    );
-
-    // Les frames changent à intervalles fixes, sans être liées au scroll.
+    // Spritesheet : 4 colonnes, 2 rangées (la 5e image en bas à gauche).
+    // Le cadre reste fixe : seule la portion visible de l'image change.
+    const positions = [
+      "0% 0%",
+      "33.333333% 0%",
+      "66.666667% 0%",
+      "100% 0%",
+      "0% 100%"
+    ];
     const lecture = { frame: 0 };
+    const nombreImages = positions.length;
+    const dureeImage = 0.18;
+
     gsap.to(lecture, {
       frame: nombreImages,
       duration: nombreImages * dureeImage,
