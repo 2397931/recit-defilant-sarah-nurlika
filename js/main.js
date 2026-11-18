@@ -1,10 +1,15 @@
 
-async function chargerMedias() {
+async function chargerContenu() {
   const reponse = await fetch("./data/data.json");
   if (!reponse.ok) throw new Error("Impossible de charger data/data.json");
   const chapitres = await reponse.json();
 
   chapitres.filter(c => c.responsable === "Nurlika").forEach(chapitre => {
+    (chapitre.texte ?? []).forEach((texte, index) => {
+      const paragraphe = document.querySelector("#" + chapitre.id + " #p" + (index + 1));
+      if (paragraphe) paragraphe.textContent = texte;
+    });
+
     (chapitre.contenu?.medias ?? []).forEach(media => {
       if (media.cible) {
         const image = document.querySelector(media.cible);
@@ -41,7 +46,7 @@ async function chargerMedias() {
   });
 }
 
-chargerMedias().catch(erreur => console.error("Chargement des médias :", erreur));
+chargerContenu().catch(erreur => console.error("Chargement du récit :", erreur));
 
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
