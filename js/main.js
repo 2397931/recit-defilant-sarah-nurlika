@@ -46,13 +46,15 @@ async function chargerContenu() {
   });
 }
 
-chargerContenu().catch(erreur => console.error("Chargement du récit :", erreur));
+const contenuCharge = chargerContenu();
 
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-animateChapitre1();
+contenuCharge
+  .then(() => animateChapitre1())
+  .catch(erreur => console.error("Chargement du récit :", erreur));
 animateChapitre4();
 
 const progression = document.querySelector("#progression");
