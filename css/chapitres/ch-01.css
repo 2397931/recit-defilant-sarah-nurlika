@@ -1,5 +1,6 @@
 /* INTRO — spritesheet horizontal de 13 images.
    Une frame occupe toute la fenêtre .intro-recit. */
+/* Chatastrophe title: 13 horizontal frames, without distortion. */
 .scene1 {
     width: 100%;
     min-height: 100svh;
@@ -11,7 +12,7 @@
 
 .intro-recit {
     position: relative;
-    width: 100%;
+    width: min(100%, 1000px);
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
@@ -20,23 +21,22 @@
 
 .intro-recit img {
     position: absolute;
-    inset: 0 auto auto 0;
+    top: 0;
+    left: 0;
     display: block;
     width: 1300%;
-    height: 100%;
+    height: auto;
     max-width: none;
-    animation: animation-chatastrophe 1.3s steps(12, end) infinite;
+    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
     will-change: transform;
 }
 
 @keyframes animation-chatastrophe {
-    from { transform: translateX(0); }
-    to { transform: translateX(-92.3076923%); }
+    to { transform: translateX(-100%); }
 }
 
 @media (max-width: 700px) {
     .scene1 { min-height: 75svh; padding: 1rem; }
-    .intro-recit { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -136,16 +136,6 @@
     }
 }
 
-/* RESPONSIVE - GROS ÉCRANS */
-
-@media (max-width: 2000px) {
-
-.intro-recit  {
-    position: absolute;
-    width: 800%;
-}
-
-}
 /* Médias supplémentaires chargés depuis data/data.json */
 .media-nurlika {
     width: min(90%, 1100px);
