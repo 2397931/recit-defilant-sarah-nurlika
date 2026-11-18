@@ -20,13 +20,15 @@
           "id": "ch01-sc02",
           "src": "assets/images/ch-01/sc-02/spritesheet-ch-1_sc2.png",
           "cible": null,
-          "alt": "Spritesheet de la scène 2 du chapitre 1"
+          "alt": "Spritesheet de la scène 2 du chapitre 1",
+          "insertion": "after:#la-tradition h2"
         },
         {
           "id": "ch01-sc03",
           "src": "assets/images/ch-01/sc-03/spritesheet-ch1_sc3.png",
           "cible": null,
-          "alt": "Spritesheet de la scène 3 du chapitre 1"
+          "alt": "Spritesheet de la scène 3 du chapitre 1",
+          "insertion": "after:.media-ch01-sc02"
         },
         {
           "id": "ch01-sc04",
@@ -38,19 +40,25 @@
           "id": "ch01-sc05-c1",
           "src": "assets/images/ch-01/sc-05/sc5-c1.webp",
           "cible": null,
-          "alt": "Image 1 de la scène 5 du chapitre 1"
+          "alt": "Image 1 de la scène 5 du chapitre 1",
+          "insertion": "after:#la-tradition #p3",
+          "groupe": "scene5"
         },
         {
           "id": "ch01-sc05-c2",
           "src": "assets/images/ch-01/sc-05/sc5-c2.webp",
           "cible": null,
-          "alt": "Image 2 de la scène 5 du chapitre 1"
+          "alt": "Image 2 de la scène 5 du chapitre 1",
+          "insertion": "after:#la-tradition #p3",
+          "groupe": "scene5"
         },
         {
           "id": "ch01-sc05-c3",
           "src": "assets/images/ch-01/sc-05/sc5-c3.webp",
           "cible": null,
-          "alt": "Image 3 de la scène 5 du chapitre 1"
+          "alt": "Image 3 de la scène 5 du chapitre 1",
+          "insertion": "after:#la-tradition #p3",
+          "groupe": "scene5"
         },
         {
           "id": "ch01-sc07",
