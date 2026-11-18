@@ -17,4 +17,35 @@ export function animate() {
       }
     });
   });
+
+  // Scène 2 : les images s'enchaînent automatiquement, indépendamment du scroll.
+  const scene = document.querySelector(".scene-ch06-02");
+  const images = gsap.utils.toArray(".scene-ch06-02-frame");
+
+  if (scene && images.length) {
+    gsap.set(images, { opacity: 0 });
+    gsap.set(images[0], { opacity: 1 });
+
+    const animation = gsap.timeline({ repeat: -1 });
+    images.forEach((image, index) => {
+      animation.set(images, { opacity: 0 }, index * 0.18);
+      animation.set(image, { opacity: 1 }, index * 0.18);
+    });
+    animation.set({}, {}, images.length * 0.18);
+
+    // Le défilement ne contrôle que l'apparition du bloc complet.
+    gsap.fromTo(scene,
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: scene,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  }
 }
