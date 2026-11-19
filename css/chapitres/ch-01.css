@@ -133,14 +133,17 @@
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
-    bottom: 22vw;
-    scale: .4;
+    bottom: 15vw;
+    scale: 0.8;
     background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
     background-repeat: no-repeat;
     background-size: 400% 400%;
     animation: livre-mains 1.3s steps(1, end) infinite;
 }
-.scene4 img { display: none; }
+
+.scene4 img {
+    display: none;
+}
 
 @keyframes livre-mains {
     0.00000000% {
@@ -352,7 +355,11 @@
         height: 55vw;
         min-height: 220px;
     }
-    .scene4 { height: auto; min-height: 0; }
+
+    .scene4 {
+        height: auto;
+        min-height: 0;
+    }
 
     .scene7 {
         height: auto;
