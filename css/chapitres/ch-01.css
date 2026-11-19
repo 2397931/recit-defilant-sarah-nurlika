@@ -30,8 +30,60 @@
 
 
 @keyframes animation-chatastrophe {
-    to {
-        transform: translateX(-100%);
+    0.00000000% {
+        background-position: 0% 0%;
+    }
+
+    7.69230769% {
+        background-position: 33.333333% 0%;
+    }
+
+    15.38461538% {
+        background-position: 66.666667% 0%;
+    }
+
+    23.07692308% {
+        background-position: 100% 0%;
+    }
+
+    30.76923077% {
+        background-position: 0% 33.333333%;
+    }
+
+    38.46153846% {
+        background-position: 33.333333% 33.333333%;
+    }
+
+    46.15384615% {
+        background-position: 66.666667% 33.333333%;
+    }
+
+    53.84615385% {
+        background-position: 100% 33.333333%;
+    }
+
+    61.53846154% {
+        background-position: 0% 66.666667%;
+    }
+
+    69.23076923% {
+        background-position: 33.333333% 66.666667%;
+    }
+
+    76.92307692% {
+        background-position: 66.666667% 66.666667%;
+    }
+
+    84.61538462% {
+        background-position: 100% 66.666667%;
+    }
+
+    92.30769231% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 100%;
     }
 }
 
@@ -45,9 +97,7 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-    .intro-recit img {
-        animation: none;
-    }
+    .intro-recit { animation: none; }
 }
 
 
@@ -261,7 +311,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .intro-recit img,
+    .intro-recit,
     .scene4 img,
     .scene7 img,
     .scene8 img,
@@ -270,16 +320,3 @@
     }
 }
 
-@media (max-width: 1950px) {
-    .intro-recit img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        display: block;
-        width: 400%;
-        height: auto;
-        max-width: none;
-        animation: animation-chatastrophe 1.3s steps(13, end) infinite;
-        will-change: transform;
-    }
-}
