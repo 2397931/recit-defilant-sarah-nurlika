@@ -1,6 +1,5 @@
-/* INTRO — spritesheet horizontal de 13 images.
-   Une frame occupe toute la fenêtre .intro-recit. */
-/* Chatastrophe: stationary 1920 x 1080 viewport; display one of 13 horizontal frames at a time. */
+/* INTRO : spritesheet 4 x 4, 13 frames utiles (2048 x 1152).
+   Chaque cellule fait 512 x 288. La fenêtre reste fixe et sans déformation. */
 .scene1 {
     width: 100%;
     min-height: 100svh;
@@ -17,22 +16,32 @@
     margin-inline: auto;
     overflow: hidden;
     line-height: 0;
+    background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png");
+    background-size: 400% 400%;
+    background-repeat: no-repeat;
+    animation: animation-chatastrophe 1.3s steps(1, end) infinite;
 }
 
+/* L'image HTML reste disponible comme fallback mais n'est pas affichée en double. */
 .intro-recit img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 400%;
-    height: auto;
-    max-width: none;
-    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
-    will-change: transform;
+    display: none;
 }
 
 @keyframes animation-chatastrophe {
-    to { transform: translateX(-100%); }
+    0.00000000% { background-position: 0% 0%; }
+    7.69230769% { background-position: 33.333333% 0%; }
+    15.38461538% { background-position: 66.666667% 0%; }
+    23.07692308% { background-position: 100% 0%; }
+    30.76923077% { background-position: 0% 33.333333%; }
+    38.46153846% { background-position: 33.333333% 33.333333%; }
+    46.15384615% { background-position: 66.666667% 33.333333%; }
+    53.84615385% { background-position: 100% 33.333333%; }
+    61.53846154% { background-position: 0% 66.666667%; }
+    69.23076923% { background-position: 33.333333% 66.666667%; }
+    76.92307692% { background-position: 66.666667% 66.666667%; }
+    84.61538462% { background-position: 100% 66.666667%; }
+    92.30769231% { background-position: 0% 100%; }
+    100% { background-position: 0% 100%; }
 }
 
 @media (max-width: 700px) {
@@ -40,9 +49,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .intro-recit img { animation: none; }
+    .intro-recit { animation: none; }
 }
-
 
 
 /*Pour les paragraphes du chapitre 1*/
@@ -185,23 +193,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .intro-recit img,
+    .intro-recit,
     .scene4 img,
     .scene7 img,
     .scene8 img,
     .scene7 { animation: none; }
-}
-
-@media (max-width: 1950px) {
-   .intro-recit img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 400%;
-    height: auto;
-    max-width: none;
-    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
-    will-change: transform;
-} 
 }
