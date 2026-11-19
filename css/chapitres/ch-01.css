@@ -295,7 +295,8 @@
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
-    scale: .4;
+    bottom: 15vw;
+    scale: 0.8;
     background-image: url("../../assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp");
     background-repeat: no-repeat;
     background-size: 400% 400%;
