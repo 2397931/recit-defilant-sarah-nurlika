@@ -17,6 +17,7 @@
     margin-inline: auto;
     overflow: hidden;
     line-height: 0;
+    scale: 0.7;
 }
 
 .intro-recit img {
@@ -31,16 +32,19 @@
     will-change: transform;
 }
 
+
 @keyframes animation-chatastrophe {
-    to { transform: translateX(-100%); }
+    to {
+        transform: translateX(-100%);
+    }
 }
 
-@media (max-width: 700px) {
-    .scene1 { min-height: 75svh; padding: 1rem; }
-}
+
 
 @media (prefers-reduced-motion: reduce) {
-    .intro-recit img { animation: none; }
+    .intro-recit img {
+        animation: none;
+    }
 }
 
 
@@ -112,20 +116,61 @@
 }
 
 @keyframes scene7-images {
-    0.00000000% { background-position: 0% 0%; }
-    7.69230769% { background-position: 33.333333% 0%; }
-    15.38461538% { background-position: 66.666667% 0%; }
-    23.07692308% { background-position: 100% 0%; }
-    30.76923077% { background-position: 0% 33.333333%; }
-    38.46153846% { background-position: 33.333333% 33.333333%; }
-    46.15384615% { background-position: 66.666667% 33.333333%; }
-    53.84615385% { background-position: 100% 33.333333%; }
-    61.53846154% { background-position: 0% 66.666667%; }
-    69.23076923% { background-position: 33.333333% 66.666667%; }
-    76.92307692% { background-position: 66.666667% 66.666667%; }
-    84.61538462% { background-position: 100% 66.666667%; }
-    92.30769231% { background-position: 0% 100%; }
-    100% { background-position: 0% 100%; }
+    0.00000000% {
+        background-position: 0% 0%;
+    }
+
+    7.69230769% {
+        background-position: 33.333333% 0%;
+    }
+
+    15.38461538% {
+        background-position: 66.666667% 0%;
+    }
+
+    23.07692308% {
+        background-position: 100% 0%;
+    }
+
+    30.76923077% {
+        background-position: 0% 33.333333%;
+    }
+
+    38.46153846% {
+        background-position: 33.333333% 33.333333%;
+    }
+
+    46.15384615% {
+        background-position: 66.666667% 33.333333%;
+    }
+
+    53.84615385% {
+        background-position: 100% 33.333333%;
+    }
+
+    61.53846154% {
+        background-position: 0% 66.666667%;
+    }
+
+    69.23076923% {
+        background-position: 33.333333% 66.666667%;
+    }
+
+    76.92307692% {
+        background-position: 66.666667% 66.666667%;
+    }
+
+    84.61538462% {
+        background-position: 100% 66.666667%;
+    }
+
+    92.30769231% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 100%;
+    }
 }
 
 /*SCÈNE 8*/
@@ -156,6 +201,7 @@
     margin: 3rem auto;
     text-align: center;
 }
+
 .media-nurlika img {
     display: block;
     width: 100%;
@@ -163,6 +209,7 @@
     object-fit: contain;
     margin: 0 auto;
 }
+
 .media-scene5 {
     display: flex;
     align-items: center;
@@ -170,38 +217,64 @@
     flex-wrap: wrap;
     gap: 1rem;
 }
-.media-scene5 img { width: min(100%, 900px); }
+
+.media-scene5 img {
+    width: min(100%, 900px);
+}
 
 @media (min-width: 1921px) {
-    .scene1 { padding-block: 4rem; }
-    #la-tradition p { max-width: 900px; }
+    .scene1 {
+        padding-block: 4rem;
+    }
+
+    #la-tradition p {
+        max-width: 900px;
+    }
 }
 
 @media (max-width: 700px) {
-    .scene1 { min-height: 75svh; padding: 1rem; }
-    .scene4, .scene8 { height: 55vw; min-height: 220px; }
-    .scene7 { height: auto; min-height: 0; }
-    #la-tradition p { margin-block: 2.5rem; }
+    .scene1 {
+        min-height: 75svh;
+        padding: 1rem;
+    }
+
+    .scene4,
+    .scene8 {
+        height: 55vw;
+        min-height: 220px;
+    }
+
+    .scene7 {
+        height: auto;
+        min-height: 0;
+    }
+
+    #la-tradition p {
+        margin-block: 2.5rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .intro-recit img,
     .scene4 img,
     .scene7 img,
     .scene8 img,
-    .scene7 { animation: none; }
+    .scene7 {
+        animation: none;
+    }
 }
 
 @media (max-width: 1950px) {
-   .intro-recit img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 400%;
-    height: auto;
-    max-width: none;
-    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
-    will-change: transform;
-} 
+    .intro-recit img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 400%;
+        height: auto;
+        max-width: none;
+        animation: animation-chatastrophe 1.3s steps(13, end) infinite;
+        will-change: transform;
+    }
 }
