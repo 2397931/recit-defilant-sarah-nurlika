@@ -11,12 +11,12 @@
 
 .intro-recit {
     position: relative;
-    width: min(100%, 1920px);
+    width: min(100%, 960px);
+    height: auto;
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
-    line-height: 0;
-    scale: 0.7;
+    scale: 1;
     background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png");
     background-size: 400% 400%;
     background-repeat: no-repeat;
@@ -102,6 +102,9 @@
     position: relative;
     width: min(100%, 960px);
     height: auto;
+    position: relative;
+    bottom: 10vw;
+    right: 2.5vw;
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
