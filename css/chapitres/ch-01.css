@@ -1,6 +1,5 @@
-/* INTRO — spritesheet horizontal de 13 images.
-   Une frame occupe toute la fenêtre .intro-recit. */
-/* Chatastrophe: stationary 1920 x 1080 viewport; display one of 13 horizontal frames at a time. */
+/* INTRO : spritesheet 4 x 4, 13 frames utiles (2048 x 1152).
+   Chaque cellule fait 512 x 288. La fenêtre reste fixe et sans déformation. */
 .scene1 {
     width: 100%;
     min-height: 100svh;
@@ -18,24 +17,28 @@
     overflow: hidden;
     line-height: 0;
     scale: 0.7;
+    background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png");
+    background-size: 400% 400%;
+    background-repeat: no-repeat;
+    animation: animation-chatastrophe 1.3s steps(1, end) infinite;
 }
 
+/* L'image HTML reste disponible comme fallback mais n'est pas affichée en double. */
 .intro-recit img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 400%;
-    height: auto;
-    max-width: none;
-    animation: animation-chatastrophe 1.3s steps(13, end) infinite;
-    will-change: transform;
+    display: none;
 }
 
 
 @keyframes animation-chatastrophe {
     to {
         transform: translateX(-100%);
+    }
+}
+
+@media (max-width: 700px) {
+    .scene1 {
+        min-height: 75svh;
+        padding: 1rem;
     }
 }
 
@@ -46,7 +49,6 @@
         animation: none;
     }
 }
-
 
 
 /*Pour les paragraphes du chapitre 1*/
