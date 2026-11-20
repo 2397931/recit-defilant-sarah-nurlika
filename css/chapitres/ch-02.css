@@ -102,13 +102,15 @@
 
 /* ANIMATIONS PARALLAXE */
 
+/* L'arrière-plan part plus haut et rejoint la position verticale
+   finale de .parallax-milieu1 (translateY(13%)) pendant le défilement. */
 @keyframes mouvement-arriere {
     from {
-        transform: translateY(-4%);
+        transform: translateY(-35%);
     }
 
     to {
-        transform: translateY(4%);
+        transform: translateY(13%);
     }
 }
 
