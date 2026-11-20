@@ -1,3 +1,5 @@
+import { createProgressionBar } from "./progression.js";
+
 
 async function chargerContenu() {
   const reponse = await fetch("./data/data.json");
@@ -47,6 +49,8 @@ async function chargerContenu() {
 }
 
 const contenuCharge = chargerContenu();
+
+createProgressionBar();
 
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
