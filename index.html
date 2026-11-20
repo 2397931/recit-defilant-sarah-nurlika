@@ -15,8 +15,8 @@
 <body>
 
   <!-- BARRE DE PROGRESSION -->
-  <div class="progression" id="progression" data-chapitre="intro">
-    <div class="barre_progression"></div>
+  <div class="progression" id="progression" data-chapitre="intro" v-cloak>
+    <div class="barre_progression" :style="{ transform: 'scaleY(' + progress + ')' }"></div>
   </div>
 
   <main id="recit">
@@ -121,11 +121,13 @@
     </section>
   </main>
 
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <!-- type="module" : main.js peut importer les fichiers des chapitres -->
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/progression.js"></script>
 </body>
 
 </html>
