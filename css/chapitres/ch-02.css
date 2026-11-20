@@ -106,7 +106,7 @@
    finale de .parallax-milieu1 (translateY(13%)) pendant le défilement. */
 @keyframes mouvement-arriere {
     from {
-        transform: translateY(-35%);
+        transform: translateY(-45%);
     }
 
     to {
@@ -116,41 +116,41 @@
 
 @keyframes mouvement-milieu3 {
     from {
-        transform: translateY(-7%);
+        transform: translateY(-25%);
     }
 
     to {
-        transform: translateY(7%);
+        transform: translateY(23%);
     }
 }
 
 @keyframes mouvement-milieu2 {
     from {
-        transform: translateY(-10%);
+        transform: translateY(-4%);
     }
 
     to {
-        transform: translateY(10%);
+        transform: translateY(1%);
     }
 }
 
 @keyframes mouvement-milieu1 {
     from {
-        transform: translateY(-13%);
+        transform: translateY(-1%);
     }
 
     to {
-        transform: translateY(13%);
+        transform: translateY(1%);
     }
 }
 
 @keyframes mouvement-avant {
     from {
-        transform: translateY(-16%);
+        transform: translateY(-1%);
     }
 
     to {
-        transform: translateY(16%);
+        transform: translateY(1%);
     }
 }
 
