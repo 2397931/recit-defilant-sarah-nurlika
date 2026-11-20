@@ -23,6 +23,7 @@ export function animate() {
     mask: "lines",
   });
 
+
   const animationTexte = gsap.timeline({
 
     scrollTrigger: {

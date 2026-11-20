@@ -392,16 +392,69 @@
     width: min(100%, 900px);
 }
 
+/*Grand écran responsive*/
 @media (min-width: 1921px) {
     .scene1 {
         padding-block: 4rem;
     }
 
     #la-tradition p {
-        max-width: 900px;
+        max-width: 600px;
     }
+
+    .scene4 {
+        position: relative;
+        width: min(100%, 960px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        overflow: hidden;
+        bottom: 10vw;
+        scale: 0.8;
+        background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
+        background-repeat: no-repeat;
+        background-size: 400% 400%;
+        animation: livre-mains 1.3s steps(1, end) infinite;
+    }
+
+
+    .scene7 {
+        position: relative;
+        width: min(100%, 960px);
+        height: auto;
+        position: relative;
+        bottom: 10vw;
+        right: 2vw;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        overflow: hidden;
+        scale: 1;
+        background-image: url("../../assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp");
+        background-repeat: no-repeat;
+        background-size: 400% 400%;
+        animation: scene7-images 1.3s steps(1, end) infinite;
+    }
+
+
+    .scene8 {
+        position: relative;
+        width: min(100%, 960px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        overflow: hidden;
+        bottom: 10vw;
+        scale: 0.8;
+        background-image: url("../../assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp");
+        background-repeat: no-repeat;
+        background-size: 400% 400%;
+        animation: pere-livre 1.3s steps(1, end) infinite;
+    }
+
+
 }
 
+/*Responsive mobile*/
 @media (max-width: 700px) {
     .scene1 {
         min-height: 75svh;
