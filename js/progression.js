@@ -10,11 +10,11 @@ export function createProgressionBar() {
                 const max = document.documentElement.scrollHeight - window.innerHeight;
                 this.progress = max > 0 ? window.scrollY / max : 0;
 
+
             }
         },
         mounted() {
-            window.addEventListener("scroll", this.updateProgress, { passive: true });
-            window.addEventListener("resize", this.updateProgress);
+            window.addEventListener("scroll", this.updateProgress);
             this.updateProgress();
         }
     }).mount("#barre-progression");
