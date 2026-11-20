@@ -57,19 +57,6 @@ contenuCharge
   .catch(erreur => console.error("Chargement du récit :", erreur));
 animateChapitre4();
 
-const progression = document.querySelector("#progression");
-const sections = document.querySelectorAll(".intro-recit, .chapitre");
-const observateur = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) progression.dataset.chapitre = entry.target.dataset.chapitre;
-  });
-}, {
-  root: null,
-  rootMargin: "-40% 0px -40% 0px",
-  threshold: 0
-});
-sections.forEach(section => observateur.observe(section));
-
 const titresChapitres = document.querySelectorAll(
   "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
   "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
