@@ -1,4 +1,5 @@
-/* Barre de progression */
+/* Barre de progression Vue : remplissage vertical, couleurs par chapitre */
+[v-cloak] { display: none; }
 .progression {
     position: fixed;
     top: 0;
@@ -26,13 +27,6 @@
 .progression[data-chapitre="5"] .barre_progression { background-color: #457b9d; }
 .progression[data-chapitre="6"] .barre_progression { background-color: #9b5de5; }
 
-@keyframes progression-scroll { to { transform: scaleY(1); } }
-@supports (animation-timeline: scroll()) {
-    .barre_progression {
-        animation: progression-scroll linear both;
-        animation-timeline: scroll();
-    }
-}
 
 /* Mise en page fluide et lisible sur toutes les largeurs */
 html { scroll-behavior: smooth; }
