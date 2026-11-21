@@ -9,15 +9,18 @@ export function createProgressionBar() {
         methods: {
             updateProgress() {
                 const max = document.documentElement.scrollHeight - window.innerHeight;
-                this.progress = max > 0 ? window.scrollY / max : 0;
+                this.progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
 
-                // Changer de couleur dès qu'un nouveau chapitre entre dans l'écran.
-                const sections = document.querySelectorAll(".intro-recit, .chapitre");
+                // Change la couleur dès que le début d'un chapitre atteint le haut de l'écran.
+                const sections = document.querySelectorAll(".intro-recit[data-chapitre], .chapitre[data-chapitre]");
                 let chapitreActif = "intro";
+                let dernierDebut = -Infinity;
 
                 sections.forEach(section => {
-                    if (section.getBoundingClientRect().top <= window.innerHeight / 2) {
-                        chapitreActif = section.dataset.chapitre || chapitreActif;
+                    const debut = section.getBoundingClientRect().top;
+                    if (debut <= 8 && debut > dernierDebut) {
+                        chapitreActif = section.dataset.chapitre;
+                        dernierDebut = debut;
                     }
                 });
 
