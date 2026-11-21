@@ -1,32 +1,35 @@
 export function animate() {
-    // Anime chaque paragraphe du chapitre 2 ligne par ligne au défilement.
-    const chapitre = document.querySelector("#la-preparation");
-    if (!chapitre) return;
-
-    const paragraphes = chapitre.querySelectorAll("#p2, #p3, #p4");
+    // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
+    const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4");
 
     paragraphes.forEach(paragraphe => {
         if (!paragraphe.textContent.trim()) return;
 
-        const split = SplitText.create(paragraphe, {
+        const texte = SplitText.create(paragraphe, {
             type: "lines",
-            mask: "lines",
-            linesClass: "ligne-chapitre2"
+            mask: "lines"
         });
 
-        gsap.from(split.lines, {
-            yPercent: 100,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.16,
-            ease: "power2.out",
+        // Les lignes sont cachées dès la création de l'animation.
+        gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+
+        const animationTexte = gsap.timeline({
             scrollTrigger: {
-                // Le texte à droite commence quand on entre dans le chapitre 2.
-                trigger: paragraphe.id === "p2" ? chapitre : paragraphe,
-                start: paragraphe.id === "p2" ? "top 70%" : "top 85%",
-                toggleActions: "play none none reverse",
-                invalidateOnRefresh: true
+                trigger: paragraphe,
+                start: "top 50%",
+                end: "bottom 35%",
+                toggleActions: "play reverse play reverse",
+                // Décommenter pour voir les limites de chaque zone :
+                // markers: true
             }
+        });
+
+        animationTexte.to(texte.lines, {
+            yPercent: 0,
+            opacity: 1,
+            stagger: 0.2,
+            duration: 0.6,
+            ease: "sine.out"
         });
     });
 }
