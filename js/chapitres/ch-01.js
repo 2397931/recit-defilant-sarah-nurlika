@@ -20,7 +20,8 @@ export function animate() {
         trigger: paragraphe,
         start: "top 50%",
         end: "bottom 35%",
-        toggleActions: "play reverse play reverse"
+        toggleActions: "play reverse play reverse",
+        markers: true
       }
     });
 
@@ -45,7 +46,8 @@ export function animate() {
         trigger,
         start: "top 50%",
         end: "bottom 35%",
-        toggleActions: "play reverse play reverse"
+        toggleActions: "play reverse play reverse",
+        markers: true
       }
     });
   });
