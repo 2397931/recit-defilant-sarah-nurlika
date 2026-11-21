@@ -1,6 +1,11 @@
 import { createProgressionBar } from "./progression.js";
+import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
+import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+window.nav = createProgressionBar();
 
+// Charge les textes et les images des chapitres 1-3 du data.json et les affiche dans le HTML.
 async function chargerContenu() {
   const reponse = await fetch("./data/data.json");
   if (!reponse.ok) throw new Error("Impossible de charger data/data.json");
@@ -50,12 +55,6 @@ async function chargerContenu() {
 
 const contenuCharge = chargerContenu();
 
-createProgressionBar();
-
-import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
-import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
 contenuCharge
   .then(() => animateChapitre1())
   .catch(erreur => console.error("Chargement du récit :", erreur));

@@ -1,5 +1,8 @@
 /* Barre de progression Vue : remplissage vertical, couleurs par chapitre */
-[v-cloak] { display: none; }
+[v-cloak] {
+    display: none;
+}
+
 .progression {
     position: fixed;
     top: 0;
@@ -8,9 +11,11 @@
     height: 100vh;
     height: 100svh;
     z-index: 9999;
-    background-color: rgba(80,80,80,.35);
+    /*background-color: red;*/
+    background-color: rgba(255, 255, 255, 0.2);
     pointer-events: none;
 }
+
 .barre_progression {
     width: 100%;
     height: 100%;
@@ -19,24 +24,55 @@
     background-color: #fff;
     transition: background-color .4s ease;
 }
-.progression[data-chapitre="intro"] .barre_progression { background-color: #fff; }
-.progression[data-chapitre="1"] .barre_progression { background-color: #e85d75; }
-.progression[data-chapitre="2"] .barre_progression { background-color: #f4a261; }
-.progression[data-chapitre="3"] .barre_progression { background-color: #e9c46a; }
-.progression[data-chapitre="4"] .barre_progression { background-color: #2a9d8f; }
-.progression[data-chapitre="5"] .barre_progression { background-color: #457b9d; }
-.progression[data-chapitre="6"] .barre_progression { background-color: #9b5de5; }
+
+.progression[data-chapitre="intro"] .barre_progression {
+    background-color: #fff;
+}
+
+.progression[data-chapitre="1"] .barre_progression {
+    background-color: #e85d75;
+}
+
+.progression[data-chapitre="2"] .barre_progression {
+    background-color: #f4a261;
+}
+
+.progression[data-chapitre="3"] .barre_progression {
+    background-color: #e9c46a;
+}
+
+.progression[data-chapitre="4"] .barre_progression {
+    background-color: #2a9d8f;
+}
+
+.progression[data-chapitre="5"] .barre_progression {
+    background-color: #457b9d;
+}
+
+.progression[data-chapitre="6"] .barre_progression {
+    background-color: #9b5de5;
+}
 
 
 /* Mise en page fluide et lisible sur toutes les largeurs */
-html { scroll-behavior: smooth; }
-body { overflow-x: hidden; }
-#recit { width: 100%; }
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+#recit {
+    width: 100%;
+}
+
 .chapitre {
     width: min(100%, 1920px);
     margin-inline: auto;
     padding-inline: clamp(1rem, 4vw, 5rem);
 }
+
 #la-tradition h2,
 #la-preparation h2,
 #le-desastre h2,
@@ -51,6 +87,9 @@ body { overflow-x: hidden; }
     margin: clamp(3rem, 6vw, 5rem) auto clamp(1.5rem, 3vw, 2.5rem);
     font-family: "Leckerli";
 }
+
 @media (min-width: 1921px) {
-    .chapitre { padding-inline: clamp(5rem, 8vw, 10rem); }
+    .chapitre {
+        padding-inline: clamp(5rem, 8vw, 10rem);
+    }
 }
