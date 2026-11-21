@@ -4,7 +4,7 @@ export function animate() {
     "#la-tradition #p1, #la-tradition #p2, #la-tradition #p3"
   );
 
-  paragraphes.forEach(paragraphe => {
+  paragraphes.forEach((paragraphe, index) => {
     if (!paragraphe.textContent.trim()) return;
 
     const texte = SplitText.create(paragraphe, {
@@ -13,7 +13,7 @@ export function animate() {
     });
 
     // Masquer toutes les lignes jusqu'à l'entrée dans leur zone ScrollTrigger.
-    gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+    gsap.set(texte.lines, { yPercent: 100, x: index === 1 ? 35 : -35, opacity: 0 });
 
     const animationTexte = gsap.timeline({
       scrollTrigger: {
@@ -27,6 +27,7 @@ export function animate() {
 
     animationTexte.to(texte.lines, {
       yPercent: 0,
+      x: 0,
       opacity: 1,
       stagger: 0.2,
       duration: 0.6,
@@ -34,7 +35,7 @@ export function animate() {
     });
   });
 
-  // Conserver les mouvements des scènes sans déplacer les paragraphes.
+  // Conserver les mouvements des scènes indépendamment des paragraphes.
   [
     { scene: ".scene4", trigger: "#la-tradition #p1", x: 400 },
     { scene: ".scene7", trigger: "#la-tradition #p2", x: -400 },
