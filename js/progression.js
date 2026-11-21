@@ -16,7 +16,7 @@ export function createProgressionBar() {
                 let chapitreActif = "intro";
 
                 sections.forEach(section => {
-                    if (section.getBoundingClientRect().top <= window.innerHeight) {
+                    if (section.getBoundingClientRect().top <= window.innerHeight / 2) {
                         chapitreActif = section.dataset.chapitre || chapitreActif;
                     }
                 });
