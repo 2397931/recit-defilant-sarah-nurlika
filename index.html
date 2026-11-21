@@ -16,7 +16,7 @@
 
   <!-- BARRE DE PROGRESSION -->
   <div id="barre-progression" class="progression" :data-chapitre="chapitre">
-    <div class="barre_progression" :style="{ transform: 'scaleY(' + progress + ')' }"></div>
+    <div class="barre_progression" :style="{ height: (progress * 100) + '%' }"></div>
   </div>
 
   <main id="recit">
