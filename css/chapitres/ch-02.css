@@ -179,3 +179,43 @@
     }
 
 }
+/* Chapitre 2 : grande parallaxe à gauche, texte à droite */
+#la-preparation .preparation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 5rem);
+    width: 100%;
+    margin: 3rem auto;
+}
+#la-preparation .preparation-layout .scene-parallax {
+    width: 100%;
+    height: min(78vh, 820px);
+    min-height: 440px;
+}
+#la-preparation .preparation-layout .scene-parallax img {
+    width: 95%;
+    height: 95%;
+}
+#la-preparation .preparation-texte p {
+    max-width: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    text-align: left;
+}
+@media (max-width: 800px) {
+    #la-preparation .preparation-layout {
+        grid-template-columns: 1fr;
+    }
+    #la-preparation .preparation-layout .scene-parallax {
+        height: 65vh;
+        min-height: 300px;
+    }
+    #la-preparation .preparation-layout .scene-parallax img {
+        width: 90%;
+        height: 90%;
+    }
+    #la-preparation .preparation-texte p {
+        padding-inline: 1rem;
+    }
+}
