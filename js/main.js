@@ -1,5 +1,6 @@
 import { createProgressionBar } from "./progression.js";
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
+import { animate as animateChapitre2 } from "./chapitres/ch-02.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -56,7 +57,11 @@ async function chargerContenu() {
 const contenuCharge = chargerContenu();
 
 contenuCharge
-  .then(() => animateChapitre1())
+  .then(() => {
+    animateChapitre1();
+    animateChapitre2();
+    ScrollTrigger.refresh();
+  })
   .catch(erreur => console.error("Chargement du récit :", erreur));
 animateChapitre4();
 
