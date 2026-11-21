@@ -219,3 +219,33 @@
         padding-inline: 1rem;
     }
 }
+
+/* Mise en page de la scène 2 : parallaxe large à gauche, paragraphe p2 à droite. */
+#la-preparation .preparation-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+}
+#la-preparation .preparation-layout .scene-parallax {
+    height: min(85vh, 900px);
+    min-height: 500px;
+}
+#la-preparation .preparation-layout .scene-parallax img {
+    width: 100%;
+    height: 100%;
+}
+#la-preparation .preparation-texte #p2 {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+@media (max-width: 800px) {
+    #la-preparation .preparation-layout {
+        grid-template-columns: 1fr;
+    }
+    #la-preparation .preparation-layout .scene-parallax {
+        height: 65vh;
+        min-height: 300px;
+    }
+}
