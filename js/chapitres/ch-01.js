@@ -1,9 +1,9 @@
 export function animate() {
   // Chaque paragraphe se révèle ligne par ligne et se déplace à l'opposé de son image.
   const scenes = [
-    { paragraphe: "#la-tradition #p1", scene: ".scene4", texteX: -180, imageX: 400 },
-    { paragraphe: "#la-tradition #p2", scene: ".scene7", texteX: 180, imageX: -400 },
-    { paragraphe: "#la-tradition #p3", scene: ".scene8", texteX: -180, imageX: 400 }
+    { paragraphe: "#la-tradition #p1", scene: ".scene4", texteX: -400, imageX: 400 },
+    { paragraphe: "#la-tradition #p2", scene: ".scene7", texteX: 400, imageX: -400 },
+    { paragraphe: "#la-tradition #p3", scene: ".scene8", texteX: -400, imageX: 400 }
   ];
 
   scenes.forEach(({ paragraphe: selecteur, scene, texteX, imageX }) => {
