@@ -2,41 +2,60 @@ export function animate() {
     // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5");
 
-    // Défilement contrôlé : les images changent et la scène glisse horizontalement.
+    // Scène 2 : images synchronisées au défilement et mouvement amplifié.
     const scene2 = document.querySelector("#la-preparation .preparation-layout--scene2");
     if (scene2) {
         const zoneImages = scene2.querySelector(".scene-parallax-frames");
         const frames = gsap.utils.toArray(scene2.querySelectorAll(".frame-scene2"));
-        let frameActive = -1;
 
-        const afficherFrame = index => {
-            if (index === frameActive) return;
-            frameActive = index;
-            frames.forEach((frame, i) => gsap.set(frame, { autoAlpha: i === index ? 1 : 0 }));
-        };
+        if (zoneImages && frames.length) {
+            // Les fichiers 1/4 et 2/3 sont identiques : les positions rendent
+            // chaque étape visible même avec seulement deux poses différentes.
+            const poses = [
+                { x: -65, y: 45, rotation: -7, scale: 0.88 },
+                { x: -20, y: 12, rotation: -2, scale: 0.97 },
+                { x: 25, y: -15, rotation: 3, scale: 1.06 },
+                { x: 70, y: -42, rotation: 8, scale: 1.14 }
+            ];
+            let frameActive = -1;
+            const afficherFrame = index => {
+                if (frameActive === index) return;
+                frameActive = index;
+                frames.forEach((frame, i) => gsap.set(frame, {
+                    autoAlpha: i === index ? 1 : 0
+                }));
+            };
 
-        afficherFrame(0);
+            const mouvement = gsap.timeline({ paused: true });
+            poses.forEach((pose, index) => {
+                if (index === 0) {
+                    mouvement.set(zoneImages, pose, 0);
+                } else {
+                    mouvement.to(zoneImages, {
+                        ...pose,
+                        duration: 1,
+                        ease: "none"
+                    }, index - 1);
+                }
+            });
 
-        ScrollTrigger.create({
-            trigger: scene2,
-            start: "top 80%",
-            end: "bottom 20%",
-            scrub: true,
-            onUpdate: self => {
-                const progression = self.progress;
-                afficherFrame(Math.min(frames.length - 1, Math.floor(progression * frames.length)));
-                // Translation visible en plus du changement d'image.
-                gsap.set(zoneImages, { xPercent: -8 + progression * 16 });
-            },
-            onLeaveBack: () => {
-                afficherFrame(0);
-                gsap.set(zoneImages, { xPercent: -8 });
-            },
-            onLeave: () => {
-                afficherFrame(frames.length - 1);
-                gsap.set(zoneImages, { xPercent: 8 });
-            }
-        });
+            const actualiser = progression => {
+                const p = gsap.utils.clamp(0, 1, progression);
+                afficherFrame(Math.min(frames.length - 1, Math.floor(p * frames.length)));
+                mouvement.progress(p);
+            };
+            actualiser(0);
+
+            ScrollTrigger.create({
+                trigger: scene2,
+                start: "top 80%",
+                end: "bottom 20%",
+                markers: true,
+                onUpdate: self => actualiser(self.progress),
+                onLeaveBack: () => actualiser(0),
+                onLeave: () => actualiser(1)
+            });
+        }
     }
 
     paragraphes.forEach(paragraphe => {
