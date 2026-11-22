@@ -39,17 +39,21 @@ export function animate() {
                 }
             });
 
+            // Ordre demandé : 0001, 0002, 0004, 0003.
+            // La deuxième image apparaît vers le milieu de la section.
+            const ordreFrames = [0, 1, 3, 2];
             const actualiser = progression => {
                 const p = gsap.utils.clamp(0, 1, progression);
-                afficherFrame(Math.min(frames.length - 1, Math.floor(p * frames.length)));
+                const etape = p < 0.5 ? 0 : p < 0.7 ? 1 : p < 0.85 ? 2 : 3;
+                afficherFrame(ordreFrames[etape]);
                 mouvement.progress(p);
             };
             actualiser(0);
 
             ScrollTrigger.create({
                 trigger: scene2,
-                start: "top 60%",
-                end: "top 10%",
+                start: "top bottom",
+                end: "bottom top",
                 markers: true,
                 onUpdate: self => actualiser(self.progress),
                 onLeaveBack: () => actualiser(0),
