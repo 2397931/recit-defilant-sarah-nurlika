@@ -269,3 +269,23 @@
 #la-preparation .scene-parallax-frames .frame-scene2:first-child { opacity: 1; visibility: visible; }
 #la-preparation .preparation-layout--scene2 #p3 { width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
 @media (max-width: 800px) { #la-preparation .preparation-layout--scene2 { min-height: 0; } }
+
+/* Renforcer le mouvement horizontal de la deuxième scène au défilement. */
+#la-preparation .preparation-layout--scene2 {
+    min-height: 150vh;
+    align-items: center;
+}
+#la-preparation .preparation-layout--scene2 .scene-parallax-frames {
+    width: 100%;
+    will-change: transform;
+}
+#la-preparation .preparation-layout--scene2 #p3 {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+@media (max-width: 800px) {
+    #la-preparation .preparation-layout--scene2 { min-height: 90vh; }
+}
