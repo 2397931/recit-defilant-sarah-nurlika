@@ -262,3 +262,10 @@
         min-height: 300px;
     }
 }
+/* Scène 2 : images successives à gauche, paragraphe à droite */
+#la-preparation .preparation-layout--scene2 { min-height: 110vh; }
+#la-preparation .scene-parallax-frames { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+#la-preparation .scene-parallax-frames .frame-scene2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; visibility: hidden; }
+#la-preparation .scene-parallax-frames .frame-scene2:first-child { opacity: 1; visibility: visible; }
+#la-preparation .preparation-layout--scene2 #p3 { width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
+@media (max-width: 800px) { #la-preparation .preparation-layout--scene2 { min-height: 0; } }
