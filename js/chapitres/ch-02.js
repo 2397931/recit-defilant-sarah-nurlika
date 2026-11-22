@@ -48,8 +48,8 @@ export function animate() {
 
             ScrollTrigger.create({
                 trigger: scene2,
-                start: "top 80%",
-                end: "bottom 20%",
+                start: "top 60%",
+                end: "top 10%",
                 markers: true,
                 onUpdate: self => actualiser(self.progress),
                 onLeaveBack: () => actualiser(0),
