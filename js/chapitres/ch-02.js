@@ -2,6 +2,27 @@ export function animate() {
     // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4");
 
+    // Les quatre images changent selon la position du défilement.
+    const scene2 = document.querySelector("#la-preparation .preparation-layout--scene2");
+    if (scene2) {
+        const frames = gsap.utils.toArray(scene2.querySelectorAll(".frame-scene2"));
+        const afficherFrame = index => frames.forEach((frame, i) => {
+            gsap.set(frame, { autoAlpha: i === index ? 1 : 0 });
+        });
+        afficherFrame(0);
+        ScrollTrigger.create({
+            trigger: scene2,
+            start: "top 85%",
+            end: "bottom 15%",
+            onUpdate: self => {
+                const index = Math.min(frames.length - 1, Math.floor(self.progress * frames.length));
+                afficherFrame(index);
+            },
+            onLeaveBack: () => afficherFrame(0),
+            onLeave: () => afficherFrame(frames.length - 1)
+        });
+    }
+
     paragraphes.forEach(paragraphe => {
         if (!paragraphe.textContent.trim()) return;
 
