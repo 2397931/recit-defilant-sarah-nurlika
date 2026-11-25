@@ -403,8 +403,14 @@
         width: min(100%, 1440px);
     }
 
+    /* Garder les paragraphes lisibles au-dessus des spritesheets. */
     #la-tradition p {
+        position: relative;
+        top: 0;
+        z-index: 2;
         max-width: 600px;
+        margin-block: 4rem 2rem;
+        text-align: justify;
     }
 
     .scene4 {
@@ -414,7 +420,8 @@
         aspect-ratio: 16 / 9;
         margin-inline: auto;
         overflow: hidden;
-        bottom: 10vw;
+        bottom: 0;
+        z-index: 1;
         scale: 0.9;
         background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
         background-repeat: no-repeat;
@@ -428,7 +435,8 @@
         width: min(100%, 1280px);
         height: auto;
         position: relative;
-        bottom: 10vw;
+        bottom: 0;
+        z-index: 1;
         right: 2vw;
         aspect-ratio: 16 / 9;
         margin-inline: auto;
@@ -448,7 +456,8 @@
         aspect-ratio: 16 / 9;
         margin-inline: auto;
         overflow: hidden;
-        bottom: 10vw;
+        bottom: 0;
+        z-index: 1;
         scale: 0.9;
         background-image: url("../../assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp");
         background-repeat: no-repeat;
