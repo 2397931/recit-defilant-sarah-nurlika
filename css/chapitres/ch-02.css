@@ -1,7 +1,7 @@
 /*Pour paragraphe 1 du chapitre 1*/
 #la-preparation p {
     position: relative;
-    text-align: center;
+    text-align: justify;
     font-size: 1.5rem;
     line-height: 1.8;
     max-width: 800px;
@@ -205,7 +205,7 @@
     max-width: none;
     margin: 0 0 2rem;
     padding: 0;
-    text-align: left;
+    text-align: justify;
 }
 
 @media (max-width: 800px) {
@@ -249,7 +249,7 @@
     max-width: none;
     margin: 0;
     padding: 0;
-    text-align: left;
+    text-align: justify;
 }
 
 @media (max-width: 800px) {
@@ -267,7 +267,7 @@
 #la-preparation .scene-parallax-frames { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
 #la-preparation .scene-parallax-frames .frame-scene2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; visibility: hidden; }
 #la-preparation .scene-parallax-frames .frame-scene2:first-child { opacity: 1; visibility: visible; }
-#la-preparation .preparation-layout--scene2 #p3 { width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
+#la-preparation .preparation-layout--scene2 #p3 { width: 100%; max-width: none; margin: 0; padding: 0; text-align: justify; }
 @media (max-width: 800px) { #la-preparation .preparation-layout--scene2 { min-height: 0; } }
 
 /* Renforcer le mouvement horizontal de la deuxième scène au défilement. */
@@ -284,8 +284,22 @@
     max-width: none;
     margin: 0;
     padding: 0;
-    text-align: left;
+    text-align: justify;
 }
 @media (max-width: 800px) {
     #la-preparation .preparation-layout--scene2 { min-height: 90vh; }
+}
+
+/* Justification des lignes générées par SplitText. */
+#la-preparation p {
+    text-align-last: left;
+}
+#la-preparation p .ligne-justifiee {
+    width: 100%;
+    text-align: justify !important;
+    text-align-last: justify;
+}
+#la-preparation p .ligne-finale {
+    text-align: left !important;
+    text-align-last: left;
 }
