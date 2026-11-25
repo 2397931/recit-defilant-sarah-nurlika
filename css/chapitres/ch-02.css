@@ -1,4 +1,15 @@
-/*Pour paragraphe 1 du chapitre 1*/
+/* Titre du chapitre 2 */
+#la-preparation h2 {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: clamp(3rem, 6vw, 5rem) auto clamp(1.5rem, 3vw, 2.5rem);
+    font-family: "Leckerli";
+}
+
+/* Paragraphes du chapitre 2 */
 #la-preparation p {
     position: relative;
     text-align: justify;
@@ -302,4 +313,57 @@
 #la-preparation p .ligne-finale {
     text-align: left !important;
     text-align-last: left;
+}
+
+/* Écran de référence : 1920 px. */
+@media (min-width: 1920px) and (max-width: 1920px) {
+    #la-preparation p,
+    #la-preparation .preparation-texte #p2,
+    #la-preparation .preparation-layout--scene2 #p3 {
+        text-align: justify;
+        text-align-last: left;
+    }
+}
+
+/* Grands écrans : 1921 px et plus. */
+@media (min-width: 1921px) {
+    #la-preparation p,
+    #la-preparation .preparation-texte #p2,
+    #la-preparation .preparation-layout--scene2 #p3 {
+        text-align: justify;
+        text-align-last: left;
+    }
+
+    /* Conserver la justification des lignes animées du chapitre 2. */
+    #la-preparation p .ligne-justifiee {
+        width: 100%;
+        text-align: justify !important;
+        text-align-last: justify;
+    }
+
+    #la-preparation p .ligne-finale {
+        text-align: left !important;
+        text-align-last: left;
+    }
+
+    /* Agrandir les deux parallaxes du chapitre 2 sur les grands écrans. */
+    #la-preparation {
+        box-sizing: border-box;
+        width: min(100%, 2560px);
+        padding-inline: clamp(3rem, 4vw, 6rem);
+    }
+
+    #la-preparation .preparation-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: clamp(2rem, 3vw, 4rem);
+    }
+
+    #la-preparation .preparation-layout .scene-parallax {
+        height: min(95vh, 1200px);
+    }
+
+    #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
 }
