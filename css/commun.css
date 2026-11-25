@@ -123,6 +123,18 @@ body {
         text-align-last: justify;
     }
 
+    /* Conserver la justification des lignes animées du chapitre 2. */
+    #la-preparation p .ligne-justifiee {
+        width: 100%;
+        text-align: justify !important;
+        text-align-last: justify;
+    }
+
+    #la-preparation p .ligne-finale {
+        text-align: left !important;
+        text-align-last: left;
+    }
+
     .chapitre {
         padding-inline: clamp(5rem, 8vw, 10rem);
     }
