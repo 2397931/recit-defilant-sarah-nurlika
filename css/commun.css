@@ -126,4 +126,24 @@ body {
     .chapitre {
         padding-inline: clamp(5rem, 8vw, 10rem);
     }
+    /* Agrandir les deux parallaxes du chapitre 2 sur les grands écrans. */
+    #la-preparation {
+        box-sizing: border-box;
+        width: min(100%, 2560px);
+        padding-inline: clamp(3rem, 4vw, 6rem);
+    }
+
+    #la-preparation .preparation-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: clamp(2rem, 3vw, 4rem);
+    }
+
+    #la-preparation .preparation-layout .scene-parallax {
+        height: min(95vh, 1200px);
+    }
+
+    #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
 }
