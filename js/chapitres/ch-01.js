@@ -27,13 +27,17 @@ export function animate() {
         start: "top 50%",
         end: "bottom 35%",
         toggleActions: "play reverse play reverse",
-        markers: true
+        markers: true,
+        invalidateOnRefresh: true
       }
     });
 
+    // Limiter les déplacements sur les grands écrans pour garder chaque élément dans sa colonne.
+    const distance = valeur => window.matchMedia("(min-width: 1921px)").matches ? Math.sign(valeur) * 24 : valeur;
+
     // Déplacer le paragraphe entier dans le sens opposé à son image.
     animationTexte.to(paragraphe, {
-      x: texteX,
+      x: () => distance(texteX),
       duration: 1.2,
       ease: "sine.out"
     }, 0);
@@ -48,13 +52,14 @@ export function animate() {
 
     // Animation de l'image en face du paragraphe.
     gsap.to(scene, {
-      x: imageX,
+      x: () => distance(imageX),
       scrollTrigger: {
         trigger: paragraphe,
         start: "top 50%",
         end: "bottom 35%",
         toggleActions: "play reverse play reverse",
-        markers: true
+        markers: true,
+        invalidateOnRefresh: true
       }
     });
   });
