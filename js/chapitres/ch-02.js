@@ -70,8 +70,9 @@ export function animate() {
             mask: "lines"
         });
 
-        // Justifier toutes les lignes sauf la dernière sur les grands écrans.
+        // Justifier toutes les lignes sauf la dernière, quelle que soit la largeur.
         texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+        texte.lines.at(-1)?.classList.add("ligne-finale");
 
         // Les lignes sont cachées dès la création de l'animation.
         gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
