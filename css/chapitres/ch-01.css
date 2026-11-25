@@ -580,5 +580,5 @@
 
 /* Espacement entre les chapitres 1 et 2, sur toutes les tailles d'écran. */
 #la-tradition {
-    padding-bottom: clamp(3rem, 5vh, 5rem);
+    padding-bottom: clamp(8rem, 15vh, 14rem);
 }
