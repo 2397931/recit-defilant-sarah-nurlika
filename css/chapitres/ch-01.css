@@ -1,3 +1,14 @@
+/* Titre du chapitre 1 */
+#la-tradition h2 {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: clamp(3rem, 6vw, 5rem) auto clamp(1.5rem, 3vw, 2.5rem);
+    font-family: "Leckerli";
+}
+
 /* INTRO : spritesheet 4 x 4, 13 frames utiles (2048 x 1152).
    Chaque cellule fait 512 x 288. La fenêtre reste fixe et sans déformation. */
 .scene1 {
@@ -394,6 +405,16 @@
 
 /* Écran de référence : aligner chaque texte avec son spritesheet. */
 @media (min-width: 1920px) and (max-width: 1920px) {
+    /* Justification des lignes animées du chapitre 1. */
+    #la-tradition p {
+        text-align-last: left;
+    }
+
+    #la-tradition p .ligne-justifiee {
+        text-align: justify;
+        text-align-last: justify;
+    }
+
     /* Une rangée par scène : texte et image centrés verticalement. */
     #la-tradition {
         display: grid;
@@ -440,6 +461,16 @@
 
 /*Grand écran responsive*/
 @media (min-width: 1921px) {
+    /* Justification des lignes animées du chapitre 1. */
+    #la-tradition p {
+        text-align-last: left;
+    }
+
+    #la-tradition p .ligne-justifiee {
+        text-align: justify;
+        text-align-last: justify;
+    }
+
     .scene1 {
         padding-block: 4rem;
     }
