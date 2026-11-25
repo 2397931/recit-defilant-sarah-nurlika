@@ -74,7 +74,6 @@ body {
     padding-inline: clamp(1rem, 4vw, 5rem);
 }
 
-#la-tradition h2,
 #la-preparation h2,
 #le-desastre h2,
 #le-grand-repas h2,
@@ -91,8 +90,7 @@ body {
 
 /* Écran de référence : 1920 px. */
 @media (min-width: 1920px) and (max-width: 1920px) {
-    /* Justifier les paragraphes et les lignes animées des chapitres 1 à 3. */
-    #la-tradition p,
+    /* Justifier les paragraphes et les lignes animées des chapitres 2 et 3. */
     #la-preparation p,
     #le-desastre p,
     #la-preparation .preparation-texte #p2,
@@ -101,15 +99,14 @@ body {
         text-align-last: left;
     }
 
-    :is(#la-tradition, #la-preparation, #le-desastre) p .ligne-justifiee {
+    :is(#la-preparation, #le-desastre) p .ligne-justifiee {
         text-align: justify;
         text-align-last: justify;
     }
 }
 
 @media (min-width: 1921px) {
-    /* Justifier les paragraphes et les lignes animées des chapitres 1 à 3. */
-    #la-tradition p,
+    /* Justifier les paragraphes et les lignes animées des chapitres 2 et 3. */
     #la-preparation p,
     #le-desastre p,
     #la-preparation .preparation-texte #p2,
@@ -118,7 +115,7 @@ body {
         text-align-last: left;
     }
 
-    :is(#la-tradition, #la-preparation, #le-desastre) p .ligne-justifiee {
+    :is(#la-preparation, #le-desastre) p .ligne-justifiee {
         text-align: justify;
         text-align-last: justify;
     }
