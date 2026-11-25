@@ -311,6 +311,63 @@
 
 /* Écran de référence : 1920 px. */
 @media (min-width: 1920px) and (max-width: 1920px) {
+    /* Même grille que le chapitre 1 : deux colonnes et textes centrés. */
+    #la-preparation {
+        width: min(100%, 1920px);
+        padding-inline: clamp(4rem, 5vw, 8rem);
+    }
+
+    #la-preparation .preparation-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(3rem, 5vw, 8rem);
+        align-items: center;
+        margin-block: clamp(3rem, 5vh, 6rem);
+    }
+
+    /* Première scène : texte à gauche, image à droite. */
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
+        grid-area: 1 / 1;
+    }
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .scene-parallax {
+        grid-area: 1 / 2;
+    }
+
+    /* Deuxième scène : image à gauche, texte à droite. */
+    #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
+        grid-area: 1 / 1;
+    }
+    #la-preparation .preparation-layout--scene2 .preparation-texte {
+        grid-area: 1 / 2;
+    }
+
+    #la-preparation .preparation-texte {
+        min-width: 0;
+        width: 100%;
+        position: relative;
+        z-index: 6;
+    }
+
+    #la-preparation p,
+    #la-preparation .preparation-texte #p2,
+    #la-preparation .preparation-layout--scene2 #p3 {
+        position: relative;
+        top: 0;
+        width: 100%;
+        max-width: 600px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow-wrap: break-word;
+    }
+
+    /* Les paragraphes sans image restent centrés et espacés. */
+    #la-preparation > p:not(:empty) {
+        margin-block: clamp(3rem, 5vh, 6rem);
+    }
+    #la-preparation > p:empty {
+        display: none;
+    }
+
     #la-preparation p,
     #la-preparation .preparation-texte #p2,
     #la-preparation .preparation-layout--scene2 #p3 {
@@ -340,18 +397,65 @@
         text-align-last: left;
     }
  
-    /* Agrandir les deux parallaxes du chapitre 2 sur les grands écrans. */
+
+    /* Même grille que le chapitre 1 : deux colonnes et textes centrés. */
     #la-preparation {
-        box-sizing: border-box;
         width: min(100%, 2560px);
-        padding-inline: clamp(3rem, 4vw, 6rem);
+        padding-inline: clamp(4rem, 5vw, 8rem);
     }
- 
+
     #la-preparation .preparation-layout {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-        gap: clamp(2rem, 3vw, 4rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(3rem, 5vw, 8rem);
+        align-items: center;
+        margin-block: clamp(3rem, 5vh, 6rem);
     }
- 
+
+    /* Première scène : texte à gauche, image à droite. */
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
+        grid-area: 1 / 1;
+    }
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .scene-parallax {
+        grid-area: 1 / 2;
+    }
+
+    /* Deuxième scène : image à gauche, texte à droite. */
+    #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
+        grid-area: 1 / 1;
+    }
+    #la-preparation .preparation-layout--scene2 .preparation-texte {
+        grid-area: 1 / 2;
+    }
+
+    #la-preparation .preparation-texte {
+        min-width: 0;
+        width: 100%;
+        position: relative;
+        z-index: 6;
+    }
+
+    #la-preparation p,
+    #la-preparation .preparation-texte #p2,
+    #la-preparation .preparation-layout--scene2 #p3 {
+        position: relative;
+        top: 0;
+        width: 100%;
+        max-width: 600px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow-wrap: break-word;
+    }
+
+    /* Les paragraphes sans image restent centrés et espacés. */
+    #la-preparation > p:not(:empty) {
+        margin-block: clamp(3rem, 5vh, 6rem);
+    }
+    #la-preparation > p:empty {
+        display: none;
+    }
+
+    /* Conserver les dimensions des parallaxes sur les grands écrans. */
     #la-preparation .preparation-layout .scene-parallax {
         height: min(95vh, 1200px);
     }
