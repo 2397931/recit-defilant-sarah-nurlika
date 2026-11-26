@@ -117,11 +117,11 @@
    finale de .parallax-milieu1 (translateY(13%)) pendant le défilement. */
 @keyframes mouvement-arriere {
     from {
-        transform: translateY(-25%);
+        transform: translateY(-20%);
     }
 
     to {
-        transform: translateY(25%);
+        transform: translateY(20%);
     }
 }
 
@@ -451,7 +451,9 @@
         align-items: center;
     }
 
-    #la-preparation h2 { grid-area: 1 / 1 / 2 / 3; }
+    #la-preparation h2 {
+        grid-area: 1 / 1 / 2 / 3;
+    }
 
     /* Les scènes utilisent les colonnes de la grille principale.
        Garder les conteneurs pour les déclencheurs GSAP. */
@@ -465,21 +467,44 @@
         min-width: 0;
     }
 
-    #la-preparation .preparation-layout:not(.preparation-layout--scene2) { grid-area: 2 / 1 / 3 / 3; }
-    #la-preparation .preparation-layout--scene2 { grid-area: 3 / 1 / 4 / 3; }
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) {
+        grid-area: 2 / 1 / 3 / 3;
+    }
+
+    #la-preparation .preparation-layout--scene2 {
+        grid-area: 3 / 1 / 4 / 3;
+    }
 
     /* Rangée 2 : paragraphe p2 à gauche, parallaxe à droite. */
-    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte { grid-area: 1 / 1; }
-    #la-preparation .scene-parallax { grid-area: 1 / 2; }
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
+        grid-area: 1 / 1;
+    }
+
+    #la-preparation .scene-parallax {
+        grid-area: 1 / 2;
+    }
 
     /* Rangée 3 : animation à gauche, paragraphe p3 à droite. */
-    #la-preparation .scene-parallax-frames { grid-area: 1 / 1; }
-    #la-preparation .preparation-layout--scene2 .preparation-texte { grid-area: 1 / 2; }
+    #la-preparation .scene-parallax-frames {
+        grid-area: 1 / 1;
+    }
+
+    #la-preparation .preparation-layout--scene2 .preparation-texte {
+        grid-area: 1 / 2;
+    }
 
     /* Paragraphes sans illustration : centrés sur les deux colonnes. */
-    #la-preparation > #p1 { grid-column: 1 / -1; }
-    #la-preparation > #p4 { grid-area: 4 / 1 / 5 / 3; }
-    #la-preparation > #p5 { grid-area: 5 / 1 / 6 / 3; }
+    #la-preparation>#p1 {
+        grid-column: 1 / -1;
+    }
+
+    #la-preparation>#p4 {
+        grid-area: 4 / 1 / 5 / 3;
+    }
+
+    #la-preparation>#p5 {
+        grid-area: 5 / 1 / 6 / 3;
+    }
 
     #la-preparation .preparation-texte {
         min-width: 0;
