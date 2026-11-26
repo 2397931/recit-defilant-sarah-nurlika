@@ -452,7 +452,7 @@
     }
 
     #la-preparation h2 {
-        grid-area: 1 / 1 / 2 / 3;
+        grid-column: 1 / -1;
     }
 
     /* Les scènes utilisent les colonnes de la grille principale.
@@ -464,6 +464,7 @@
         column-gap: clamp(3rem, 5vw, 8rem);
         align-items: center;
         margin: 0;
+        row-gap: 0;
         min-width: 0;
     }
 
@@ -516,6 +517,7 @@
     #la-preparation .preparation-layout--scene2 #p3 {
         position: relative;
         top: 0;
+        z-index: 2;
         width: 100%;
         max-width: 600px;
         min-width: 0;
@@ -525,7 +527,7 @@
     }
 
     /* Les paragraphes sans image restent centrés et espacés. */
-    #la-preparation>p:not(:empty) {
+    #la-preparation>p:not(:empty):not(#p4) {
         margin-block: clamp(3rem, 5vh, 6rem);
     }
 
@@ -533,14 +535,22 @@
         display: none;
     }
 
-    /* Conserver les dimensions des parallaxes sur les grands écrans. */
-    #la-preparation .preparation-layout .scene-parallax {
-        height: min(95vh, 1200px);
+    /* Même format et dimensions que les spritesheets du chapitre 1. */
+    #la-preparation .preparation-layout .scene-parallax,
+    #la-preparation .preparation-layout--scene2 .scene-parallax-frames,
+    #la-preparation .scene3-cuisson {
+        position: relative;
+        width: min(100%, 1280px);
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        bottom: 0;
+        z-index: 1;
     }
 
-    #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
-        width: 100%;
-        aspect-ratio: 16 / 9;
+    #la-preparation .preparation-layout--scene2 {
+        min-height: 0;
     }
 }
 
@@ -593,16 +603,13 @@
     #la-preparation > #p5 { grid-area: 5 / 1 / 6 / 3; }
     #la-preparation > #p6 { grid-area: 6 / 1 / 7 / 3; }
 }
-@media (min-width: 1921px) {
-    #la-preparation .scene3-cuisson { width: min(100%, 1280px); }
-}
 @media (prefers-reduced-motion: reduce) {
     #la-preparation .scene3-cuisson.spritesheet-charge { animation: none; }
 }
 
 
 /* Même espacement vertical que le chapitre 1, sans hauteur vide autour des scènes. */
-@media (min-width: 1920px) {
+@media (min-width: 1920px) and (max-width: 1920px) {
     #la-preparation .preparation-layout {
         margin-block: 0;
         row-gap: 0;
