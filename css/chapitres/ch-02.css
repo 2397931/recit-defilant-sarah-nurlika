@@ -335,9 +335,10 @@
 }
 
 #la-preparation p .ligne-justifiee {
+    display: block;
     width: 100%;
     text-align: justify !important;
-    text-align-last: justify;
+    text-align-last: justify !important;
 }
 
 #la-preparation p .ligne-finale {
@@ -429,10 +430,11 @@
 
     /* Conserver la justification des lignes animées du chapitre 2. */
     #la-preparation p .ligne-justifiee {
-        width: 100%;
-        text-align: justify !important;
-        text-align-last: justify;
-    }
+    display: block;
+    width: 100%;
+    text-align: justify !important;
+    text-align-last: justify !important;
+}
 
     #la-preparation p .ligne-finale {
         text-align: left !important;
@@ -628,4 +630,20 @@
     #la-preparation > #p4 {
         margin-block: 0;
     }
+}
+
+/* Justification des paragraphes et des lignes SplitText sur tous les écrans. */
+#la-preparation p {
+    text-align: justify !important;
+    text-align-last: left;
+}
+#la-preparation p .ligne-justifiee {
+    display: block;
+    width: 100%;
+    text-align: justify !important;
+    text-align-last: justify !important;
+}
+#la-preparation p .ligne-finale {
+    text-align: left !important;
+    text-align-last: left !important;
 }
