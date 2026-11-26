@@ -503,7 +503,8 @@
 
     #la-preparation>#p4 { grid-area: 4 / 1; }
 
-    #la-preparation>#p5 { grid-area: 5 / 1 / 6 / 3; }
+    #la-preparation > #p5 { grid-area: 5 / 2; }
+    #la-preparation .scene4-chat { grid-area: 5 / 1; }
     #la-preparation>#p6 { grid-area: 6 / 1 / 7 / 3; }
     #la-preparation .scene3-cuisson { grid-area: 4 / 2; }
 
@@ -529,7 +530,7 @@
     }
 
     /* Les paragraphes sans image restent centrés et espacés. */
-    #la-preparation>p:not(:empty):not(#p4) {
+    #la-preparation>p:not(:empty):not(#p4):not(#p5) {
         margin-block: clamp(3rem, 5vh, 6rem);
     }
 
@@ -540,7 +541,8 @@
     /* Même format et dimensions que les spritesheets du chapitre 1. */
     #la-preparation .preparation-layout .scene-parallax,
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames,
-    #la-preparation .scene3-cuisson {
+    #la-preparation.chapitre > .scene3-cuisson,
+    #la-preparation.chapitre > .scene4-chat {
         position: relative;
         width: min(100%, 1280px);
         height: auto;
@@ -557,7 +559,8 @@
 }
 
 /* Scène 3 : spritesheet de cuisson, 13 images sur une grille 4 × 4. */
-#la-preparation .scene3-cuisson {
+#la-preparation .scene3-cuisson,
+#la-preparation .scene4-chat {
     position: relative;
     width: min(100%, 960px);
     aspect-ratio: 16 / 9;
@@ -568,7 +571,11 @@
     background-position: center;
     z-index: 1;
 }
-#la-preparation .scene3-cuisson.spritesheet-charge {
+#la-preparation .scene4-chat {
+    background-image: url("../../assets/images/ch-02/sc-04/sc4_0000.png");
+}
+#la-preparation .scene3-cuisson.spritesheet-charge,
+#la-preparation .scene4-chat.spritesheet-charge {
     background-size: 400% 400%;
     animation: cuisson-frames 1.3s steps(1, end) infinite;
 }
@@ -602,11 +609,13 @@
     #la-preparation > #p1 { grid-column: 1 / -1; }
     #la-preparation > #p4 { grid-area: 4 / 1; }
     #la-preparation .scene3-cuisson { grid-area: 4 / 2; }
-    #la-preparation > #p5 { grid-area: 5 / 1 / 6 / 3; }
+    #la-preparation > #p5 { grid-area: 5 / 2; }
+    #la-preparation .scene4-chat { grid-area: 5 / 1; }
     #la-preparation > #p6 { grid-area: 6 / 1 / 7 / 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-    #la-preparation .scene3-cuisson.spritesheet-charge { animation: none; }
+    #la-preparation .scene3-cuisson.spritesheet-charge,
+    #la-preparation .scene4-chat.spritesheet-charge { animation: none; }
 }
 
 
@@ -627,7 +636,8 @@
         min-height: 0;
     }
 
-    #la-preparation > #p4 {
+    #la-preparation > #p4,
+    #la-preparation > #p5 {
         margin-block: 0;
     }
 }
