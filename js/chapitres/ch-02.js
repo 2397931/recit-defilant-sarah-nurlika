@@ -1,6 +1,32 @@
+// Assembler les 13 images originales en spritesheet dans le navigateur.
+async function chargerSpritesheetCuisson() {
+    const scene = document.querySelector("#la-preparation .scene3-cuisson");
+    if (!scene) return;
+    try {
+        const images = await Promise.all(Array.from({ length: 13 }, (_, i) => new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+            image.src = "./assets/images/ch-02/sc-03/sc3_" + String(i).padStart(4, "0") + ".png";
+        })));
+        const canvas = document.createElement("canvas");
+        canvas.width = 1920 * 4;
+        canvas.height = 1080 * 4;
+        const ctx = canvas.getContext("2d");
+        images.forEach((image, i) => ctx.drawImage(image, (i % 4) * 1920, Math.floor(i / 4) * 1080, 1920, 1080));
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("Spritesheet non généré");
+        scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
+        scene.classList.add("spritesheet-charge");
+    } catch (erreur) {
+        console.error("Impossible de charger le spritesheet de cuisson", erreur);
+    }
+}
+
 export function animate() {
+    chargerSpritesheetCuisson();
     // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
-    const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5");
+    const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
 
     // Scène 2 : images synchronisées au défilement et mouvement amplifié.
     const scene2 = document.querySelector("#la-preparation .preparation-layout--scene2");
@@ -88,12 +114,19 @@ export function animate() {
             }
         });
 
+        // Déplacement opposé du texte et du spritesheet, comme au chapitre 1.
+        if (paragraphe.id === "p4") {
+            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? 24 : 0;
+            animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
+            animationTexte.to("#la-preparation .scene3-cuisson", { x: distance, duration: 1.2, ease: "sine.out" }, 0);
+        }
+
         animationTexte.to(texte.lines, {
             yPercent: 0,
             opacity: 1,
             stagger: 0.2,
             duration: 0.6,
             ease: "sine.out"
-        });
+        }, 0);
     });
 }
