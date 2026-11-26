@@ -117,21 +117,21 @@
    finale de .parallax-milieu1 (translateY(13%)) pendant le défilement. */
 @keyframes mouvement-arriere {
     from {
-        transform: translateY(-45%);
+        transform: translateY(-25%);
     }
 
     to {
-        transform: translateY(13%);
+        transform: translateY(25%);
     }
 }
 
 @keyframes mouvement-milieu3 {
     from {
-        transform: translateY(-25%);
+        transform: translateY(-15%);
     }
 
     to {
-        transform: translateY(23%);
+        transform: translateY(20%);
     }
 }
 
@@ -239,8 +239,13 @@
         padding-inline: 1rem;
     }
 
-    #la-preparation .preparation-layout--scene2 { min-height: 90vh; }
-    #la-preparation .preparation-layout--scene2 { min-height: 0; } 
+    #la-preparation .preparation-layout--scene2 {
+        min-height: 90vh;
+    }
+
+    #la-preparation .preparation-layout--scene2 {
+        min-height: 0;
+    }
 }
 
 /* Mise en page de la scène 2 : parallaxe large à gauche, paragraphe p2 à droite. */
@@ -269,11 +274,39 @@
 
 
 /* Scène 2 : images successives à gauche, paragraphe à droite */
-#la-preparation .preparation-layout--scene2 { min-height: 110vh; }
-#la-preparation .scene-parallax-frames { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
-#la-preparation .scene-parallax-frames .frame-scene2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; visibility: hidden; }
-#la-preparation .scene-parallax-frames .frame-scene2:first-child { opacity: 1; visibility: visible; }
-#la-preparation .preparation-layout--scene2 #p3 { width: 100%; max-width: none; margin: 0; padding: 0; text-align: justify; }
+#la-preparation .preparation-layout--scene2 {
+    min-height: 110vh;
+}
+
+#la-preparation .scene-parallax-frames {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+#la-preparation .scene-parallax-frames .frame-scene2 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#la-preparation .scene-parallax-frames .frame-scene2:first-child {
+    opacity: 1;
+    visibility: visible;
+}
+
+#la-preparation .preparation-layout--scene2 #p3 {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+}
 
 
 /* Renforcer le mouvement horizontal de la deuxième scène au défilement. */
@@ -281,10 +314,12 @@
     min-height: 150vh;
     align-items: center;
 }
+
 #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
     width: 100%;
     will-change: transform;
 }
+
 #la-preparation .preparation-layout--scene2 #p3 {
     width: 100%;
     max-width: none;
@@ -298,11 +333,13 @@
 #la-preparation p {
     text-align-last: left;
 }
+
 #la-preparation p .ligne-justifiee {
     width: 100%;
     text-align: justify !important;
     text-align-last: justify;
 }
+
 #la-preparation p .ligne-finale {
     text-align: left !important;
     text-align-last: left;
@@ -311,6 +348,7 @@
 
 /* Écran de référence : 1920 px. */
 @media (min-width: 1920px) and (max-width: 1920px) {
+
     /* Même grille que le chapitre 1 : deux colonnes et textes centrés. */
     #la-preparation {
         width: min(100%, 1920px);
@@ -328,6 +366,7 @@
     #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
         grid-area: 1 / 1;
     }
+
     #la-preparation .preparation-layout:not(.preparation-layout--scene2) .scene-parallax {
         grid-area: 1 / 2;
     }
@@ -336,6 +375,7 @@
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
         grid-area: 1 / 1;
     }
+
     #la-preparation .preparation-layout--scene2 .preparation-texte {
         grid-area: 1 / 2;
     }
@@ -361,10 +401,11 @@
     }
 
     /* Les paragraphes sans image restent centrés et espacés. */
-    #la-preparation > p:not(:empty) {
+    #la-preparation>p:not(:empty) {
         margin-block: clamp(3rem, 5vh, 6rem);
     }
-    #la-preparation > p:empty {
+
+    #la-preparation>p:empty {
         display: none;
     }
 
@@ -375,28 +416,29 @@
         text-align-last: left;
     }
 }
- 
+
 /* Grands écrans : 1921 px et plus. */
 @media (min-width: 1921px) {
+
     #la-preparation p,
     #la-preparation .preparation-texte #p2,
     #la-preparation .preparation-layout--scene2 #p3 {
         text-align: justify;
         text-align-last: left;
     }
- 
+
     /* Conserver la justification des lignes animées du chapitre 2. */
     #la-preparation p .ligne-justifiee {
         width: 100%;
         text-align: justify !important;
         text-align-last: justify;
     }
- 
+
     #la-preparation p .ligne-finale {
         text-align: left !important;
         text-align-last: left;
     }
- 
+
 
     /* Même grille que le chapitre 1 : deux colonnes et textes centrés. */
     #la-preparation {
@@ -415,6 +457,7 @@
     #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
         grid-area: 1 / 1;
     }
+
     #la-preparation .preparation-layout:not(.preparation-layout--scene2) .scene-parallax {
         grid-area: 1 / 2;
     }
@@ -423,6 +466,7 @@
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
         grid-area: 1 / 1;
     }
+
     #la-preparation .preparation-layout--scene2 .preparation-texte {
         grid-area: 1 / 2;
     }
@@ -448,10 +492,11 @@
     }
 
     /* Les paragraphes sans image restent centrés et espacés. */
-    #la-preparation > p:not(:empty) {
+    #la-preparation>p:not(:empty) {
         margin-block: clamp(3rem, 5vh, 6rem);
     }
-    #la-preparation > p:empty {
+
+    #la-preparation>p:empty {
         display: none;
     }
 
@@ -459,7 +504,7 @@
     #la-preparation .preparation-layout .scene-parallax {
         height: min(95vh, 1200px);
     }
- 
+
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
         width: 100%;
         aspect-ratio: 16 / 9;
