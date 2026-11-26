@@ -275,7 +275,7 @@
 
 /* Scène 2 : images successives à gauche, paragraphe à droite */
 #la-preparation .preparation-layout--scene2 {
-    min-height: 110vh;
+    min-height: 0;
 }
 
 #la-preparation .scene-parallax-frames {
@@ -311,7 +311,7 @@
 
 /* Renforcer le mouvement horizontal de la deuxième scène au défilement. */
 #la-preparation .preparation-layout--scene2 {
-    min-height: 150vh;
+    min-height: 0;
     align-items: center;
 }
 
@@ -359,7 +359,7 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         column-gap: clamp(3rem, 5vw, 8rem);
         align-items: center;
-        margin-block: clamp(3rem, 5vh, 6rem);
+        margin-block: 0;
     }
 
     /* Première scène : texte à gauche, image à droite. */
@@ -598,4 +598,27 @@
 }
 @media (prefers-reduced-motion: reduce) {
     #la-preparation .scene3-cuisson.spritesheet-charge { animation: none; }
+}
+
+
+/* Même espacement vertical que le chapitre 1, sans hauteur vide autour des scènes. */
+@media (min-width: 1920px) {
+    #la-preparation .preparation-layout {
+        margin-block: 0;
+        row-gap: 0;
+    }
+
+    #la-preparation .preparation-layout .scene-parallax {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    #la-preparation .preparation-layout--scene2 {
+        min-height: 0;
+    }
+
+    #la-preparation > #p4 {
+        margin-block: 0;
+    }
 }
