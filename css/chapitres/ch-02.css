@@ -440,36 +440,46 @@
     }
 
 
-    /* Même grille que le chapitre 1 : deux colonnes et textes centrés. */
+    /* Grille principale : une rangée par scène, comme au chapitre 1. */
     #la-preparation {
+        display: grid;
         width: min(100%, 2560px);
         padding-inline: clamp(4rem, 5vw, 8rem);
-    }
-
-    #la-preparation .preparation-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         column-gap: clamp(3rem, 5vw, 8rem);
+        row-gap: clamp(3rem, 5vh, 6rem);
         align-items: center;
-        margin-block: clamp(3rem, 5vh, 6rem);
     }
 
-    /* Première scène : texte à gauche, image à droite. */
-    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
-        grid-area: 1 / 1;
+    #la-preparation h2 { grid-area: 1 / 1 / 2 / 3; }
+
+    /* Les scènes utilisent les colonnes de la grille principale.
+       Garder les conteneurs pour les déclencheurs GSAP. */
+    #la-preparation .preparation-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: subgrid;
+        column-gap: clamp(3rem, 5vw, 8rem);
+        align-items: center;
+        margin: 0;
+        min-width: 0;
     }
 
-    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .scene-parallax {
-        grid-area: 1 / 2;
-    }
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) { grid-area: 2 / 1 / 3 / 3; }
+    #la-preparation .preparation-layout--scene2 { grid-area: 3 / 1 / 4 / 3; }
 
-    /* Deuxième scène : image à gauche, texte à droite. */
-    #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
-        grid-area: 1 / 1;
-    }
+    /* Rangée 2 : paragraphe p2 à gauche, parallaxe à droite. */
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte { grid-area: 1 / 1; }
+    #la-preparation .scene-parallax { grid-area: 1 / 2; }
 
-    #la-preparation .preparation-layout--scene2 .preparation-texte {
-        grid-area: 1 / 2;
-    }
+    /* Rangée 3 : animation à gauche, paragraphe p3 à droite. */
+    #la-preparation .scene-parallax-frames { grid-area: 1 / 1; }
+    #la-preparation .preparation-layout--scene2 .preparation-texte { grid-area: 1 / 2; }
+
+    /* Paragraphes sans illustration : centrés sur les deux colonnes. */
+    #la-preparation > #p1 { grid-column: 1 / -1; }
+    #la-preparation > #p4 { grid-area: 4 / 1 / 5 / 3; }
+    #la-preparation > #p5 { grid-area: 5 / 1 / 6 / 3; }
 
     #la-preparation .preparation-texte {
         min-width: 0;
