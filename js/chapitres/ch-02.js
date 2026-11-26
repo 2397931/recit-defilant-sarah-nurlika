@@ -1,13 +1,13 @@
 // Assembler les 13 images originales en spritesheet dans le navigateur.
-async function chargerSpritesheetCuisson() {
-    const scene = document.querySelector("#la-preparation .scene3-cuisson");
+async function chargerSpritesheet(selecteur, dossier, prefixe) {
+    const scene = document.querySelector(selecteur);
     if (!scene) return;
     try {
         const images = await Promise.all(Array.from({ length: 13 }, (_, i) => new Promise((resolve, reject) => {
             const image = new Image();
             image.onload = () => resolve(image);
             image.onerror = reject;
-            image.src = "./assets/images/ch-02/sc-03/sc3_" + String(i).padStart(4, "0") + ".png";
+            image.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
         })));
         const canvas = document.createElement("canvas");
         canvas.width = 1920 * 4;
@@ -19,12 +19,13 @@ async function chargerSpritesheetCuisson() {
         scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
         scene.classList.add("spritesheet-charge");
     } catch (erreur) {
-        console.error("Impossible de charger le spritesheet de cuisson", erreur);
+        console.error("Impossible de charger le spritesheet " + dossier, erreur);
     }
 }
 
 export function animate() {
-    chargerSpritesheetCuisson();
+    chargerSpritesheet("#la-preparation .scene3-cuisson", "sc-03", "sc3_");
+    chargerSpritesheet("#la-preparation .scene4-chat", "sc-04", "sc4_");
     // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
 
@@ -115,10 +116,12 @@ export function animate() {
         });
 
         // Déplacement opposé du texte et du spritesheet, comme au chapitre 1.
-        if (paragraphe.id === "p4") {
-            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? 24 : 0;
+        if (paragraphe.id === "p4" || paragraphe.id === "p5") {
+            const cuisson = paragraphe.id === "p4";
+            const scene = cuisson ? ".scene3-cuisson" : ".scene4-chat";
+            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (cuisson ? 24 : -24) : 0;
             animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
-            animationTexte.to("#la-preparation .scene3-cuisson", { x: distance, duration: 1.2, ease: "sine.out" }, 0);
+            animationTexte.to("#la-preparation " + scene, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
         }
 
         animationTexte.to(texte.lines, {
