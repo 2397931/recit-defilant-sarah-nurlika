@@ -170,3 +170,38 @@ body {
     .chapitres-nav ol { padding-left: 1.1rem; }
     .chapitres-nav li + li { margin-top: .2rem; }
 }
+
+/* Menu repliable en haut à droite. */
+.chapitres-nav {
+    top: 1rem;
+    right: 1rem;
+    bottom: auto;
+    transform: none;
+    max-width: min(280px, calc(100vw - 48px));
+    max-height: 85svh;
+    padding: .5rem;
+}
+.chapitres-nav ol { padding: .6rem .8rem .6rem 1.8rem; }
+.menu-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    padding: 6px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+.menu-burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+.menu-burger:focus-visible { outline: 2px solid white; }

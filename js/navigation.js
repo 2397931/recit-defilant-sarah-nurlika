@@ -5,12 +5,19 @@ export function createNavigation(chapters) {
     data() {
       return {
         chapters: chapters,
-        activeChapterIndex: 0
+        activeChapterIndex: 0,
+        menuOuvert: true,
+        defilement: false
       };
     },
 
     methods: {
+      toggleMenu() {
+        this.menuOuvert = !this.menuOuvert;
+      },
+
       goTo(id) {
+        this.menuOuvert = false;
         const reduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)"
         ).matches;
@@ -20,6 +27,11 @@ export function createNavigation(chapters) {
       },
 
       updateActive() {
+        const enDefilement = window.scrollY > 80;
+        if (enDefilement !== this.defilement) {
+          this.defilement = enDefilement;
+          this.menuOuvert = !enDefilement;
+        }
         const middle = window.innerHeight / 2;
         this.chapters.forEach((chapter, index) => {
           const section = document.getElementById(chapter.id);
