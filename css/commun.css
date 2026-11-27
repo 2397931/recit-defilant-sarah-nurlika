@@ -118,3 +118,55 @@ body {
     }
 
 }
+
+/* Menu Vue des chapitres : placé à droite, sans modifier la barre à gauche. */
+.chapitres-nav {
+    position: fixed;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    z-index: 9998;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 12px;
+    background: rgba(20, 20, 22, .85);
+    color: white;
+    font-family: "SchoolBell", cursive;
+    max-width: min(250px, 45vw);
+    max-height: 80svh;
+    overflow-y: auto;
+}
+.chapitres-nav ol {
+    margin: 0;
+    padding-left: 1.3rem;
+}
+.chapitres-nav li + li {
+    margin-top: .55rem;
+}
+.chapitres-nav a {
+    color: inherit;
+    text-decoration: none;
+}
+.chapitres-nav a.actif {
+    font-weight: 700;
+    color: #e85d75;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.chapitres-nav a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+@media (max-width: 700px) {
+    .chapitres-nav {
+        top: auto;
+        bottom: 0.75rem;
+        right: 0.75rem;
+        transform: none;
+        font-size: 0.85rem;
+        max-height: 30svh;
+        padding: .55rem .8rem;
+    }
+    .chapitres-nav ol { padding-left: 1.1rem; }
+    .chapitres-nav li + li { margin-top: .2rem; }
+}

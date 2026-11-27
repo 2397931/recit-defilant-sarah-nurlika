@@ -22,6 +22,15 @@
     <div class="barre_progression" :style="{ height: (progress * 100) + '%' }"></div>
   </div>
 
+  <!-- Menu Vue des chapitres -->
+  <nav id="navigation" class="chapitres-nav" aria-label="Navigation entre les chapitres" v-cloak>
+    <ol>
+      <li v-for="(chapter, index) in chapters" :key="chapter.id">
+        <a :href="'#' + chapter.id" :class="{ actif: activeChapterIndex === index }" :aria-current="activeChapterIndex === index ? 'location' : null" @click.prevent="goTo(chapter.id)">{{ chapter.titre }}</a>
+      </li>
+    </ol>
+  </nav>
+
   <main id="recit">
 
     <div class="scene1">
