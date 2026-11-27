@@ -16,6 +16,7 @@ import * as chap6 from "./css/chapitres/ch-06.css";
 
 
 
+import { obtenirIngredients } from "./chapitres/ch-02.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 import { animate as animateChapitre5 } from "./chapitres/ch-05.js";
 import { animate as animateChapitre6 } from "./chapitres/ch-06.js";
@@ -25,6 +26,7 @@ import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 // Animations des paragraphes déclenchées au défilement.
+obtenirIngredients();
 animateChapitre4();
 animateChapitre5();
 animateChapitre6();
