@@ -68,12 +68,17 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 
 ## 6. La dataviz
 
-L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
-
-- **Chapitre** : 2
-- **Genre de données souhaitées** : Liste de ingrédients et coût
-- **Ce qu'elles racontent dans le récit** : Le coût des ingrédients que le père achète pour le souper.
-- **Pistes d'API, si vous en avez trouvé** : X
+- **Chapitre** : 2 – La préparation, scène 2.
+- **API choisie** : ExactCup – Ingredient Density API.
+- **URL** : https://exactcup.github.io/api/
+- **Genre de données souhaitées** : Les mesures des ingrédients de la pâte fraîche en grammes, en commençant par la farine.
+- **Ce qu'elles racontent dans le récit** : Les quantités d'ingrédients que le père utilise pour préparer ses pâtes maison.
+- **Format des données** : JSON.
+- **Méthode de récupération** : Fetch en JavaScript.
+- **Endpoint** : https://exactcup.github.io/api/v1/ingredients/all-purpose-flour.json
+- **Vérification prévue** : Affichage des données reçues dans la console avec `console.log()`.
+- **Clé API** : Aucune.
+- **Source des données** : [ExactCup](https://exactcup.github.io/) – CC BY 4.0.
 
 ## 7. L'inventaire des médias
 
