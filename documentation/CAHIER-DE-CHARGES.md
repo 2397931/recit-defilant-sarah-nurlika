@@ -76,7 +76,7 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 - **Format des données** : JSON.
 - **Méthode de récupération** : Fetch en JavaScript.
 - **Endpoint** : https://exactcup.github.io/api/v1/ingredients.json
-- **Chemin des données** : `donnees.ingredients`, filtré par `slug`, puis `ingredient.grams_per_us_cup` et `ingredient.grams_per_us_tablespoon`.
+- **Chemin des données** : `data.ingredients[0].grams_per_us_cup` (farine) et `data.ingredients[22].grams_per_us_tablespoon` (huile d'olive).
 - **Vérification prévue** : Affichage des données reçues dans la console avec `console.log()`.
 - **Clé API** : Aucune.
 - **Source des données** : [ExactCup](https://exactcup.github.io/) – CC BY 4.0.
