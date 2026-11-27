@@ -77,7 +77,8 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 - **Méthode de récupération** : Fetch en JavaScript.
 - **Endpoint** : https://exactcup.github.io/api/v1/ingredients.json
 - **Chemin des données** : `data.ingredients[0].grams_per_us_cup` (farine) et `data.ingredients[22].grams_per_us_tablespoon` (huile d'olive).
-- **Vérification prévue** : Affichage des données reçues dans la console avec `console.log()`.
+- **Vérification** : Test CORS réussi dans le navigateur le 26 novembre 2026. Données affichées dans la console avec `console.log()`.
+- **Plan B** : Valeurs de secours réelles relevées le 26 novembre 2026 : farine 120 g/tasse, huile d'olive 13,5 g/cuillère à soupe. La console indique si les données sont hors ligne.
 - **Clé API** : Aucune.
 - **Source des données** : [ExactCup](https://exactcup.github.io/) – CC BY 4.0.
 
