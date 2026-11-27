@@ -71,11 +71,12 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 - **Chapitre** : 2 – La préparation, scène 2.
 - **API choisie** : ExactCup – Ingredient Density API.
 - **URL** : https://exactcup.github.io/api/
-- **Genre de données souhaitées** : Les mesures des ingrédients de la pâte fraîche en grammes, en commençant par la farine.
+- **Genre de données souhaitées** : Les mesures de la farine et de l'huile d'olive en grammes. Les œufs ne figurent pas dans le jeu de données.
 - **Ce qu'elles racontent dans le récit** : Les quantités d'ingrédients que le père utilise pour préparer ses pâtes maison.
 - **Format des données** : JSON.
 - **Méthode de récupération** : Fetch en JavaScript.
-- **Endpoint** : https://exactcup.github.io/api/v1/ingredients/all-purpose-flour.json
+- **Endpoint** : https://exactcup.github.io/api/v1/ingredients.json
+- **Chemin des données** : `donnees.ingredients`, filtré par `slug`, puis `ingredient.grams_per_us_cup` et `ingredient.grams_per_us_tablespoon`.
 - **Vérification prévue** : Affichage des données reçues dans la console avec `console.log()`.
 - **Clé API** : Aucune.
 - **Source des données** : [ExactCup](https://exactcup.github.io/) – CC BY 4.0.
