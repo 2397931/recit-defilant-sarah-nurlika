@@ -1,5 +1,5 @@
 // Chapitre 2 - Scène 2 : préparation des pâtes
-export async function obtenirIngredients() {
+async function chargerIngredients() {
   try {
     const reponse = await fetch("https://exactcup.github.io/api/v1/ingredients/all-purpose-flour.json");
     if (!reponse.ok) {
@@ -12,4 +12,18 @@ export async function obtenirIngredients() {
   } catch (erreur) {
     console.error("Erreur API :", erreur);
   }
+}
+
+export function obtenirIngredients() {
+  const scene = document.querySelector("#la-preparation #p2");
+  if (!scene) return;
+
+  const observateur = new IntersectionObserver((entries) => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observateur.disconnect();
+      chargerIngredients();
+    }
+  }, { rootMargin: "200px 0px", threshold: 0 });
+
+  observateur.observe(scene);
 }
