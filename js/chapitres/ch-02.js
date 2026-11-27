@@ -17,7 +17,7 @@ async function chargerIngredients() {
   } catch (erreur) {
     console.error("Erreur API :", erreur);
     // Valeurs de secours relevées le 26 novembre 2026.
-    console.log("Données hors ligne : relevé du 26 novembre 2026");
+    console.log("Données hors ligne");
     console.log("Farine :", 120, "g/tasse");
     console.log("Huile d'olive :", 13.5, "g/cuillère à soupe");
     console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
