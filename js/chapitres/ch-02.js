@@ -5,16 +5,14 @@ async function chargerIngredients() {
     if (!reponse.ok) {
       throw new Error("Erreur API (" + reponse.status + ")");
     }
-    const donnees = await reponse.json();
-    const ingredients = donnees.ingredients.filter(ingredient =>
-      ["all-purpose-flour", "olive-oil"].includes(ingredient.slug)
-    );
-    console.log("Ingrédients de la pâte - ExactCup :", ingredients);
-    console.table(ingredients.map(ingredient => ({
-      ingredient: ingredient.name,
-      grammesParTasse: ingredient.grams_per_us_cup,
-      grammesParCuillere: ingredient.grams_per_us_tablespoon
-    })));
+    const data = await reponse.json();
+    console.log(data);
+
+    const farine = data.ingredients[0];
+    const huile = data.ingredients[22];
+
+    console.log("Farine :", farine.grams_per_us_cup, "g/tasse");
+    console.log("Huile d'olive :", huile.grams_per_us_tablespoon, "g/cuillère à soupe");
     console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
   } catch (erreur) {
     console.error("Erreur API :", erreur);
@@ -26,7 +24,7 @@ export function obtenirIngredients() {
   if (!scene) return;
 
   const observateur = new IntersectionObserver((entries) => {
-    if (entries.some(entry => entry.isIntersecting)) {
+    if (entries[0].isIntersecting) {
       observateur.disconnect();
       chargerIngredients();
     }
