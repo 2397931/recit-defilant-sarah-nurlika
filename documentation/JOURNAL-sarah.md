@@ -37,7 +37,7 @@ De créer tous mes médias que je vais utiliser.
 
 Je n'ai pas encore utiliser l’IA.
 
-## Bloc 2 — À compléter et personnaliser par Sarah
+## Bloc 2
 
 **1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
 
@@ -58,3 +58,28 @@ Créer et déposer les illustrations prévues dans le storyboard pour les chapit
 **5. Est-ce que j'ai utilisé l'IA pour un média ? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même ?**
 
 Je n'ai pas encore utiliser l’IA.
+
+
+
+## Bloc 3
+
+**1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
+
+j'ai encore avancer la création de mon média et c'est toujours pas fini. j'ai fais l'animation de mon texte dans le chapitre 4, 5, 6.
+
+**2. Quelle a été ma principale difficulté et comment je l'ai surmontée ?**
+
+Faire mes médias et les exercices.
+
+**3. Qu'est-ce que j'ai appris que je ne savais pas avant ?**
+
+C'est quoi un dataviz.
+
+**4. Quelle est ma prochaine étape concrète ?**
+
+Créer et déposer les illustrations prévues dans le storyboard pour les chapitres 4 à 6, puis les intégrer au HTML et préparer leurs animations.
+
+**5. Est-ce que j'ai utilisé l'IA pour un média ? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même ?**
+
+Je n'ai pas encore utiliser l’IA.
+

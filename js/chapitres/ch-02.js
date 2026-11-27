@@ -36,4 +36,138 @@ export function obtenirIngredients() {
   }, { rootMargin: "200px 0px", threshold: 0 });
 
   observateur.observe(scene);
+// Assembler les 13 images originales en spritesheet dans le navigateur.
+async function chargerSpritesheet(selecteur, dossier, prefixe) {
+    const scene = document.querySelector(selecteur);
+    if (!scene) return;
+    try {
+        const images = await Promise.all(Array.from({ length: 13 }, (_, i) => new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+            image.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
+        })));
+        const canvas = document.createElement("canvas");
+        canvas.width = 1920 * 4;
+        canvas.height = 1080 * 4;
+        const ctx = canvas.getContext("2d");
+        images.forEach((image, i) => ctx.drawImage(image, (i % 4) * 1920, Math.floor(i / 4) * 1080, 1920, 1080));
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("Spritesheet non généré");
+        scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
+        scene.classList.add("spritesheet-charge");
+    } catch (erreur) {
+        console.error("Impossible de charger le spritesheet " + dossier, erreur);
+    }
+}
+
+export function animate() {
+    chargerSpritesheet("#la-preparation .scene3-cuisson", "sc-03", "sc3_");
+    chargerSpritesheet("#la-preparation .scene4-chat", "sc-04", "sc4_");
+    // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
+    const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
+
+    // Scène 2 : images synchronisées au défilement et mouvement amplifié.
+    const scene2 = document.querySelector("#la-preparation .preparation-layout--scene2");
+    if (scene2) {
+        const zoneImages = scene2.querySelector(".scene-parallax-frames");
+        const frames = gsap.utils.toArray(scene2.querySelectorAll(".frame-scene2"));
+
+        if (zoneImages && frames.length) {
+            // Les fichiers 1/4 et 2/3 sont identiques : les positions rendent
+            // chaque étape visible même avec seulement deux poses différentes.
+            const poses = [
+                { x: -65, y: 45, rotation: -7, scale: 0.88 },
+                { x: -20, y: 12, rotation: -2, scale: 0.97 },
+                { x: 25, y: -15, rotation: 3, scale: 1.06 },
+                { x: 70, y: -42, rotation: 8, scale: 1.14 }
+            ];
+            let frameActive = -1;
+            const afficherFrame = index => {
+                if (frameActive === index) return;
+                frameActive = index;
+                frames.forEach((frame, i) => gsap.set(frame, {
+                    autoAlpha: i === index ? 1 : 0
+                }));
+            };
+
+            const mouvement = gsap.timeline({ paused: true });
+            poses.forEach((pose, index) => {
+                if (index === 0) {
+                    mouvement.set(zoneImages, pose, 0);
+                } else {
+                    mouvement.to(zoneImages, {
+                        ...pose,
+                        duration: 1,
+                        ease: "none"
+                    }, index - 1);
+                }
+            });
+
+            // Ordre demandé : 0001, 0002, 0004, 0003.
+            // La deuxième image apparaît vers le milieu de la section.
+            const ordreFrames = [0, 1, 3, 2];
+            const actualiser = progression => {
+                const p = gsap.utils.clamp(0, 1, progression);
+                const etape = p < 0.5 ? 0 : p < 0.7 ? 1 : p < 0.85 ? 2 : 3;
+                afficherFrame(ordreFrames[etape]);
+                mouvement.progress(p);
+            };
+            actualiser(0);
+
+            ScrollTrigger.create({
+                trigger: scene2,
+                start: "top bottom",
+                end: "bottom top",
+                markers: true,
+                onUpdate: self => actualiser(self.progress),
+                onLeaveBack: () => actualiser(0),
+                onLeave: () => actualiser(1)
+            });
+        }
+    }
+
+    paragraphes.forEach(paragraphe => {
+        if (!paragraphe.textContent.trim()) return;
+
+        const texte = SplitText.create(paragraphe, {
+            type: "lines",
+            mask: "lines"
+        });
+
+        // Justifier toutes les lignes sauf la dernière, quelle que soit la largeur.
+        texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+        texte.lines.at(-1)?.classList.add("ligne-finale");
+
+        // Les lignes sont cachées dès la création de l'animation.
+        gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+
+        const animationTexte = gsap.timeline({
+            scrollTrigger: {
+                trigger: paragraphe,
+                start: "top 50%",
+                end: "bottom 35%",
+                toggleActions: "play reverse play reverse",
+                // Décommenter pour voir les limites de chaque zone :
+                // markers: true
+            }
+        });
+
+        // Déplacement opposé du texte et du spritesheet, comme au chapitre 1.
+        if (paragraphe.id === "p4" || paragraphe.id === "p5") {
+            const cuisson = paragraphe.id === "p4";
+            const scene = cuisson ? ".scene3-cuisson" : ".scene4-chat";
+            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (cuisson ? 24 : -24) : 0;
+            animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
+            animationTexte.to("#la-preparation " + scene, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
+        }
+
+        animationTexte.to(texte.lines, {
+            yPercent: 0,
+            opacity: 1,
+            stagger: 0.2,
+            duration: 0.6,
+            ease: "sine.out"
+        }, 0);
+    });
 }

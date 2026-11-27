@@ -1,25 +1,117 @@
-/*SCÈNE 1*/
-.intro-recit {
+/* Titre du chapitre 1 */
+#la-tradition h2 {
     width: 100%;
-    height: 100vh;
-    overflow: clip;
-    position: relative;
-    scale: .5;
+    text-align: center;
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: clamp(3rem, 6vw, 5rem) auto clamp(1.5rem, 3vw, 2.5rem);
+    font-family: "Leckerli";
 }
 
-.intro-recit img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: animation-chatastrophe 1.3s steps(4) infinite;
+/* INTRO : spritesheet 4 x 4, 13 frames utiles (2048 x 1152).
+   Chaque cellule fait 512 x 288. La fenêtre reste fixe et sans déformation. */
+.scene1 {
+    width: 100%;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 3rem);
+    overflow: hidden;
 }
+
+.intro-recit {
+    position: relative;
+    width: min(100%, 960px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    scale: 1;
+    background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png");
+    background-size: 400% 400%;
+    background-repeat: no-repeat;
+    animation: animation-chatastrophe 1.3s steps(1, end) infinite;
+}
+
+/* L'image HTML reste disponible comme fallback mais n'est pas affichée en double. */
+.intro-recit img {
+    display: none;
+}
+
 
 @keyframes animation-chatastrophe {
-    to {
-        transform: translateX(-100%);
+    0.00000000% {
+        background-position: 0% 0%;
+    }
+
+    7.69230769% {
+        background-position: 33.333333% 0%;
+    }
+
+    15.38461538% {
+        background-position: 66.666667% 0%;
+    }
+
+    23.07692308% {
+        background-position: 100% 0%;
+    }
+
+    30.76923077% {
+        background-position: 0% 33.333333%;
+    }
+
+    38.46153846% {
+        background-position: 33.333333% 33.333333%;
+    }
+
+    46.15384615% {
+        background-position: 66.666667% 33.333333%;
+    }
+
+    53.84615385% {
+        background-position: 100% 33.333333%;
+    }
+
+    61.53846154% {
+        background-position: 0% 66.666667%;
+    }
+
+    69.23076923% {
+        background-position: 33.333333% 66.666667%;
+    }
+
+    76.92307692% {
+        background-position: 66.666667% 66.666667%;
+    }
+
+    84.61538462% {
+        background-position: 100% 66.666667%;
+    }
+
+    92.30769231% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 100%;
     }
 }
 
+@media (max-width: 700px) {
+    .scene1 {
+        min-height: 75svh;
+        padding: 1rem;
+    }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-recit {
+        animation: none;
+    }
+}
 
 
 /*Pour les paragraphes du chapitre 1*/
@@ -43,72 +135,481 @@
 
 
 
-/*SCÈNE 4*/
+/* SCÈNE 4 : 13 frames dans une grille 4 x 4.
+   Le GSAP sur .scene4 est conservé dans le JavaScript. */
 .scene4 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
     position: relative;
-    bottom: 22vw;
-    scale: .4;
+    width: min(100%, 960px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    bottom: 15vw;
+    scale: 0.8;
+    background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    animation: livre-mains 1.3s steps(1, end) infinite;
 }
 
 .scene4 img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: livre-mains 1.3s steps(13) infinite;
+    display: none;
 }
 
 @keyframes livre-mains {
-    to {
-        transform: translateX(-100%);
+    0.00000000% {
+        background-position: 0% 0%;
+    }
+
+    7.69230769% {
+        background-position: 33.333333% 0%;
+    }
+
+    15.38461538% {
+        background-position: 66.666667% 0%;
+    }
+
+    23.07692308% {
+        background-position: 100% 0%;
+    }
+
+    30.76923077% {
+        background-position: 0% 33.333333%;
+    }
+
+    38.46153846% {
+        background-position: 33.333333% 33.333333%;
+    }
+
+    46.15384615% {
+        background-position: 66.666667% 33.333333%;
+    }
+
+    53.84615385% {
+        background-position: 100% 33.333333%;
+    }
+
+    61.53846154% {
+        background-position: 0% 66.666667%;
+    }
+
+    69.23076923% {
+        background-position: 33.333333% 66.666667%;
+    }
+
+    76.92307692% {
+        background-position: 66.666667% 66.666667%;
+    }
+
+    84.61538462% {
+        background-position: 100% 66.666667%;
+    }
+
+    92.30769231% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 100%;
     }
 }
 
 
-/*SCÈNE 7*/
+/* SCÈNE 7 : grille de 4 colonnes x 4 lignes, 13 images utiles.
+   Le conteneur reste immobile : seule la case affichée change. */
 .scene7 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
     position: relative;
-    scale: .4;
+    width: min(100%, 960px);
+    height: auto;
+    position: relative;
+    bottom: 10vw;
+    right: 2.5vw;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    scale: 1;
+    background-image: url("../../assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp");
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    animation: scene7-images 1.3s steps(1, end) infinite;
 }
 
+/* L'image HTML est conservée comme contenu de secours, sans doubler la grille. */
 .scene7 img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: livre-ouvert 1.3s steps(13) infinite;
+    display: none;
 }
 
-@keyframes livre-ouvert {
-    to {
-        transform: translateX(-100%);
+@keyframes scene7-images {
+    0.00000000% {
+        background-position: 0% 0%;
+    }
+
+    7.69230769% {
+        background-position: 33.333333% 0%;
+    }
+
+    15.38461538% {
+        background-position: 66.666667% 0%;
+    }
+
+    23.07692308% {
+        background-position: 100% 0%;
+    }
+
+    30.76923077% {
+        background-position: 0% 33.333333%;
+    }
+
+    38.46153846% {
+        background-position: 33.333333% 33.333333%;
+    }
+
+    46.15384615% {
+        background-position: 66.666667% 33.333333%;
+    }
+
+    53.84615385% {
+        background-position: 100% 33.333333%;
+    }
+
+    61.53846154% {
+        background-position: 0% 66.666667%;
+    }
+
+    69.23076923% {
+        background-position: 33.333333% 66.666667%;
+    }
+
+    76.92307692% {
+        background-position: 66.666667% 66.666667%;
+    }
+
+    84.61538462% {
+        background-position: 100% 66.666667%;
+    }
+
+    92.30769231% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 100%;
     }
 }
 
-
-
-/*SCÈNE 8*/
+/* SCÈNE 8 : spritesheet statique, 13 frames dans une grille 4 x 4.
+   Le mouvement GSAP sur .scene8 reste inchangé. */
 .scene8 {
-    width: 100%;
-    height: 100vh;
-    overflow: clip;
     position: relative;
-    scale: .4;
+    width: min(100%, 960px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    overflow: hidden;
+    bottom: 15vw;
+    scale: 0.8;
+    background-image: url("../../assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp");
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    animation: pere-livre 1.3s steps(1, end) infinite;
 }
 
 .scene8 img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: pere-livre 1.3s steps(13) infinite;
+    display: none;
 }
 
 @keyframes pere-livre {
-    to {
-        transform: translateX(-100%);
+    0.00000000% {
+        background-position: 0% 0%;
     }
+
+    7.69230769% {
+        background-position: 33.333333% 0%;
+    }
+
+    15.38461538% {
+        background-position: 66.666667% 0%;
+    }
+
+    23.07692308% {
+        background-position: 100% 0%;
+    }
+
+    30.76923077% {
+        background-position: 0% 33.333333%;
+    }
+
+    38.46153846% {
+        background-position: 33.333333% 33.333333%;
+    }
+
+    46.15384615% {
+        background-position: 66.666667% 33.333333%;
+    }
+
+    53.84615385% {
+        background-position: 100% 33.333333%;
+    }
+
+    61.53846154% {
+        background-position: 0% 66.666667%;
+    }
+
+    69.23076923% {
+        background-position: 33.333333% 66.666667%;
+    }
+
+    76.92307692% {
+        background-position: 66.666667% 66.666667%;
+    }
+
+    84.61538462% {
+        background-position: 100% 66.666667%;
+    }
+
+    92.30769231% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 100%;
+    }
+}
+
+/* Médias supplémentaires chargés depuis data/data.json */
+.media-nurlika {
+    width: min(90%, 1100px);
+    margin: 3rem auto;
+    text-align: center;
+}
+
+.media-nurlika img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.media-scene5 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.media-scene5 img {
+    width: min(100%, 900px);
+}
+
+/* Écran de référence : aligner chaque texte avec son spritesheet. */
+@media (min-width: 1920px) and (max-width: 1920px) {
+    /* Justification des lignes animées du chapitre 1. */
+    #la-tradition p {
+        text-align-last: left;
+    }
+
+    #la-tradition p .ligne-justifiee {
+        text-align: justify;
+        text-align-last: justify;
+    }
+
+    /* Une rangée par scène : texte et image centrés verticalement. */
+    #la-tradition {
+        display: grid;
+        width: min(100%, 1920px);
+        padding-inline: clamp(4rem, 5vw, 8rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(3rem, 5vw, 8rem);
+        row-gap: clamp(3rem, 5vh, 6rem);
+        align-items: center;
+    }
+
+    #la-tradition h2 {
+        grid-column: 1 / -1;
+    }
+
+    #la-tradition #p1 { grid-area: 2 / 1; }
+    #la-tradition .scene4 { grid-area: 2 / 2; }
+    #la-tradition #p2 { grid-area: 3 / 2; }
+    #la-tradition .scene7 { grid-area: 3 / 1; }
+    #la-tradition #p3 { grid-area: 4 / 1; }
+    #la-tradition .scene8 { grid-area: 4 / 2; }
+
+    /* Garder les paragraphes lisibles au-dessus des spritesheets. */
+    #la-tradition p {
+        position: relative;
+        top: 0;
+        z-index: 2;
+        max-width: 600px;
+        width: 100%;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow-wrap: break-word;
+        text-align: justify;
+    }
+
+    #la-tradition :is(.scene4, .scene7, .scene8) {
+        bottom: 0;
+        right: 0;
+        z-index: 1;
+        width: min(100%, 960px);
+    }
+}
+
+/*Grand écran responsive*/
+@media (min-width: 1921px) {
+    /* Justification des lignes animées du chapitre 1. */
+    #la-tradition p {
+        text-align-last: left;
+    }
+
+    #la-tradition p .ligne-justifiee {
+        text-align: justify;
+        text-align-last: justify;
+    }
+
+    .scene1 {
+        padding-block: 4rem;
+    }
+
+    /* Agrandir le titre animé sur les grands écrans. */
+    .intro-recit {
+        width: min(100%, 1440px);
+    }
+
+    /* Une rangée par scène : texte et image centrés verticalement. */
+    #la-tradition {
+        display: grid;
+        width: min(100%, 2560px);
+        padding-inline: clamp(4rem, 5vw, 8rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(3rem, 5vw, 8rem);
+        row-gap: clamp(3rem, 5vh, 6rem);
+        align-items: center;
+    }
+
+    #la-tradition h2 {
+        grid-column: 1 / -1;
+    }
+
+    #la-tradition #p1 { grid-area: 2 / 1; }
+    #la-tradition .scene4 { grid-area: 2 / 2; }
+    #la-tradition #p2 { grid-area: 3 / 2; }
+    #la-tradition .scene7 { grid-area: 3 / 1; }
+    #la-tradition #p3 { grid-area: 4 / 1; }
+    #la-tradition .scene8 { grid-area: 4 / 2; }
+
+    /* Garder les paragraphes lisibles au-dessus des spritesheets. */
+    #la-tradition p {
+        position: relative;
+        top: 0;
+        z-index: 2;
+        max-width: 600px;
+        width: 100%;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow-wrap: break-word;
+        text-align: justify;
+    }
+
+    .scene4 {
+        position: relative;
+        width: min(100%, 1280px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        overflow: hidden;
+        bottom: 0;
+        z-index: 1;
+        scale: 0.9;
+        background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
+        background-repeat: no-repeat;
+        background-size: 400% 400%;
+        animation: livre-mains 1.3s steps(1, end) infinite;
+    }
+
+
+    .scene7 {
+        position: relative;
+        width: min(100%, 1280px);
+        height: auto;
+        position: relative;
+        bottom: 0;
+        z-index: 1;
+        right: 0;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        overflow: hidden;
+        scale: 1;
+        background-image: url("../../assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp");
+        background-repeat: no-repeat;
+        background-size: 400% 400%;
+        animation: scene7-images 1.3s steps(1, end) infinite;
+    }
+
+
+    .scene8 {
+        position: relative;
+        width: min(100%, 1280px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-inline: auto;
+        overflow: hidden;
+        bottom: 0;
+        z-index: 1;
+        scale: 0.9;
+        background-image: url("../../assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp");
+        background-repeat: no-repeat;
+        background-size: 400% 400%;
+        animation: pere-livre 1.3s steps(1, end) infinite;
+    }
+
+
+}
+
+/*Responsive mobile*/
+@media (max-width: 700px) {
+    .scene1 {
+        min-height: 75svh;
+        padding: 1rem;
+    }
+
+    .scene8 {
+        height: auto;
+        min-height: 0;
+    }
+
+    .scene4 {
+        height: auto;
+        min-height: 0;
+    }
+
+    .scene7 {
+        height: auto;
+        min-height: 0;
+    }
+
+    #la-tradition p {
+        margin-block: 2.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro-recit,
+    .scene4,
+    .scene7 img,
+    .scene8,
+    .scene7 {
+        animation: none;
+    }
+}
+
+/* Espacement entre les chapitres 1 et 2, sur toutes les tailles d'écran. */
+#la-tradition {
+    padding-bottom: clamp(8rem, 15vh, 14rem);
 }

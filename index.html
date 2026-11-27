@@ -18,8 +18,8 @@
 <body>
 
   <!-- BARRE DE PROGRESSION -->
-  <div class="progression" id="progression" data-chapitre="intro">
-    <div class="barre_progression"></div>
+  <div id="barre-progression" class="progression" :data-chapitre="chapitre">
+    <div class="barre_progression" :style="{ height: (progress * 100) + '%' }"></div>
   </div>
 
   <main id="recit">
@@ -27,7 +27,8 @@
     <div class="scene1">
       <!-- Image titre chatastrophe -->
       <section class="intro-recit" id="titre-chatastrophe" data-chapitre="intro">
-        <img src="./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png" alt="Image du titre Chatastrophe!">
+        <img src="./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png" alt="Titre animé Chatastrophe!"
+          fetchpriority="high">
       </section>
     </div>
 
@@ -38,107 +39,63 @@
     <!-- Chapitre 1 : Nurlika -->
     <section class="chapitre" id="la-tradition" data-chapitre="1">
       <h2>Chapitre 1 : La tradition</h2>
-      <p id="p1">Dans une jolie maison vivait une famille composée d’un père, d’une mère, de deux enfants et d’un
-        chat. Depuis
-        plusieurs générations, la famille possédait un vieux livre de recettes transmis de génération en génération. Ce
-        livre, créé par leur arrière-grand-mère, contenait de nombreuses recettes traditionnelles ainsi que des
-        secrets culinaires écrits à la main.</p>
-
+      <p id="p1"></p>
       <div class="scene4">
         <img src="./assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png"
-          alt="Spritesheet du livre passée d'une main à une autre.">
+          alt="Spritesheet du livre passé d'une main à une autre.">
       </div>
-
-      <p id="p2">Un samedi après-midi, le père décida de préparer un repas spécial pour surprendre sa famille. Il
-        sortit le
-        vieux livre de recettes de l’armoire et commença à tourner les pages. Après quelques minutes de recherche, il
-        découvrit une recette qui semblait particulièrement appétissante. Il choisit donc de préparer ce plat
-        traditionnel pour le souper.</p>
-
+      <p id="p2"></p>
       <div class="scene7">
         <img src="./assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp" alt="Spritesheet du livre ouvert">
       </div>
-
-      <p id="p3">Très enthousiaste à l’idée de cuisiner une recette familiale, il prit le temps de lire les
-        instructions et de
-        noter tous les ingrédients nécessaires. Il était convaincu que sa famille allait adorer son repas et qu’il
-        réussirait à perpétuer cette belle tradition familiale.</p>
-
+      <p id="p3"></p>
       <div class="scene8">
         <img src="./assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp"
           alt="Spritesheet du père qui retrace les mots dans le livre.">
       </div>
-
     </section>
 
     <!-- Chapitre 2 : Nurlika -->
     <section class="chapitre" id="la-preparation" data-chapitre="2">
       <h2>Chapitre 2 : La préparation</h2>
-      <p id="p1">Le père se rendit au supermarché afin d’acheter tous les ingrédients nécessaires à la préparation du
-        repas. Il remplit son panier de tomates, de brocoli, de farine et de plusieurs autres produits. Une fois ses
-        achats terminés, il retourna à la maison et commença immédiatement à cuisiner.</p>
-
-      <section class="scene-parallax">
-
-        <!-- ARRIÈRE-PLAN -->
-        <div class="parallax-arriere">
-          <img src="./assets/images/ch-02/sc-01/c50000.png" alt="">
+      <p id="p1"></p>
+      <div class="preparation-layout">
+        <section class="scene-parallax">
+          <div class="parallax-arriere"><img src="./assets/images/ch-02/sc-01/c50000.png" alt=""></div>
+          <div class="parallax-milieu3"><img src="./assets/images/ch-02/sc-01/c40000.png" alt=""></div>
+          <div class="parallax-milieu2"><img src="./assets/images/ch-02/sc-01/c30000.png" alt=""></div>
+          <div class="parallax-milieu1"><img src="./assets/images/ch-02/sc-01/c20000.png" alt=""></div>
+          <div class="parallax-avant"><img src="./assets/images/ch-02/sc-01/c10000.png" alt=""></div>
+        </section>
+        <div class="preparation-texte">
+          <p id="p2"></p>
         </div>
-
-        <!-- PLAN INTERMÉDIAIRE -->
-        <div class="parallax-milieu3">
-          <img src="./assets/images/ch-02/sc-01/c40000.png" alt="">
+      </div>
+      <div class="preparation-layout preparation-layout--scene2">
+        <div class="scene-parallax-frames" aria-label="Animation du chat">
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0001.png" alt="Animation du chat" />
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0002.png" alt="" aria-hidden="true" />
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0003.png" alt="" aria-hidden="true" />
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0004.png" alt="" aria-hidden="true" />
         </div>
-
-        <!-- PLAN INTERMÉDIAIRE -->
-        <div class="parallax-milieu2">
-          <img src="./assets/images/ch-02/sc-01/c30000.png" alt="">
+        <div class="preparation-texte">
+          <p id="p3"></p>
         </div>
-
-        <!-- PLAN INTERMÉDIAIRE -->
-        <div class="parallax-milieu1">
-          <img src="./assets/images/ch-02/sc-01/c20000.png" alt="">
-        </div>
-
-        <!-- AVANT-PLAN -->
-        <div class="parallax-avant">
-          <img src="./assets/images/ch-02/sc-01/c10000.png" alt="">
-        </div>
-
-      </section>
-
-      <p id="p2">Dans la cuisine, il sortit les ingrédients et ouvrit le vieux livre à la bonne page. Il suivit
-        attentivement les instructions, coupant les légumes et mélangeant les ingrédients dans un grand bol. Puis,
-        inspiré par la recette, il décida de se lancer dans la préparation de ses propres pâtes.</p>
-
-      <p id="p3">Pendant ce temps, le chat noir observait la scène avec curiosité. Attiré par les odeurs, il sauta
-        discrètement sur le comptoir, puis grimpa sur l’étagère. En faisant cela, il fit accidentellement tomber un
-        petit contenant qui se trouvait sur l’étagère, juste au-dessus du chaudron. Celui-ci se renversa et son contenu
-        se répandit directement dans la marmite.</p>
-
-      <p id="p4">Pendant ce temps, le chat noir observait la scène avec curiosité. Attiré par les odeurs, il sauta
-        discrètement sur le comptoir, puis grimpa sur l’étagère. En faisant cela, il fit accidentellement tomber un
-        petit contenant qui se trouvait sur l’étagère, juste au-dessus du chaudron. Celui-ci se renversa et son contenu
-        se répandit directement dans la marmite.</p>
+      </div>
+      <p id="p4"></p>
+      <div class="scene3-cuisson" role="img" aria-label="Animation du chaudron"></div>
+      <div class="scene4-chat" role="img" aria-label="Animation du chat et du contenant"></div>
+      <p id="p5"></p>
+      <p id="p6"></p>
     </section>
 
     <!-- Chapitre 3 : Nurlika -->
     <section class="chapitre" id="le-desastre" data-chapitre="3">
       <h2>Chapitre 3 : Le désastre</h2>
-      <p id="p1">Pendant que le père continuait à préparer le repas, le chat noir s’amusait avec le contenant tombé sur
-        le sol. Il le poussait avec ses pattes et le faisait rouler d’un côté à l’autre de la cuisine. Pour lui, c’était
-        devenu un jouet très amusant.</p>
-
-      <p id="p2">De son côté, le père ne se doutait absolument de rien. Il ajouta les derniers ingrédients, mélangea
-        soigneusement le tout et prépara ses pâtes fraîches. Il suivit les dernières étapes de la recette avec beaucoup
-        de concentration.</p>
-
-      <p id="p3">Après avoir terminé la préparation du repas, il nettoya son espace de travail et attendit patiemment
-        que tout soit prêt. Une délicieuse odeur commençait à remplir la cuisine et le repas prenait progressivement une
-        apparence appétissante.</p>
-
-      <p id="p4">Le père était très fier de son travail et avait hâte de présenter son repas à sa famille. Il ignorait
-        cependant que l’ingrédient ajouté accidentellement allait complètement gâcher le goût de son plat.</p>
+      <p id="p1"></p>
+      <p id="p2"></p>
+      <p id="p3"></p>
+      <p id="p4"></p>
     </section>
 
 
@@ -184,6 +141,7 @@
     </section>
   </main>
 
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
