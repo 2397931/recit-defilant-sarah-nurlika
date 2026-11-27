@@ -43,7 +43,8 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 | Chapitres 4, 5, 6 | Sarah | Contenu, intégration, animations |
 | Média animable 1 : livre de recettes | Nurlika | Préparation et intégration |
 | Média animable 2 : ingrédients et cuisine | Nurlika | Préparation et intégration |
-| Composant Vue : Navigateur de chapitres avec barre de progression | Sarah | Afficher la progression du lecteur dans l’histoire |
+| Composant Vue : Barre de progression | Nurlika | Afficher la progression du lecteur dans l’histoire |
+| Composant Vue : Navigateur de chapitres| Sarah | Afficher le menu et lier avec barre de progression |
 | *Fetch* externe et dataviz | Sarah | Récupération de données (sons/visuels) |
 | Chargement des chapitres (JSON) | Ensemble | Charger les données des chapitres dans un fichier JSON |
 | Structure commune (HTML, CSS de base, mise en page) | Ensemble | Créer la structure des pages de façon cohérente |
