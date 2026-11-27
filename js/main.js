@@ -1,3 +1,25 @@
+/*
+import * as ch01 from "./js/chapitres/ch-01.js";
+import * as ch02 from "./js/chapitres/ch-02.js";
+import * as ch03 from "./js/chapitres/ch-03.js";
+import * as ch04 from "./js/chapitres/ch-04.js";
+import * as ch05 from "./js/chapitres/ch-05.js";
+import * as ch06 from "./js/chapitres/ch-06.js";
+
+import * as chap1 from "./css/chapitres/ch-01.css";
+import * as chap2 from "./css/chapitres/ch-02.css";
+import * as chap3 from "./css/chapitres/ch-03.css";
+import * as chap4 from "./css/chapitres/ch-04.css";
+import * as chap5 from "./css/chapitres/ch-05.css";
+import * as chap6 from "./css/chapitres/ch-06.css";
+*/
+
+
+
+import { obtenirIngredients } from "./chapitres/ch-02.js";
+import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
+import { animate as animateChapitre5 } from "./chapitres/ch-05.js";
+import { animate as animateChapitre6 } from "./chapitres/ch-06.js";
 import { createProgressionBar } from "./progression.js";
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre2 } from "./chapitres/ch-02.js";
@@ -17,6 +39,13 @@ async function chargerContenu() {
       const paragraphe = document.querySelector("#" + chapitre.id + " #p" + (index + 1));
       if (paragraphe) paragraphe.textContent = texte;
     });
+
+// Animations des paragraphes déclenchées au défilement.
+obtenirIngredients();
+animateChapitre4();
+animateChapitre5();
+animateChapitre6();
+animateChapitre1();
 
     (chapitre.contenu?.medias ?? []).forEach(media => {
       if (media.cible) {
