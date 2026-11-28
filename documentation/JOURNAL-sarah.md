@@ -83,3 +83,27 @@ Créer et déposer les illustrations prévues dans le storyboard pour les chapit
 
 Je n'ai pas encore utiliser l’IA.
 
+
+
+## Bloc 4
+
+**1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
+
+j'ai encore avancer la création de mon média et c'est toujours pas fini. j'ai fais l'animation de mon texte dans le chapitre 4, 5, 6. J'ai aussi ajouter des animations danse chaque chapitres.
+
+**2. Quelle a été ma principale difficulté et comment je l'ai surmontée ?**
+
+Comment faire le dataviz et comment faire le menu. Aussi balancer faire les exercices et les remises en même temps.
+
+**3. Qu'est-ce que j'ai appris que je ne savais pas avant ?**
+
+Comment intégrer un dataviz dans mon site.
+
+**4. Quelle est ma prochaine étape concrète ?**
+
+Finir tous les animations avec le texte est les médias pour la remise Beta.
+
+**5. Est-ce que j'ai utilisé l'IA pour un média ? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même ?**
+
+Je n'ai pas encore utiliser l’IA.
+
