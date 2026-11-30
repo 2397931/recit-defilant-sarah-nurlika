@@ -66,6 +66,7 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
 export function animate() {
     chargerSpritesheet("#la-preparation .scene3-cuisson", "sc-03", "sc3_");
     chargerSpritesheet("#la-preparation .scene4-chat", "sc-04", "sc4_");
+    chargerSpritesheet("#la-preparation .scene5-traces", "sc-05", "sc5_");
     // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
 
@@ -156,10 +157,10 @@ export function animate() {
         });
 
         // Déplacement opposé du texte et du spritesheet, comme au chapitre 1.
-        if (paragraphe.id === "p4" || paragraphe.id === "p5") {
-            const cuisson = paragraphe.id === "p4";
-            const scene = cuisson ? ".scene3-cuisson" : ".scene4-chat";
-            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (cuisson ? 24 : -24) : 0;
+        if (["p4", "p5", "p6"].includes(paragraphe.id)) {
+            const scenes = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
+            const scene = scenes[paragraphe.id];
+            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (paragraphe.id === "p5" ? -24 : 24) : 0;
             animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
             animationTexte.to("#la-preparation " + scene, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
         }
