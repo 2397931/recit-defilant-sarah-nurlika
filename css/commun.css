@@ -74,7 +74,6 @@ body {
     padding-inline: clamp(1rem, 4vw, 5rem);
 }
 
-#le-desastre h2,
 #le-grand-repas h2,
 #la-decouverte h2,
 #mmm-pizza h2 {
@@ -87,32 +86,7 @@ body {
     font-family: "Leckerli";
 }
 
-/* Écran de référence : 1920 px. */
-@media (min-width: 1920px) and (max-width: 1920px) {
-    /* Justifier les paragraphes et les lignes animées du chapitre 3. */
-    #le-desastre p {
-        text-align: justify;
-        text-align-last: left;
-    }
-
-    #le-desastre p .ligne-justifiee {
-        text-align: justify;
-        text-align-last: justify;
-    }
-}
-
 @media (min-width: 1921px) {
-    /* Justifier les paragraphes et les lignes animées du chapitre 3. */
-    #le-desastre p {
-        text-align: justify;
-        text-align-last: left;
-    }
-
-    #le-desastre p .ligne-justifiee {
-        text-align: justify;
-        text-align-last: justify;
-    }
-
     .chapitre {
         padding-inline: clamp(5rem, 8vw, 10rem);
     }
