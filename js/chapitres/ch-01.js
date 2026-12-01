@@ -1,16 +1,16 @@
 // Mesurer toute la scène (texte et illustration), même sur les petits écrans.
 // Les deux limites utilisent le même repère au centre de la fenêtre.
 function limitesScene(paragraphe, illustration) {
-    const elements = [paragraphe, illustration].filter(Boolean);
-    const rectangles = () => elements.map(element => element.getBoundingClientRect());
-    return {
-        trigger: paragraphe,
-        start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
-        end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
-        // Révéler à chaque entrée et inverser progressivement à chaque sortie.
-        toggleActions: "play reverse play reverse",
-        invalidateOnRefresh: true
-    };
+  const elements = [paragraphe, illustration].filter(Boolean);
+  const rectangles = () => elements.map(element => element.getBoundingClientRect());
+  return {
+    trigger: paragraphe,
+    start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
+    end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
+    // Révéler à chaque entrée et inverser progressivement à chaque sortie.
+    toggleActions: "play reverse play reverse",
+    invalidateOnRefresh: true
+  };
 }
 
 export function animate() {
@@ -30,8 +30,8 @@ export function animate() {
       mask: "lines"
     });
 
-        // Justifier toutes les lignes sauf la dernière sur les grands écrans.
-        texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+    // Justifier toutes les lignes sauf la dernière sur les grands écrans.
+    texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
 
     // Les lignes restent cachées jusqu'à la zone de déclenchement.
     gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
