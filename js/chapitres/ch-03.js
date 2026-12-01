@@ -1,3 +1,17 @@
+// Mesurer toute la scène (texte et illustration), même sur les petits écrans.
+// Les deux limites utilisent le même repère au centre de la fenêtre.
+function limitesScene(paragraphe, illustration) {
+    const elements = [paragraphe, illustration].filter(Boolean);
+    const rectangles = () => elements.map(element => element.getBoundingClientRect());
+    return {
+        trigger: paragraphe,
+        start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
+        end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
+        toggleActions: "play none play reverse",
+        invalidateOnRefresh: true
+    };
+}
+
 // Assembler les 13 images de chaque scène dans une grille 4 × 4.
 async function chargerSpritesheet(numero) {
     const scene = document.querySelector("#le-desastre .desastre-scene" + numero);
@@ -37,11 +51,7 @@ export function animate() {
         gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
         const animationTexte = gsap.timeline({
             scrollTrigger: {
-                trigger: paragraphe,
-                start: "top 50%",
-                end: "bottom 35%",
-                toggleActions: "play reverse play reverse",
-                invalidateOnRefresh: true
+                ...limitesScene(paragraphe, document.querySelector("#le-desastre .desastre-scene" + paragraphe.id.slice(1)))
             }
         });
         const numero = Number(paragraphe.id.slice(1));
