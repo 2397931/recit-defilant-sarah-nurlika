@@ -1,3 +1,17 @@
+// Mesurer toute la scène (texte et illustration), même sur les petits écrans.
+// Les deux limites utilisent le même repère au centre de la fenêtre.
+function limitesScene(paragraphe, illustration) {
+    const elements = [paragraphe, illustration].filter(Boolean);
+    const rectangles = () => elements.map(element => element.getBoundingClientRect());
+    return {
+        trigger: paragraphe,
+        start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
+        end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
+        toggleActions: "play none play reverse",
+        invalidateOnRefresh: true
+    };
+}
+
 export function animate() {
   // Chaque paragraphe se révèle ligne par ligne et se déplace à l'opposé de son image.
   const scenes = [
@@ -23,12 +37,8 @@ export function animate() {
 
     const animationTexte = gsap.timeline({
       scrollTrigger: {
-        trigger: paragraphe,
-        start: "top 50%",
-        end: "bottom 35%",
-        toggleActions: "play reverse play reverse",
-        markers: true,
-        invalidateOnRefresh: true
+        ...limitesScene(paragraphe, document.querySelector("#la-tradition " + scene)),
+        markers: true
       }
     });
 
@@ -50,17 +60,11 @@ export function animate() {
       ease: "sine.out"
     }, 0);
 
-    // Animation de l'image en face du paragraphe.
-    gsap.to(scene, {
+    // Un seul ScrollTrigger synchronise le texte et son illustration.
+    animationTexte.to(scene, {
       x: () => distance(imageX),
-      scrollTrigger: {
-        trigger: paragraphe,
-        start: "top 50%",
-        end: "bottom 35%",
-        toggleActions: "play reverse play reverse",
-        markers: true,
-        invalidateOnRefresh: true
-      }
-    });
+      duration: 1.2,
+      ease: "sine.out"
+    }, 0);
   });
 }
