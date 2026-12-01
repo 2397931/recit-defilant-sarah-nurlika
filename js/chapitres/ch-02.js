@@ -58,17 +58,22 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
     const scene = document.querySelector(selecteur);
     if (!scene) return;
     try {
-        const images = await Promise.all(Array.from({ length: 13 }, (_, i) => new Promise((resolve, reject) => {
-            const image = new Image();
-            image.onload = () => resolve(image);
-            image.onerror = reject;
-            image.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
-        })));
+        const mobile = window.matchMedia("(max-width: 800px)").matches;
+        const largeur = mobile ? 512 : 1920;
+        const hauteur = mobile ? 288 : 1080;
         const canvas = document.createElement("canvas");
-        canvas.width = 1920 * 4;
-        canvas.height = 1080 * 4;
+        canvas.width = largeur * 4;
+        canvas.height = hauteur * 4;
         const ctx = canvas.getContext("2d");
-        images.forEach((image, i) => ctx.drawImage(image, (i % 4) * 1920, Math.floor(i / 4) * 1080, 1920, 1080));
+        for (let i = 0; i < 13; i++) {
+            const image = await new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
+            });
+            ctx.drawImage(image, (i % 4) * largeur, Math.floor(i / 4) * hauteur, largeur, hauteur);
+        }
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
         if (!blob) throw new Error("Spritesheet non généré");
         scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
@@ -100,6 +105,10 @@ export function animate() {
                 { x: 25, y: -15, rotation: 3, scale: 1.06 },
                 { x: 70, y: -42, rotation: 8, scale: 1.14 }
             ];
+            // Limiter les déplacements sur mobile pour garder les images dans l'écran.
+            if (window.matchMedia("(max-width: 800px)").matches) {
+                poses.forEach(pose => { pose.x *= 0.12; pose.y *= 0.15; pose.rotation *= 0.25; pose.scale = Math.min(pose.scale, 0.94); });
+            }
             let frameActive = -1;
             const afficherFrame = index => {
                 if (frameActive === index) return;
@@ -138,7 +147,7 @@ export function animate() {
                 start: "top center",
                 end: "bottom center",
                 invalidateOnRefresh: true,
-                markers: true,
+                markers: !window.matchMedia("(max-width: 800px)").matches,
                 onUpdate: self => actualiser(self.progress),
                 onLeaveBack: () => actualiser(0),
                 onLeave: () => actualiser(1)
