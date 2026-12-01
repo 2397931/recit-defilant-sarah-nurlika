@@ -20,7 +20,8 @@ async function chargerSpritesheet(numero) {
     try {
         const canvas = document.createElement("canvas");
         // Résolution adaptée aux spritesheets pour limiter la mémoire utilisée.
-        const largeur = 960, hauteur = 540;
+        const mobile = window.matchMedia("(max-width: 800px)").matches;
+        const largeur = mobile ? 512 : 960, hauteur = mobile ? 288 : 540;
         canvas.width = largeur * 4;
         canvas.height = hauteur * 4;
         const ctx = canvas.getContext("2d");
