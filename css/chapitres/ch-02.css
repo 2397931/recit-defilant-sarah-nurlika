@@ -165,21 +165,6 @@
     }
 }
 
-/* RESPONSIVE - MOBILE */
-
-@media (max-width: 600px) {
-
-    .scene-parallax {
-        height: 80vh;
-    }
-
-    .scene-parallax img {
-        width: 75%;
-        height: 75%;
-    }
-
-}
-
 /* ACCESSIBILITÉ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -217,35 +202,6 @@
     margin: 0 0 2rem;
     padding: 0;
     text-align: justify;
-}
-
-/*Responsive mobile*/
-@media (max-width: 800px) {
-    #la-preparation .preparation-layout {
-        grid-template-columns: 1fr;
-    }
-
-    #la-preparation .preparation-layout .scene-parallax {
-        height: 65vh;
-        min-height: 300px;
-    }
-
-    #la-preparation .preparation-layout .scene-parallax img {
-        width: 90%;
-        height: 90%;
-    }
-
-    #la-preparation .preparation-texte p {
-        padding-inline: 1rem;
-    }
-
-    #la-preparation .preparation-layout--scene2 {
-        min-height: 90vh;
-    }
-
-    #la-preparation .preparation-layout--scene2 {
-        min-height: 0;
-    }
 }
 
 /* Mise en page de la scène 2 : parallaxe large à gauche, paragraphe p2 à droite. */
@@ -666,4 +622,89 @@
 #la-preparation p .ligne-finale {
     text-align: left !important;
     text-align-last: left !important;
+}
+
+/* Responsive mobile : une seule zone pour les téléphones et petits écrans. */
+@media (max-width: 800px) {
+    #la-preparation {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        width: 100%;
+        padding: 0 1rem 3rem 28px;
+        align-items: center;
+    }
+    #la-preparation h2 {
+        font-size: clamp(1.65rem, 5.5vw, 2.5rem);
+        margin: 2rem 0 1rem;
+        overflow-wrap: break-word;
+    }
+    #la-preparation p {
+        position: relative;
+        top: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+        line-height: 1.6;
+        text-align: justify;
+        text-align-last: left;
+        overflow-wrap: break-word;
+    }
+    #la-preparation > p:empty { display: none; }
+    #la-preparation .preparation-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+    }
+    #la-preparation .preparation-texte {
+        width: 100%;
+        min-width: 0;
+        grid-row: 1;
+    }
+    #la-preparation .preparation-texte #p2,
+    #la-preparation .preparation-layout--scene2 #p3 {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    #la-preparation .preparation-layout .scene-parallax {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+    #la-preparation .scene-parallax > div {
+        top: 0;
+        bottom: 0;
+    }
+    #la-preparation .preparation-layout .scene-parallax img {
+        width: 100%;
+        height: 85%;
+        object-fit: contain;
+    }
+    #la-preparation .preparation-layout--scene2 .scene-parallax-frames,
+    #la-preparation :is(.scene3-cuisson, .scene4-chat, .scene5-traces) {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        margin: 0;
+    }
+    #la-preparation h2 { grid-row: 1; }
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) { grid-row: 2; }
+    #la-preparation .preparation-layout--scene2 { grid-row: 3; }
+    #la-preparation > #p4 { grid-row: 4; }
+    #la-preparation .scene3-cuisson { grid-row: 5; }
+    #la-preparation > #p5 { grid-row: 6; }
+    #la-preparation .scene4-chat { grid-row: 7; }
+    #la-preparation > #p6 { grid-row: 8; }
+    #la-preparation .scene5-traces { grid-row: 9; }
 }
