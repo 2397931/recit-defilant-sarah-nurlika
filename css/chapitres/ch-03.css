@@ -1,7 +1,18 @@
-/*Pour paragraphe 1 du chapitre 1*/
+/* Chapitre 3 : Le désastre */
+#le-desastre h2 {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(2rem, 3.4vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: clamp(3rem, 6vw, 5rem) auto clamp(1.5rem, 3vw, 2.5rem);
+    font-family: "Leckerli";
+}
+
 #le-desastre p {
     position: relative;
-    text-align: center;
+    text-align: justify !important;
+    text-align-last: left;
     font-size: 1.5rem;
     line-height: 1.8;
     max-width: 800px;
@@ -9,9 +20,162 @@
     padding: 0 20px;
     font-family: "SchoolBell";
 }
+#le-desastre p .line { overflow: hidden; }
+#le-desastre p .ligne-justifiee {
+    display: block;
+    width: 100%;
+    text-align: justify !important;
+    text-align-last: justify !important;
+}
+#le-desastre p .ligne-finale {
+    text-align: left !important;
+    text-align-last: left !important;
+}
 
-/* MASQUE DES LIGNES DU PARAGRAPHE */
-
-#le-desastre p .line {
+/* Spritesheets statiques : 13 images sur une grille 4 × 4. */
+#le-desastre .desastre-sprite {
+    position: relative;
+    width: min(100%, 960px);
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
     overflow: hidden;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+#le-desastre .desastre-scene1 {
+    background-image: url("../../assets/images/ch-03/sc-01/sc1_0000.png");
+}
+#le-desastre .desastre-scene2 {
+    background-image: url("../../assets/images/ch-03/sc-02/sc2_0000.png");
+}
+#le-desastre .desastre-scene3 {
+    background-image: url("../../assets/images/ch-03/sc-03/sc3_0000.png");
+}
+#le-desastre .desastre-sprite.spritesheet-charge {
+    background-size: 400% 400%;
+    animation: desastre-frames 1.3s steps(1, end) infinite;
+}
+@keyframes desastre-frames {
+    0.000000% { background-position: 0% 0%; }
+    7.692308% { background-position: 33.333333333333336% 0%; }
+    15.384615% { background-position: 66.66666666666667% 0%; }
+    23.076923% { background-position: 100% 0%; }
+    30.769231% { background-position: 0% 33.333333333333336%; }
+    38.461538% { background-position: 33.333333333333336% 33.333333333333336%; }
+    46.153846% { background-position: 66.66666666666667% 33.333333333333336%; }
+    53.846154% { background-position: 100% 33.333333333333336%; }
+    61.538462% { background-position: 0% 66.66666666666667%; }
+    69.230769% { background-position: 33.333333333333336% 66.66666666666667%; }
+    76.923077% { background-position: 66.66666666666667% 66.66666666666667%; }
+    84.615385% { background-position: 100% 66.66666666666667%; }
+    92.307692% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* Même grille que les chapitres 1 et 2 à 1920 px. */
+@media (min-width: 1920px) {
+    #le-desastre {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(3rem, 5vw, 8rem);
+        row-gap: clamp(3rem, 5vh, 6rem);
+        align-items: center;
+    }
+    #le-desastre h2 { grid-column: 1 / -1; }
+    #le-desastre #p1 { grid-area: 2 / 1; }
+    #le-desastre .desastre-scene1 { grid-area: 2 / 2; }
+    #le-desastre #p2 { grid-area: 3 / 2; }
+    #le-desastre .desastre-scene2 { grid-area: 3 / 1; }
+    #le-desastre #p3 { grid-area: 4 / 1; }
+    #le-desastre .desastre-scene3 { grid-area: 4 / 2; }
+    #le-desastre #p4 { grid-area: 5 / 1 / 6 / 3; }
+    #le-desastre p {
+        top: 0;
+        z-index: 2;
+        width: 100%;
+        max-width: 600px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow-wrap: break-word;
+    }
+}
+
+/* Grands écrans : mêmes dimensions que les chapitres précédents. */
+@media (min-width: 1921px) {
+    #le-desastre {
+        width: min(100%, 2560px);
+        padding-inline: clamp(4rem, 5vw, 8rem);
+    }
+    #le-desastre .desastre-sprite {
+        width: min(100%, 1280px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    #le-desastre .desastre-sprite.spritesheet-charge { animation: none; }
+}
+
+/* Responsive mobile : une seule zone pour les téléphones et petits écrans. */
+@media (max-width: 800px) {
+    #le-desastre {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        width: 100%;
+        padding: 0 1rem 5rem 28px;
+        align-items: center;
+    }
+    #le-desastre h2 {
+        font-size: clamp(1.65rem, 5.5vw, 2.5rem);
+        margin: 2rem 0 1rem;
+        overflow-wrap: break-word;
+    }
+    #le-desastre p {
+        position: relative;
+        top: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+        line-height: 1.6;
+        text-align: justify !important;
+        text-align-last: left;
+        overflow-wrap: break-word;
+    }
+    #le-desastre .desastre-sprite {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        margin: 0;
+    }
+    #le-desastre h2 { grid-row: 1; }
+    #le-desastre #p1 { grid-row: 2; }
+    #le-desastre .desastre-scene1 { grid-row: 3; }
+    #le-desastre #p2 { grid-row: 4; }
+    #le-desastre .desastre-scene2 { grid-row: 5; }
+    #le-desastre #p3 { grid-row: 6; }
+    #le-desastre .desastre-scene3 { grid-row: 7; }
+    #le-desastre #p4 { grid-row: 8; }
+
+    /* Justifier les lignes animées, sauf la dernière. */
+    #le-desastre p .ligne-justifiee {
+        display: block;
+        width: 100%;
+        text-align: justify !important;
+        text-align-last: justify !important;
+    }
+    #le-desastre p .ligne-finale,
+    #le-desastre p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
+        text-align: left !important;
+        text-align-last: left !important;
+    }
 }

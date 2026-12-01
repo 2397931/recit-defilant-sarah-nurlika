@@ -23,13 +23,17 @@
   </div>
 
   <!-- Menu Vue des chapitres -->
-  <nav id="navigation" class="chapitres-nav" aria-label="Navigation entre les chapitres" v-cloak @keydown.esc="menuOuvert = false">
-    <button class="menu-burger" type="button" @click="toggleMenu" :aria-expanded="menuOuvert" aria-controls="liste-chapitres" :aria-label="menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'">
+  <nav id="navigation" class="chapitres-nav" aria-label="Navigation entre les chapitres" v-cloak
+    @keydown.esc="menuOuvert = false">
+    <button class="menu-burger" type="button" @click="toggleMenu" :aria-expanded="menuOuvert"
+      aria-controls="liste-chapitres" :aria-label="menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'">
       <span></span><span></span><span></span>
     </button>
     <ol id="liste-chapitres" v-show="menuOuvert">
       <li v-for="(chapter, index) in chapters" :key="chapter.id">
-        <a :href="'#' + chapter.id" :class="{ actif: activeChapterIndex === index }" :aria-current="activeChapterIndex === index ? 'location' : null" @click.prevent="goTo(chapter.id)">{{ chapter.titre }}</a>
+        <a :href="'#' + chapter.id" :class="{ actif: activeChapterIndex === index }"
+          :aria-current="activeChapterIndex === index ? 'location' : null" @click.prevent="goTo(chapter.id)">{{
+          chapter.titre }}</a>
       </li>
     </ol>
   </nav>
@@ -99,14 +103,18 @@
       <div class="scene4-chat" role="img" aria-label="Animation du chat et du contenant"></div>
       <p id="p5"></p>
       <p id="p6"></p>
+      <div class="scene5-traces" role="img" aria-label="Animation du chat laissant des traces de pattes"></div>
     </section>
 
     <!-- Chapitre 3 : Nurlika -->
     <section class="chapitre" id="le-desastre" data-chapitre="3">
       <h2>Chapitre 3 : Le désastre</h2>
       <p id="p1"></p>
+      <div class="desastre-scene1 desastre-sprite" role="img" aria-label="Animation de la scène 1"></div>
+      <div class="desastre-scene2 desastre-sprite" role="img" aria-label="Animation de la scène 2"></div>
       <p id="p2"></p>
       <p id="p3"></p>
+      <div class="desastre-scene3 desastre-sprite" role="img" aria-label="Animation de la scène 3"></div>
       <p id="p4"></p>
     </section>
 
@@ -123,8 +131,10 @@
       <!-- Scène 2 : la fourchette avance vers la bouche du fils -->
       <div class="scene-ch04-02" aria-label="Le fils s'apprête à goûter le repas">
         <img class="scene-ch04-02-fils" src="./assets/images/ch-04/sc-02/sc-02-fils.png" alt="Le fils à table">
-        <img class="scene-ch04-02-fourchette" src="./assets/images/ch-04/sc-02/sc-02-forchette.png" alt="Fourchette qui approche de la bouche du fils">
-        <p class="scene-ch04-02-texte">Mais à la première bouchée, tout le monde fait la grimace : le plat est loin d'être réussi !</p>
+        <img class="scene-ch04-02-fourchette" src="./assets/images/ch-04/sc-02/sc-02-forchette.png"
+          alt="Fourchette qui approche de la bouche du fils">
+        <p class="scene-ch04-02-texte">Mais à la première bouchée, tout le monde fait la grimace : le plat est loin
+          d'être réussi !</p>
       </div>
     </section>
 
@@ -136,7 +146,8 @@
       <p>En apercevant le contenant tombé par terre, il comprend ce que le chat a fait.</p>
       <!-- Scène 1 : les pieds arrivent de la droite vers leur position originale -->
       <div class="scene-ch05-01">
-        <img class="scene-ch05-01-pieds" src="./assets/images/ch-05/sc-01/sc-01-marche.png" alt="Les pieds du père qui marchent">
+        <img class="scene-ch05-01-pieds" src="./assets/images/ch-05/sc-01/sc-01-marche.png"
+          alt="Les pieds du père qui marchent">
       </div>
     </section>
 
