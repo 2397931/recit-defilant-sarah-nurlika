@@ -126,9 +126,9 @@
     #le-desastre {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 1.25rem;
+        gap: 2rem;
         width: 100%;
-        padding: 0 1rem 3rem 28px;
+        padding: 0 1rem 5rem 28px;
         align-items: center;
     }
     #le-desastre h2 {
@@ -146,7 +146,7 @@
         padding: 0;
         font-size: clamp(1.05rem, 4.5vw, 1.3rem);
         line-height: 1.6;
-        text-align: justify;
+        text-align: justify !important;
         text-align-last: left;
         overflow-wrap: break-word;
     }
@@ -165,4 +165,17 @@
     #le-desastre #p3 { grid-row: 6; }
     #le-desastre .desastre-scene3 { grid-row: 7; }
     #le-desastre #p4 { grid-row: 8; }
+
+    /* Justifier les lignes animées, sauf la dernière. */
+    #le-desastre p .ligne-justifiee {
+        display: block;
+        width: 100%;
+        text-align: justify !important;
+        text-align-last: justify !important;
+    }
+    #le-desastre p .ligne-finale,
+    #le-desastre p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
+        text-align: left !important;
+        text-align-last: left !important;
+    }
 }
