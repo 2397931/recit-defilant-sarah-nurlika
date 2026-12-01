@@ -629,9 +629,9 @@
     #la-preparation {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 1.25rem;
+        gap: 2rem;
         width: 100%;
-        padding: 0 1rem 3rem 28px;
+        padding: 0 1rem 5rem 28px;
         align-items: center;
     }
     #la-preparation h2 {
@@ -649,7 +649,7 @@
         padding: 0;
         font-size: clamp(1.05rem, 4.5vw, 1.3rem);
         line-height: 1.6;
-        text-align: justify;
+        text-align: justify !important;
         text-align-last: left;
         overflow-wrap: break-word;
     }
@@ -657,7 +657,7 @@
     #la-preparation .preparation-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
+        gap: 2rem;
         width: 100%;
         min-width: 0;
         min-height: 0;
@@ -707,4 +707,17 @@
     #la-preparation .scene4-chat { grid-row: 7; }
     #la-preparation > #p6 { grid-row: 8; }
     #la-preparation .scene5-traces { grid-row: 9; }
+
+    /* Justifier les lignes animées, sauf la dernière. */
+    #la-preparation p .ligne-justifiee {
+        display: block;
+        width: 100%;
+        text-align: justify !important;
+        text-align-last: justify !important;
+    }
+    #la-preparation p .ligne-finale,
+    #la-preparation p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
+        text-align: left !important;
+        text-align-last: left !important;
+    }
 }
