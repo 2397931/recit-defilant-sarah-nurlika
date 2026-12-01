@@ -39,12 +39,12 @@ export function animate() {
     const animationTexte = gsap.timeline({
       scrollTrigger: {
         ...limitesScene(paragraphe, document.querySelector("#la-tradition " + scene)),
-        markers: true
+        markers: !window.matchMedia("(max-width: 800px)").matches
       }
     });
 
     // Limiter les déplacements sur les grands écrans pour garder chaque élément dans sa colonne.
-    const distance = valeur => window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
+    const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
 
     // Déplacer le paragraphe entier dans le sens opposé à son image.
     animationTexte.to(paragraphe, {
