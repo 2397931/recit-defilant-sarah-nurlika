@@ -1,3 +1,17 @@
+// Mesurer toute la scène (texte et illustration), même sur les petits écrans.
+// Les deux limites utilisent le même repère au centre de la fenêtre.
+function limitesScene(paragraphe, illustration) {
+    const elements = [paragraphe, illustration].filter(Boolean);
+    const rectangles = () => elements.map(element => element.getBoundingClientRect());
+    return {
+        trigger: paragraphe,
+        start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
+        end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
+        toggleActions: "play none play reverse",
+        invalidateOnRefresh: true
+    };
+}
+
 // Chapitre 2 - Scène 2 : préparation des pâtes
 async function chargerIngredients() {
   try {
@@ -120,8 +134,9 @@ export function animate() {
 
             ScrollTrigger.create({
                 trigger: scene2,
-                start: "top bottom",
-                end: "bottom top",
+                start: "top center",
+                end: "bottom center",
+                invalidateOnRefresh: true,
                 markers: true,
                 onUpdate: self => actualiser(self.progress),
                 onLeaveBack: () => actualiser(0),
@@ -145,13 +160,12 @@ export function animate() {
         // Les lignes sont cachées dès la création de l'animation.
         gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
 
+        const illustrations = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
+        const zone = paragraphe.closest(".preparation-layout");
+        const illustration = document.querySelector("#la-preparation " + (illustrations[paragraphe.id] || ".illustration-inexistante"));
         const animationTexte = gsap.timeline({
             scrollTrigger: {
-                trigger: paragraphe,
-                start: "top 50%",
-                end: "bottom 35%",
-                toggleActions: "play reverse play reverse",
-                // Décommenter pour voir les limites de chaque zone :
+                ...limitesScene(zone || paragraphe, illustration),
                 // markers: true
             }
         });
