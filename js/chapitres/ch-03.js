@@ -7,8 +7,8 @@ function limitesScene(paragraphe, illustration) {
         trigger: paragraphe,
         start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
         end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
-        // Rejouer à chaque entrée et masquer immédiatement à chaque sortie.
-        toggleActions: "restart reset restart reset",
+        // Révéler à chaque entrée et inverser progressivement à chaque sortie.
+        toggleActions: "play reverse play reverse",
         invalidateOnRefresh: true
     };
 }
