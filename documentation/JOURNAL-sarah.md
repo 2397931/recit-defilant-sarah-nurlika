@@ -103,6 +103,26 @@ Comment intégrer un dataviz dans mon site.
 
 Finir tous les animations avec le texte est les médias pour la remise Beta.
 
+
+
+## Bloc 5
+
+**1. Qu'est-ce que j'ai accompli depuis le dernier bloc ?**
+
+j'ai fini la création de tous mes médias et je les ais animés dans le recit.
+
+**2. Quelle a été ma principale difficulté et comment je l'ai surmontée ?**
+
+Finir les médias et les animés.
+
+**3. Qu'est-ce que j'ai appris que je ne savais pas avant ?**
+
+Comment faire des fades comme contour autour de mes image.
+
+**4. Quelle est ma prochaine étape concrète ?**
+
+Designer le dataviz
+
 **5. Est-ce que j'ai utilisé l'IA pour un média ? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même ?**
 
 Je n'ai pas encore utiliser l’IA.
