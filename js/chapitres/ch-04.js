@@ -17,6 +17,31 @@ export function animate() {
     });
   });
 
+  // Scène 1 : chaque plat et ses lignes apparaissent ensemble.
+  const repas = document.querySelector(".scene-ch04-01");
+  if (repas) {
+    const assiettes = repas.querySelectorAll(".assiette-ch04");
+    gsap.set(assiettes, { scale: 0.65, autoAlpha: 0 });
+    const apparition = gsap.timeline({
+      scrollTrigger: {
+        trigger: repas,
+        start: "top top",
+        end: "+=1200",
+        pin: true,
+        scrub: 0.4
+      }
+    });
+    assiettes.forEach((assiette, index) => {
+      apparition.to(assiette, {
+        scale: 1,
+        autoAlpha: 1,
+        duration: 0.6,
+        ease: "back.out(1.7)"
+      }, index);
+    });
+    apparition.to({}, { duration: 0.6 });
+  }
+
   // Scène 2 : la fourchette part en retrait et revient à sa position d'origine.
   // La position finale (x: 0, y: 0) correspond à l'alignement du PNG exporté.
   const fourchette = document.querySelector(".scene-ch04-02-fourchette");

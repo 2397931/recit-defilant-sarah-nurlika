@@ -103,3 +103,16 @@
   height: 100%;
   object-fit: contain;
 }
+
+/* Scène 1 : un groupe par plat, avec son calque animé superposé. */
+.scene-ch04-01 .table-ch04,
+.scene-ch04-01 .assiette-ch04 {
+  position: absolute;
+  inset: 0;
+}
+.scene-ch04-01 .assiette-ch04 {
+  transform-origin: center center;
+}
+.scene-ch04-01 .assiette-ch04 img {
+  pointer-events: none;
+}
