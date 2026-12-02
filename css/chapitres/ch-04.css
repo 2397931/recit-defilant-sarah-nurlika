@@ -125,3 +125,23 @@
   height: 100%;
   pointer-events: none;
 }
+
+/* Contours adoucis des illustrations de Sarah (chapitres 4 à 6). */
+#le-grand-repas .scene-sarah,
+#la-decouverte .scene-sarah,
+#mmm-pizza .scene-sarah {
+  --fondu-bord: 3%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent), linear-gradient(to bottom, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent), linear-gradient(to bottom, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent);
+  mask-composite: intersect;
+}
+/* Adoucir également les limites propres aux images cadrées en contain. */
+#le-grand-repas .scene-sarah img,
+#la-decouverte .scene-sarah img,
+#mmm-pizza .scene-sarah img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 2%, #000 98%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 2%, #000 98%, transparent);
+  mask-composite: intersect;
+}
