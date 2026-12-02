@@ -46,8 +46,13 @@ async function chargerContenu() {
           console.warn("Cible média introuvable :", media.id, media.cible);
           return;
         }
+        if (media.type === "spritesheet") {
+          image.style.backgroundImage = 'url("./' + media.src + '")';
+          return;
+        }
         image.src = "./" + media.src;
         image.alt = media.alt ?? "";
+        if (media.frames) image.dataset.frames = media.frames.join("|");
         return;
       }
 
