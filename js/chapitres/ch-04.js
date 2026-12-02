@@ -82,4 +82,28 @@ export function animate() {
       }
     );
   }
+  // Scène 5 : les réactions glissent de gauche à droite, une après l'autre.
+  const scene5 = document.querySelector(".scene-ch04-05");
+  if (scene5) {
+    const reactions = scene5.querySelectorAll(".ew-ch04");
+    gsap.set(reactions, { xPercent: -35, autoAlpha: 0 });
+    const glissement = gsap.timeline({
+      scrollTrigger: {
+        trigger: scene5,
+        start: "top top",
+        end: "+=1000",
+        pin: true,
+        scrub: 0.4
+      }
+    });
+    reactions.forEach((reaction, index) => {
+      glissement.to(reaction, {
+        xPercent: 0,
+        autoAlpha: 1,
+        duration: 0.65,
+        ease: "power2.out"
+      }, index);
+    });
+    glissement.to({}, { duration: 0.5 });
+  }
 }
