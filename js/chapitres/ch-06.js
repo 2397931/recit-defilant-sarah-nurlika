@@ -70,4 +70,25 @@ export function animate() {
       }
     );
   }
+  // Scène 8 : fermeture du livre, une seule image visible selon le défilement.
+  const scene8 = document.querySelector(".scene-ch06-08");
+  if (scene8) {
+    const images = gsap.utils.toArray(scene8.querySelectorAll(".livre-ch06"));
+    let active = -1;
+    function afficher(index) {
+      if (index === active) return;
+      active = index;
+      images.forEach((image, i) => gsap.set(image, { autoAlpha: i === index ? 1 : 0 }));
+    }
+    afficher(0);
+    ScrollTrigger.create({
+      trigger: scene8,
+      start: "top top",
+      end: "+=1000",
+      pin: true,
+      onUpdate: self => afficher(Math.min(images.length - 1, Math.floor(self.progress * images.length))),
+      onLeave: () => afficher(images.length - 1),
+      onLeaveBack: () => afficher(0)
+    });
+  }
 }
