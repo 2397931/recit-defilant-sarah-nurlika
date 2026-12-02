@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatastrophe!</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chapitres/ch-01.css">
+  <link rel="stylesheet" href="css/chapitres/ch-02.css">
+  <link rel="stylesheet" href="css/chapitres/ch-03.css">
+  <link rel="stylesheet" href="css/chapitres/ch-04.css">
+  <link rel="stylesheet" href="css/chapitres/ch-05.css">
+  <link rel="stylesheet" href="css/chapitres/ch-06.css">
+  <link rel="stylesheet" href="css/commun.css">
+</head>
+
+<body>
+
+  <!-- BARRE DE PROGRESSION -->
+  <div id="barre-progression" class="progression" :data-chapitre="chapitre">
+    <div class="barre_progression" :style="{ height: (progress * 100) + '%' }"></div>
+  </div>
+
+  <!-- Menu Vue des chapitres -->
+  <nav id="navigation" class="chapitres-nav" aria-label="Navigation entre les chapitres" v-cloak @keydown.esc="menuOuvert = false">
+    <button class="menu-burger" type="button" @click="toggleMenu" :aria-expanded="menuOuvert" aria-controls="liste-chapitres" :aria-label="menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'">
+      <span></span><span></span><span></span>
+    </button>
+    <ol id="liste-chapitres" v-show="menuOuvert">
+      <li v-for="(chapter, index) in chapters" :key="chapter.id">
+        <a :href="'#' + chapter.id" :class="{ actif: activeChapterIndex === index }" :aria-current="activeChapterIndex === index ? 'location' : null" @click.prevent="goTo(chapter.id)">{{ chapter.titre }}</a>
+      </li>
+    </ol>
+  </nav>
+
+  <main id="recit">
+
+    <div class="scene1">
+      <!-- Image titre chatastrophe -->
+      <section class="intro-recit" id="titre-chatastrophe" data-chapitre="intro">
+        <img src="./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png" alt="Titre animé Chatastrophe!"
+          fetchpriority="high">
+      </section>
+    </div>
+
+    <!-- ==================================
+  CHAPITRES DE NURLIKA
+  ================================== -->
+
+    <!-- Chapitre 1 : Nurlika -->
+    <section class="chapitre" id="la-tradition" data-chapitre="1">
+      <h2>Chapitre 1 : La tradition</h2>
+      <p id="p1"></p>
+      <div class="scene4">
+        <img src="./assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png"
+          alt="Spritesheet du livre passé d'une main à une autre.">
+      </div>
+      <p id="p2"></p>
+      <div class="scene7">
+        <img src="./assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp" alt="Spritesheet du livre ouvert">
+      </div>
+      <p id="p3"></p>
+      <div class="scene8">
+        <img src="./assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp"
+          alt="Spritesheet du père qui retrace les mots dans le livre.">
+      </div>
+    </section>
+
+    <!-- Chapitre 2 : Nurlika -->
+    <section class="chapitre" id="la-preparation" data-chapitre="2">
+      <h2>Chapitre 2 : La préparation</h2>
+      <p id="p1"></p>
+      <div class="preparation-layout">
+        <section class="scene-parallax">
+          <div class="parallax-arriere"><img src="./assets/images/ch-02/sc-01/c50000.png" alt=""></div>
+          <div class="parallax-milieu3"><img src="./assets/images/ch-02/sc-01/c40000.png" alt=""></div>
+          <div class="parallax-milieu2"><img src="./assets/images/ch-02/sc-01/c30000.png" alt=""></div>
+          <div class="parallax-milieu1"><img src="./assets/images/ch-02/sc-01/c20000.png" alt=""></div>
+          <div class="parallax-avant"><img src="./assets/images/ch-02/sc-01/c10000.png" alt=""></div>
+        </section>
+        <div class="preparation-texte">
+          <p id="p2"></p>
+        </div>
+      </div>
+      <div class="preparation-layout preparation-layout--scene2">
+        <div class="scene-parallax-frames" aria-label="Animation du chat">
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0001.png" alt="Animation du chat" />
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0002.png" alt="" aria-hidden="true" />
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0003.png" alt="" aria-hidden="true" />
+          <img class="frame-scene2" src="./assets/images/ch-02/sc-02/sc2_0004.png" alt="" aria-hidden="true" />
+        </div>
+        <div class="preparation-texte">
+          <p id="p3"></p>
+        </div>
+      </div>
+      <p id="p4"></p>
+      <div class="scene3-cuisson" role="img" aria-label="Animation du chaudron"></div>
+      <div class="scene4-chat" role="img" aria-label="Animation du chat et du contenant"></div>
+      <p id="p5"></p>
+      <p id="p6"></p>
+    </section>
+
+    <!-- Chapitre 3 : Nurlika -->
+    <section class="chapitre" id="le-desastre" data-chapitre="3">
+      <h2>Chapitre 3 : Le désastre</h2>
+      <p id="p1"></p>
+      <p id="p2"></p>
+      <p id="p3"></p>
+      <p id="p4"></p>
+    </section>
+
+
+    <!-- ==================================
+  CHAPITRES DE SARAH
+  ================================== -->
+
+    <!-- Chapitre 4 : Sarah -->
+    <section class="chapitre" id="le-grand-repas" data-chapitre="4">
+      <h2>Chapitre 4 : Le grand repas</h2>
+      <p>Le père annonce que le souper est prêt. La famille s'installe à table, impatiente de goûter le repas
+        traditionnel.</p>
+      <!-- Scène 2 : la fourchette avance vers la bouche du fils -->
+      <div class="scene-ch04-02" aria-label="Le fils s'apprête à goûter le repas">
+        <img class="scene-ch04-02-fils" src="./assets/images/ch-04/sc-02/sc-02-fils.png" alt="Le fils à table">
+        <img class="scene-ch04-02-fourchette" src="./assets/images/ch-04/sc-02/sc-02-forchette.png" alt="Fourchette qui approche de la bouche du fils">
+        <p class="scene-ch04-02-texte">Mais à la première bouchée, tout le monde fait la grimace : le plat est loin d'être réussi !</p>
+      </div>
+    </section>
+
+    <!-- Chapitre 5 : Sarah -->
+    <section class="chapitre" id="la-decouverte" data-chapitre="5">
+      <h2>Chapitre 5 : La découverte</h2>
+      <p>Le père retourne au livre de recettes pour comprendre son erreur. Il découvre une note cachée qui interdit de
+        mélanger deux ingrédients.</p>
+      <p>En apercevant le contenant tombé par terre, il comprend ce que le chat a fait.</p>
+      <!-- Scène 1 : les pieds arrivent de la droite vers leur position originale -->
+      <div class="scene-ch05-01">
+        <img class="scene-ch05-01-pieds" src="./assets/images/ch-05/sc-01/sc-01-marche.png" alt="Les pieds du père qui marchent">
+      </div>
+    </section>
+
+    <!-- Chapitre 6 : Sarah -->
+    <section class="chapitre" id="mmm-pizza" data-chapitre="6">
+      <h2>Chapitre 6 : Mmm, PIZZA !</h2>
+      <p>Finalement, le père commande une pizza. Toute la famille est heureuse de partager un nouveau repas.</p>
+      <p>Le chat noir s'installe fièrement devant le livre de recettes, qui se referme sur cette aventure.</p>
+      <!-- Scène 2 : spritesheet animé automatiquement, apparition au défilement -->
+      <div class="scene-ch06-02">
+        <img class="scene-ch06-02-phone" src="./assets/images/ch-06/sc-02/sc-02-phone.png" alt="Téléphone du père">
+        <div class="scene-ch06-02-spritesheet" role="img" aria-label="Animation du téléphone"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <!-- type="module" : main.js peut importer les fichiers des chapitres -->
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

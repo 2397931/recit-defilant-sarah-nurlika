@@ -74,7 +74,6 @@ body {
     padding-inline: clamp(1rem, 4vw, 5rem);
 }
 
-#le-desastre h2,
 #le-grand-repas h2,
 #la-decouverte h2,
 #mmm-pizza h2 {
@@ -87,34 +86,96 @@ body {
     font-family: "Leckerli";
 }
 
-/* Écran de référence : 1920 px. */
-@media (min-width: 1920px) and (max-width: 1920px) {
-    /* Justifier les paragraphes et les lignes animées du chapitre 3. */
-    #le-desastre p {
-        text-align: justify;
-        text-align-last: left;
-    }
-
-    #le-desastre p .ligne-justifiee {
-        text-align: justify;
-        text-align-last: justify;
-    }
-}
-
 @media (min-width: 1921px) {
-    /* Justifier les paragraphes et les lignes animées du chapitre 3. */
-    #le-desastre p {
-        text-align: justify;
-        text-align-last: left;
-    }
-
-    #le-desastre p .ligne-justifiee {
-        text-align: justify;
-        text-align-last: justify;
-    }
-
     .chapitre {
         padding-inline: clamp(5rem, 8vw, 10rem);
     }
 
 }
+
+/* Menu Vue des chapitres : placé à droite, sans modifier la barre à gauche. */
+.chapitres-nav {
+    position: fixed;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    z-index: 9998;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 12px;
+    background: rgba(20, 20, 22, .85);
+    color: white;
+    font-family: "SchoolBell", cursive;
+    max-width: min(250px, 45vw);
+    max-height: 80svh;
+    overflow-y: auto;
+}
+.chapitres-nav ol {
+    margin: 0;
+    padding-left: 1.3rem;
+}
+.chapitres-nav li + li {
+    margin-top: .55rem;
+}
+.chapitres-nav a {
+    color: inherit;
+    text-decoration: none;
+}
+.chapitres-nav a.actif {
+    font-weight: 700;
+    color: #e85d75;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.chapitres-nav a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+@media (max-width: 700px) {
+    .chapitres-nav {
+        top: auto;
+        bottom: 0.75rem;
+        right: 0.75rem;
+        transform: none;
+        font-size: 0.85rem;
+        max-height: 30svh;
+        padding: .55rem .8rem;
+    }
+    .chapitres-nav ol { padding-left: 1.1rem; }
+    .chapitres-nav li + li { margin-top: .2rem; }
+}
+
+/* Menu repliable en haut à droite. */
+.chapitres-nav {
+    top: 1rem;
+    right: 1rem;
+    bottom: auto;
+    transform: none;
+    max-width: min(280px, calc(100vw - 48px));
+    max-height: 85svh;
+    padding: .5rem;
+}
+.chapitres-nav ol { padding: .6rem .8rem .6rem 1.8rem; }
+.menu-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    padding: 6px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+.menu-burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+.menu-burger:focus-visible { outline: 2px solid white; }

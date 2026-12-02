@@ -34,3 +34,10 @@
 3. Qu'est-ce que j'ai appris que je ne savais pas avant? Comment faire des parallaxes.
 4. Quelle est ma prochaine étape concrète? J'espère terminer la création de mes médias.
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris? Je n'ai pas utilisé l'IA.
+
+# Bloc 4
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? J'ai réussi à ajouter et à finir la majorité de ma partie.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée? Trouver comment bien ajuster les parties et aussi comment bien faire fonctionner les spritesheets et parallaxes. Aussi trouver comment faire fonctionner la barre de progression.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant? Comment faire des spritesheets et des parallaxes. Faire une barre de progression en utilisant vue.js.
+4. Quelle est ma prochaine étape concrète? Terminer la création de mes médias. Commencer à arranger la structure de mon code.
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris? J'ai demander à l'IA pourquoi ma barre de progression ne voulais pas fonctionner avec la structure de vue.js que j'ai utiliser en classe et il a ajouter un peu plus de chose pour que le tout fonctionne tout en gardant la structure vue en classe.

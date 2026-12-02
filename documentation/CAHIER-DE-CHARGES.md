@@ -43,7 +43,8 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 | Chapitres 4, 5, 6 | Sarah | Contenu, intégration, animations |
 | Média animable 1 : livre de recettes | Nurlika | Préparation et intégration |
 | Média animable 2 : ingrédients et cuisine | Nurlika | Préparation et intégration |
-| Composant Vue : Navigateur de chapitres avec barre de progression | Sarah | Afficher la progression du lecteur dans l’histoire |
+| Composant Vue : Barre de progression | Nurlika | Afficher la progression du lecteur dans l’histoire |
+| Composant Vue : Navigateur de chapitres| Sarah | Afficher le menu et lier avec barre de progression |
 | *Fetch* externe et dataviz | Sarah | Récupération de données (sons/visuels) |
 | Chargement des chapitres (JSON) | Ensemble | Charger les données des chapitres dans un fichier JSON |
 | Structure commune (HTML, CSS de base, mise en page) | Ensemble | Créer la structure des pages de façon cohérente |
@@ -69,18 +70,14 @@ Nous avons choisi ces propriétés pour bien organiser le contenu de chaque chap
 ## 6. La dataviz
 
 - **Chapitre** : 2 – La préparation, scène 2.
-- **API choisie** : ExactCup – Ingredient Density API.
-- **URL** : https://exactcup.github.io/api/
-- **Genre de données souhaitées** : Les mesures de la farine et de l'huile d'olive en grammes. Les œufs ne figurent pas dans le jeu de données.
-- **Ce qu'elles racontent dans le récit** : Les quantités d'ingrédients que le père utilise pour préparer ses pâtes maison.
-- **Format des données** : JSON.
-- **Méthode de récupération** : Fetch en JavaScript.
-- **Endpoint** : https://exactcup.github.io/api/v1/ingredients.json
-- **Chemin des données** : `data.ingredients[0].grams_per_us_cup` (farine) et `data.ingredients[22].grams_per_us_tablespoon` (huile d'olive).
-- **Vérification** : Test CORS réussi dans le navigateur le 26 novembre 2026. Données affichées dans la console avec `console.log()`.
-- **Plan B** : Valeurs de secours réelles relevées le 26 novembre 2026 : farine 120 g/tasse, huile d'olive 13,5 g/cuillère à soupe. La console indique si les données sont hors ligne.
-- **Clé API** : Aucune.
-- **Source des données** : [ExactCup](https://exactcup.github.io/) – CC BY 4.0.
+- **L'API** : ExactCup – Ingredient Density API.
+  Documentation : https://exactcup.github.io/api/
+
+- **L'adresse interrogée** : https://exactcup.github.io/api/v1/ingredients.json
+
+- **Le chemin des valeurs utilisées** :
+  - Farine (g/tasse) : `data.ingredients[0].grams_per_us_cup`
+  - Huile d'olive (g/cuillère à soupe) : `data.ingredients[22].grams_per_us_tablespoon`
 
 ## 7. L'inventaire des médias
 

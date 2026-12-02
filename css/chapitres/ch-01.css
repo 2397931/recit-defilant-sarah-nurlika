@@ -98,12 +98,7 @@
     }
 }
 
-@media (max-width: 700px) {
-    .scene1 {
-        min-height: 75svh;
-        padding: 1rem;
-    }
-}
+
 
 
 
@@ -571,33 +566,6 @@
 
 }
 
-/*Responsive mobile*/
-@media (max-width: 700px) {
-    .scene1 {
-        min-height: 75svh;
-        padding: 1rem;
-    }
-
-    .scene8 {
-        height: auto;
-        min-height: 0;
-    }
-
-    .scene4 {
-        height: auto;
-        min-height: 0;
-    }
-
-    .scene7 {
-        height: auto;
-        min-height: 0;
-    }
-
-    #la-tradition p {
-        margin-block: 2.5rem;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
     .intro-recit,
@@ -612,4 +580,67 @@
 /* Espacement entre les chapitres 1 et 2, sur toutes les tailles d'écran. */
 #la-tradition {
     padding-bottom: clamp(8rem, 15vh, 14rem);
+}
+
+/* Responsive mobile : une seule zone pour les téléphones et petits écrans. */
+@media (max-width: 800px) {
+    #la-tradition {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        width: 100%;
+        padding: 0 1rem 5rem 28px;
+        align-items: center;
+    }
+    #la-tradition h2 {
+        font-size: clamp(1.65rem, 5.5vw, 2.5rem);
+        margin: 2rem 0 1rem;
+        overflow-wrap: break-word;
+    }
+    #la-tradition p {
+        position: relative;
+        top: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+        line-height: 1.6;
+        text-align: justify !important;
+        text-align-last: left;
+        overflow-wrap: break-word;
+    }
+    .scene1 {
+        min-height: 75svh;
+        padding: 1rem 1rem 1rem 28px;
+    }
+    .intro-recit {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+    #la-tradition :is(.scene4, .scene7, .scene8) {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+        margin: 0;
+        inset: auto;
+        scale: 1;
+    }
+    #la-tradition .media-nurlika { width: 100%; margin: 0; }
+
+    /* Justifier les lignes animées, sauf la dernière. */
+    #la-tradition p .ligne-justifiee {
+        display: block;
+        width: 100%;
+        text-align: justify !important;
+        text-align-last: justify !important;
+    }
+    #la-tradition p .ligne-finale,
+    #la-tradition p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
+        text-align: left !important;
+        text-align-last: left !important;
+    }
 }

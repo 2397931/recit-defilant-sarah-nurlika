@@ -1,3 +1,18 @@
+// Mesurer toute la scène (texte et illustration), même sur les petits écrans.
+// Les deux limites utilisent le même repère au centre de la fenêtre.
+function limitesScene(paragraphe, illustration) {
+    const elements = [paragraphe, illustration].filter(Boolean);
+    const rectangles = () => elements.map(element => element.getBoundingClientRect());
+    return {
+        trigger: paragraphe,
+        start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
+        end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
+        // Révéler à chaque entrée et inverser progressivement à chaque sortie.
+        toggleActions: "play reverse play reverse",
+        invalidateOnRefresh: true
+    };
+}
+
 // Chapitre 2 - Scène 2 : préparation des pâtes
 async function chargerIngredients() {
   try {
@@ -43,17 +58,22 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
     const scene = document.querySelector(selecteur);
     if (!scene) return;
     try {
-        const images = await Promise.all(Array.from({ length: 13 }, (_, i) => new Promise((resolve, reject) => {
-            const image = new Image();
-            image.onload = () => resolve(image);
-            image.onerror = reject;
-            image.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
-        })));
+        const mobile = window.matchMedia("(max-width: 800px)").matches;
+        const largeur = mobile ? 512 : 1920;
+        const hauteur = mobile ? 288 : 1080;
         const canvas = document.createElement("canvas");
-        canvas.width = 1920 * 4;
-        canvas.height = 1080 * 4;
+        canvas.width = largeur * 4;
+        canvas.height = hauteur * 4;
         const ctx = canvas.getContext("2d");
-        images.forEach((image, i) => ctx.drawImage(image, (i % 4) * 1920, Math.floor(i / 4) * 1080, 1920, 1080));
+        for (let i = 0; i < 13; i++) {
+            const image = await new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
+            });
+            ctx.drawImage(image, (i % 4) * largeur, Math.floor(i / 4) * hauteur, largeur, hauteur);
+        }
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
         if (!blob) throw new Error("Spritesheet non généré");
         scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
@@ -66,6 +86,7 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
 export function animate() {
     chargerSpritesheet("#la-preparation .scene3-cuisson", "sc-03", "sc3_");
     chargerSpritesheet("#la-preparation .scene4-chat", "sc-04", "sc4_");
+    chargerSpritesheet("#la-preparation .scene5-traces", "sc-05", "sc5_");
     // Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone.
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
 
@@ -84,6 +105,10 @@ export function animate() {
                 { x: 25, y: -15, rotation: 3, scale: 1.06 },
                 { x: 70, y: -42, rotation: 8, scale: 1.14 }
             ];
+            // Limiter les déplacements sur mobile pour garder les images dans l'écran.
+            if (window.matchMedia("(max-width: 800px)").matches) {
+                poses.forEach(pose => { pose.x *= 0.12; pose.y *= 0.15; pose.rotation *= 0.25; pose.scale = Math.min(pose.scale, 0.94); });
+            }
             let frameActive = -1;
             const afficherFrame = index => {
                 if (frameActive === index) return;
@@ -119,9 +144,10 @@ export function animate() {
 
             ScrollTrigger.create({
                 trigger: scene2,
-                start: "top bottom",
-                end: "bottom top",
-                markers: true,
+                start: "top center",
+                end: "bottom center",
+                invalidateOnRefresh: true,
+                markers: !window.matchMedia("(max-width: 800px)").matches,
                 onUpdate: self => actualiser(self.progress),
                 onLeaveBack: () => actualiser(0),
                 onLeave: () => actualiser(1)
@@ -144,22 +170,21 @@ export function animate() {
         // Les lignes sont cachées dès la création de l'animation.
         gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
 
+        const illustrations = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
+        const zone = paragraphe.closest(".preparation-layout");
+        const illustration = document.querySelector("#la-preparation " + (illustrations[paragraphe.id] || ".illustration-inexistante"));
         const animationTexte = gsap.timeline({
             scrollTrigger: {
-                trigger: paragraphe,
-                start: "top 50%",
-                end: "bottom 35%",
-                toggleActions: "play reverse play reverse",
-                // Décommenter pour voir les limites de chaque zone :
+                ...limitesScene(zone || paragraphe, illustration),
                 // markers: true
             }
         });
 
         // Déplacement opposé du texte et du spritesheet, comme au chapitre 1.
-        if (paragraphe.id === "p4" || paragraphe.id === "p5") {
-            const cuisson = paragraphe.id === "p4";
-            const scene = cuisson ? ".scene3-cuisson" : ".scene4-chat";
-            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (cuisson ? 24 : -24) : 0;
+        if (["p4", "p5", "p6"].includes(paragraphe.id)) {
+            const scenes = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
+            const scene = scenes[paragraphe.id];
+            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (paragraphe.id === "p5" ? -24 : 24) : 0;
             animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
             animationTexte.to("#la-preparation " + scene, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
         }
@@ -172,4 +197,4 @@ export function animate() {
             ease: "sine.out"
         }, 0);
     });
-}
+};

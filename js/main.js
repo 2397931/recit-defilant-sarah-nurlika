@@ -19,13 +19,22 @@ import * as chap6 from "./css/chapitres/ch-06.css";
 import { obtenirIngredients } from "./chapitres/ch-02.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 import { animate as animateChapitre5 } from "./chapitres/ch-05.js";
+import { createNavigation } from "./navigation.js";
 import { animate as animateChapitre6 } from "./chapitres/ch-06.js";
 import { createProgressionBar } from "./progression.js";
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre2 } from "./chapitres/ch-02.js";
+import { animate as animateChapitre3 } from "./chapitres/ch-03.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-window.nav = createProgressionBar();
+window.bar = createProgressionBar();
+
+// Navigation Vue : même liste de chapitres que la barre de progression.
+const chapitresNavigation = Array.from(document.querySelectorAll("#recit .chapitre")).map(section => ({
+  id: section.id,
+  titre: section.querySelector("h2").textContent
+}));
+window.nav = createNavigation(chapitresNavigation);
 
 // Charge les textes et les images des chapitres 1-3 du data.json et les affiche dans le HTML.
 async function chargerContenu() {
@@ -138,6 +147,8 @@ function animerCalquesSarah() {
 }
 
 obtenirIngredients();
+obtenirIngredients();
+
 const contenuCharge = chargerContenu();
 
 contenuCharge
@@ -150,10 +161,14 @@ contenuCharge
     animerCalquesSarah();
     animerTitres();
     ScrollTrigger.sort();
+    animateChapitre3();
     ScrollTrigger.refresh();
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
+animateChapitre4();
+animateChapitre5();
+animateChapitre6();
 
 function animerTitres() {
   const titresChapitres = document.querySelectorAll(

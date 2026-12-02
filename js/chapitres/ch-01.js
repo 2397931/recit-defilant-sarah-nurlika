@@ -1,3 +1,18 @@
+// Mesurer toute la scène (texte et illustration), même sur les petits écrans.
+// Les deux limites utilisent le même repère au centre de la fenêtre.
+function limitesScene(paragraphe, illustration) {
+  const elements = [paragraphe, illustration].filter(Boolean);
+  const rectangles = () => elements.map(element => element.getBoundingClientRect());
+  return {
+    trigger: paragraphe,
+    start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
+    end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
+    // Révéler à chaque entrée et inverser progressivement à chaque sortie.
+    toggleActions: "play reverse play reverse",
+    invalidateOnRefresh: true
+  };
+}
+
 export function animate() {
   // Chaque paragraphe se révèle ligne par ligne et se déplace à l'opposé de son image.
   const scenes = [
@@ -15,25 +30,21 @@ export function animate() {
       mask: "lines"
     });
 
-        // Justifier toutes les lignes sauf la dernière sur les grands écrans.
-        texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+    // Justifier toutes les lignes sauf la dernière sur les grands écrans.
+    texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
 
     // Les lignes restent cachées jusqu'à la zone de déclenchement.
     gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
 
     const animationTexte = gsap.timeline({
       scrollTrigger: {
-        trigger: paragraphe,
-        start: "top 50%",
-        end: "bottom 35%",
-        toggleActions: "play reverse play reverse",
-        markers: true,
-        invalidateOnRefresh: true
+        ...limitesScene(paragraphe, document.querySelector("#la-tradition " + scene)),
+        markers: !window.matchMedia("(max-width: 800px)").matches
       }
     });
 
     // Limiter les déplacements sur les grands écrans pour garder chaque élément dans sa colonne.
-    const distance = valeur => window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
+    const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
 
     // Déplacer le paragraphe entier dans le sens opposé à son image.
     animationTexte.to(paragraphe, {
@@ -50,17 +61,11 @@ export function animate() {
       ease: "sine.out"
     }, 0);
 
-    // Animation de l'image en face du paragraphe.
-    gsap.to(scene, {
+    // Un seul ScrollTrigger synchronise le texte et son illustration.
+    animationTexte.to(scene, {
       x: () => distance(imageX),
-      scrollTrigger: {
-        trigger: paragraphe,
-        start: "top 50%",
-        end: "bottom 35%",
-        toggleActions: "play reverse play reverse",
-        markers: true,
-        invalidateOnRefresh: true
-      }
-    });
+      duration: 1.2,
+      ease: "sine.out"
+    }, 0);
   });
 }
