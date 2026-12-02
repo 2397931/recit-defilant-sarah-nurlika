@@ -23,7 +23,6 @@ import { animate as animateChapitre6 } from "./chapitres/ch-06.js";
 import { createProgressionBar } from "./progression.js";
 import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre2 } from "./chapitres/ch-02.js";
-import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 window.nav = createProgressionBar();
@@ -34,18 +33,11 @@ async function chargerContenu() {
   if (!reponse.ok) throw new Error("Impossible de charger data/data.json");
   const chapitres = await reponse.json();
 
-  chapitres.filter(c => c.responsable === "Nurlika").forEach(chapitre => {
+  chapitres.forEach(chapitre => {
     (chapitre.texte ?? []).forEach((texte, index) => {
       const paragraphe = document.querySelector("#" + chapitre.id + " #p" + (index + 1));
       if (paragraphe) paragraphe.textContent = texte;
     });
-
-// Animations des paragraphes déclenchées au défilement.
-obtenirIngredients();
-animateChapitre4();
-animateChapitre5();
-animateChapitre6();
-animateChapitre1();
 
     (chapitre.contenu?.medias ?? []).forEach(media => {
       if (media.cible) {
@@ -83,16 +75,31 @@ animateChapitre1();
   });
 }
 
+obtenirIngredients();
 const contenuCharge = chargerContenu();
 
 contenuCharge
   .then(() => {
     animateChapitre1();
     animateChapitre2();
+    animateChapitre4();
+    animateChapitre5();
+    animateChapitre6();
+    // Les suites d'images sont lues sur place, sans déplacement du calque.
+    document.querySelectorAll(".scene-sarah img[data-frames]").forEach(image => {
+      const frames = image.dataset.frames.split("|");
+      const lecture = { index: 0 };
+      gsap.to(lecture, {
+        index: frames.length, duration: frames.length * 0.15, ease: "none", repeat: -1,
+        onUpdate() {
+          const src = "./" + frames[Math.min(frames.length - 1, Math.floor(lecture.index))];
+          if (image.getAttribute("src") !== src) image.src = src;
+        }
+      });
+    });
     ScrollTrigger.refresh();
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
-animateChapitre4();
 
 const titresChapitres = document.querySelectorAll(
   "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +

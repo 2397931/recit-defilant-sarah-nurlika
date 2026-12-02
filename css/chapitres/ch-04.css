@@ -87,3 +87,19 @@
     font-size: clamp(1.1rem, 3.8vw, 1.5rem);
   }
 }
+
+/* Calques des nouvelles scènes de Sarah. */
+.scene-sarah:not(.scene-ch04-02):not(.scene-ch05-01):not(.scene-ch06-02) {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  margin: 2rem 0 2rem calc(50% - 50vw);
+  overflow: hidden;
+}
+.scene-sarah:not(.scene-ch04-02):not(.scene-ch05-01):not(.scene-ch06-02) .calque-sarah {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
