@@ -147,28 +147,25 @@ function animerCalquesSarah() {
 }
 
 obtenirIngredients();
-obtenirIngredients();
 
 const contenuCharge = chargerContenu();
 
 contenuCharge
-  .then(() => {
+  .then(async () => {
+    await document.fonts.ready;
     animateChapitre1();
     animateChapitre2();
+    animateChapitre3();
     animateChapitre4();
     animateChapitre5();
     animateChapitre6();
     animerCalquesSarah();
     animerTitres();
     ScrollTrigger.sort();
-    animateChapitre3();
     ScrollTrigger.refresh();
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
-animateChapitre4();
-animateChapitre5();
-animateChapitre6();
 
 function animerTitres() {
   const titresChapitres = document.querySelectorAll(
