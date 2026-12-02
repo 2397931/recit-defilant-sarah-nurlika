@@ -63,4 +63,23 @@ export function animate() {
       }
     );
   }
+  // Scène 4 : les sourcils se lèvent sous l'effet de la surprise.
+  const scene4 = document.querySelector(".scene-ch04-04");
+  const sourcils = scene4?.querySelector('img[src$="sc-04-sourcils.png"]');
+
+  if (sourcils) {
+    gsap.fromTo(sourcils,
+      { y: 0 },
+      {
+        y: -25,
+        duration: 0.45,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: scene4,
+          start: "top 55%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  }
 }
