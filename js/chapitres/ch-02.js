@@ -36,6 +36,8 @@ export function obtenirIngredients() {
   }, { rootMargin: "200px 0px", threshold: 0 });
 
   observateur.observe(scene);
+}
+
 // Assembler les 13 images originales en spritesheet dans le navigateur.
 async function chargerSpritesheet(selecteur, dossier, prefixe) {
     const scene = document.querySelector(selecteur);
