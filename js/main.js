@@ -75,6 +75,63 @@ async function chargerContenu() {
   });
 }
 
+// Précharger les images d'une scène avant de lancer sa lecture.
+function animerCalquesSarah() {
+  document.querySelectorAll(".scene-sarah").forEach(scene => {
+    const calques = Array.from(scene.querySelectorAll("img[data-frames]"));
+    if (!calques.length) return;
+    let animation;
+    let chargement;
+    let visible = false;
+
+    async function preparer() {
+      const sequences = await Promise.all(calques.map(async image => {
+        const frames = image.dataset.frames.split("|");
+        const images = await Promise.all(frames.map(async src => {
+          const frame = new Image();
+          frame.src = "./" + src;
+          await frame.decode();
+          return frame;
+        }));
+        return { image, images };
+      }));
+      const lecture = { index: 0 };
+      const longueur = Math.max(...sequences.map(s => s.images.length));
+      animation = gsap.to(lecture, {
+        index: longueur,
+        duration: longueur * 0.15,
+        ease: "none",
+        repeat: -1,
+        paused: true,
+        onUpdate() {
+          sequences.forEach(({ image, images }) => {
+            const index = Math.min(longueur - 1, Math.floor(lecture.index)) % images.length;
+            const src = images[index].src;
+            if (image.src !== src) image.src = src;
+          });
+        }
+      });
+      if (visible) animation.play();
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) {
+        if (!chargement) {
+          chargement = preparer().catch(erreur => {
+            console.error("Animation de la scène :", scene.dataset.scene, erreur);
+            chargement = null;
+          });
+        }
+        if (animation) animation.play();
+      } else if (animation) {
+        animation.pause();
+      }
+    }, { rootMargin: "200px 0px" });
+    observer.observe(scene);
+  });
+}
+
 obtenirIngredients();
 const contenuCharge = chargerContenu();
 
@@ -85,18 +142,7 @@ contenuCharge
     animateChapitre4();
     animateChapitre5();
     animateChapitre6();
-    // Les suites d'images sont lues sur place, sans déplacement du calque.
-    document.querySelectorAll(".scene-sarah img[data-frames]").forEach(image => {
-      const frames = image.dataset.frames.split("|");
-      const lecture = { index: 0 };
-      gsap.to(lecture, {
-        index: frames.length, duration: frames.length * 0.15, ease: "none", repeat: -1,
-        onUpdate() {
-          const src = "./" + frames[Math.min(frames.length - 1, Math.floor(lecture.index))];
-          if (image.getAttribute("src") !== src) image.src = src;
-        }
-      });
-    });
+    animerCalquesSarah();
     ScrollTrigger.refresh();
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));

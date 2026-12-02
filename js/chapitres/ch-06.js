@@ -18,7 +18,7 @@ export function animate() {
     });
   });
 
-  // Scène 2 : spritesheet en 5 colonnes, lecture automatique.
+  // Scène 2 : spritesheet en 4 colonnes et 2 rangées, lecture automatique.
   const scene = document.querySelector(".scene-ch06-02");
   const spritesheet = document.querySelector(".scene-ch06-02-spritesheet");
 
@@ -36,15 +36,23 @@ export function animate() {
     const nombreImages = positions.length;
     const dureeImage = 0.18;
 
-    gsap.to(lecture, {
+    const animation = gsap.to(lecture, {
       frame: nombreImages,
       duration: nombreImages * dureeImage,
       ease: "none",
       repeat: -1,
+      paused: true,
       onUpdate: () => {
         const index = Math.min(nombreImages - 1, Math.floor(lecture.frame));
         spritesheet.style.backgroundPosition = positions[index];
       }
+    });
+
+    ScrollTrigger.create({
+      trigger: scene,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: self => self.isActive ? animation.play() : animation.pause()
     });
 
     // Seule l'opacité de la scène dépend de l'entrée dans l'écran.

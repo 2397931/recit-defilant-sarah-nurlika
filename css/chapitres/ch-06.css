@@ -48,3 +48,14 @@
   background-position: 0% 0%;
   will-change: background-position;
 }
+
+/* Même cadrage 16:9 pour le téléphone et le spritesheet. */
+#mmm-pizza .scene-ch06-02-phone,
+#mmm-pizza .scene-ch06-02-spritesheet {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, calc(100svh * 16 / 9));
+  height: max(100svh, calc(100vw * 9 / 16));
+  transform: translate(-50%, -50%);
+}
