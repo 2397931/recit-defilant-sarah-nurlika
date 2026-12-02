@@ -40,3 +40,9 @@
   object-fit: cover;
   will-change: transform;
 }
+
+/* Scène 2 : le livre et ses lignes occupent le même cadre plein écran. */
+#la-decouverte .scene-ch05-02 .calque-sarah {
+  object-fit: cover;
+  object-position: center;
+}

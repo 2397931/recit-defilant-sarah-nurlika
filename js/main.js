@@ -42,7 +42,7 @@ async function chargerContenu() {
   if (!reponse.ok) throw new Error("Impossible de charger data/data.json");
   const chapitres = await reponse.json();
 
-  chapitres.filter(c => c.responsable === "Nurlika").forEach(chapitre => {
+  chapitres.forEach(chapitre => {
     (chapitre.texte ?? []).forEach((texte, index) => {
       const paragraphe = document.querySelector("#" + chapitre.id + " #p" + (index + 1));
       if (paragraphe) paragraphe.textContent = texte;
@@ -55,8 +55,13 @@ async function chargerContenu() {
           console.warn("Cible média introuvable :", media.id, media.cible);
           return;
         }
+        if (media.type === "spritesheet") {
+          image.style.backgroundImage = 'url("./' + media.src + '")';
+          return;
+        }
         image.src = "./" + media.src;
         image.alt = media.alt ?? "";
+        if (media.frames) image.dataset.frames = media.frames.join("|");
         return;
       }
 
@@ -84,6 +89,64 @@ async function chargerContenu() {
   });
 }
 
+// Précharger les images d'une scène avant de lancer sa lecture.
+function animerCalquesSarah() {
+  document.querySelectorAll(".scene-sarah").forEach(scene => {
+    const calques = Array.from(scene.querySelectorAll("img[data-frames]"));
+    if (!calques.length) return;
+    let animation;
+    let chargement;
+    let visible = false;
+
+    async function preparer() {
+      const sequences = await Promise.all(calques.map(async image => {
+        const frames = image.dataset.frames.split("|");
+        const images = await Promise.all(frames.map(async src => {
+          const frame = new Image();
+          frame.src = "./" + src;
+          await frame.decode();
+          return frame;
+        }));
+        return { image, images };
+      }));
+      const lecture = { index: 0 };
+      const longueur = Math.max(...sequences.map(s => s.images.length));
+      animation = gsap.to(lecture, {
+        index: longueur,
+        duration: longueur * 0.15,
+        ease: "none",
+        repeat: -1,
+        paused: true,
+        onUpdate() {
+          sequences.forEach(({ image, images }) => {
+            const index = Math.min(longueur - 1, Math.floor(lecture.index)) % images.length;
+            const src = images[index].src;
+            if (image.src !== src) image.src = src;
+          });
+        }
+      });
+      if (visible) animation.play();
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) {
+        if (!chargement) {
+          chargement = preparer().catch(erreur => {
+            console.error("Animation de la scène :", scene.dataset.scene, erreur);
+            chargement = null;
+          });
+        }
+        if (animation) animation.play();
+      } else if (animation) {
+        animation.pause();
+      }
+    }, { rootMargin: "200px 0px" });
+    observer.observe(scene);
+  });
+}
+
+obtenirIngredients();
 obtenirIngredients();
 
 const contenuCharge = chargerContenu();
@@ -92,39 +155,46 @@ contenuCharge
   .then(() => {
     animateChapitre1();
     animateChapitre2();
+    animateChapitre4();
+    animateChapitre5();
+    animateChapitre6();
+    animerCalquesSarah();
+    animerTitres();
+    ScrollTrigger.sort();
     animateChapitre3();
     ScrollTrigger.refresh();
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
 animateChapitre4();
 animateChapitre5();
 animateChapitre6();
 
-const titresChapitres = document.querySelectorAll(
-  "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
-  "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
-);
-titresChapitres.forEach(titre => {
-  const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
-  gsap.fromTo(split.chars,
-    { opacity: 0, y: 40, rotationX: -90 },
-    {
-      opacity: 1,
-      y: 0,
-      rotationX: 0,
-      duration: 0.6,
-      stagger: { each: 0.04, from: "start" },
-      ease: "elastic.out",
-      scrollTrigger: {
-        trigger: titre,
-        start: "top 80%",
-        end: "bottom 20%",
-        toggleActions: "play reverse play reverse"
-      }
-    }
+function animerTitres() {
+  const titresChapitres = document.querySelectorAll(
+    "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
+    "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
   );
-});
-
-
-
-
+  titresChapitres.forEach(titre => {
+    const titreFinal = titre.closest("#la-decouverte, #mmm-pizza");
+    const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
+    gsap.fromTo(split.chars,
+      { opacity: 0, y: 40, rotationX: -90 },
+      {
+        opacity: 1,
+        y: 0,
+        rotationX: 0,
+        duration: 0.6,
+        stagger: { each: 0.04, from: "start" },
+        ease: "elastic.out",
+        scrollTrigger: {
+          trigger: titre,
+          start: "top 80%",
+          end: "bottom 20%",
+          toggleActions: titreFinal ? "play none none none" : "play reverse play reverse",
+          invalidateOnRefresh: true
+        }
+      }
+    );
+  });
+}

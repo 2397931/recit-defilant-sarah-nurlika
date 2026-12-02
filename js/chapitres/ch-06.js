@@ -18,7 +18,7 @@ export function animate() {
     });
   });
 
-  // Scène 2 : spritesheet en 5 colonnes, lecture automatique.
+  // Scène 2 : spritesheet en 4 colonnes et 2 rangées, lecture automatique.
   const scene = document.querySelector(".scene-ch06-02");
   const spritesheet = document.querySelector(".scene-ch06-02-spritesheet");
 
@@ -36,15 +36,23 @@ export function animate() {
     const nombreImages = positions.length;
     const dureeImage = 0.18;
 
-    gsap.to(lecture, {
+    const animation = gsap.to(lecture, {
       frame: nombreImages,
       duration: nombreImages * dureeImage,
       ease: "none",
       repeat: -1,
+      paused: true,
       onUpdate: () => {
         const index = Math.min(nombreImages - 1, Math.floor(lecture.frame));
         spritesheet.style.backgroundPosition = positions[index];
       }
+    });
+
+    ScrollTrigger.create({
+      trigger: scene,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: self => self.isActive ? animation.play() : animation.pause()
     });
 
     // Seule l'opacité de la scène dépend de l'entrée dans l'écran.
@@ -61,5 +69,26 @@ export function animate() {
         }
       }
     );
+  }
+  // Scène 8 : fermeture du livre, une seule image visible selon le défilement.
+  const scene8 = document.querySelector(".scene-ch06-08");
+  if (scene8) {
+    const images = gsap.utils.toArray(scene8.querySelectorAll(".livre-ch06"));
+    let active = -1;
+    function afficher(index) {
+      if (index === active) return;
+      active = index;
+      images.forEach((image, i) => gsap.set(image, { autoAlpha: i === index ? 1 : 0 }));
+    }
+    afficher(0);
+    ScrollTrigger.create({
+      trigger: scene8,
+      start: "top top",
+      end: "+=1000",
+      pin: true,
+      onUpdate: self => afficher(Math.min(images.length - 1, Math.floor(self.progress * images.length))),
+      onLeave: () => afficher(images.length - 1),
+      onLeaveBack: () => afficher(0)
+    });
   }
 }
