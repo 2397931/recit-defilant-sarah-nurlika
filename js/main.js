@@ -143,35 +143,38 @@ contenuCharge
     animateChapitre5();
     animateChapitre6();
     animerCalquesSarah();
+    animerTitres();
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
 
-const titresChapitres = document.querySelectorAll(
-  "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
-  "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
-);
-titresChapitres.forEach(titre => {
-  const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
-  gsap.fromTo(split.chars,
-    { opacity: 0, y: 40, rotationX: -90 },
-    {
-      opacity: 1,
-      y: 0,
-      rotationX: 0,
-      duration: 0.6,
-      stagger: { each: 0.04, from: "start" },
-      ease: "elastic.out",
-      scrollTrigger: {
-        trigger: titre,
-        start: "top 80%",
-        end: "bottom 20%",
-        toggleActions: "play reverse play reverse"
-      }
-    }
+function animerTitres() {
+  const titresChapitres = document.querySelectorAll(
+    "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
+    "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
   );
-});
-
-
-
-
+  titresChapitres.forEach(titre => {
+    const titreFinal = titre.closest("#la-decouverte, #mmm-pizza");
+    const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
+    gsap.fromTo(split.chars,
+      { opacity: 0, y: 40, rotationX: -90 },
+      {
+        opacity: 1,
+        y: 0,
+        rotationX: 0,
+        duration: 0.6,
+        stagger: { each: 0.04, from: "start" },
+        ease: "elastic.out",
+        scrollTrigger: {
+          trigger: titre,
+          start: "top 80%",
+          end: "bottom 20%",
+          toggleActions: titreFinal ? "play none none none" : "play reverse play reverse",
+          invalidateOnRefresh: true
+        }
+      }
+    );
+  });
+}
