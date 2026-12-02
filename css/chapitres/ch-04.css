@@ -212,3 +212,35 @@
     aspect-ratio: auto;
   }
 }
+
+/* Cadrage mobile : même échelle pour tous les calques d'une scène. */
+@media (max-width: 767px), (max-width: 1199px) and (max-aspect-ratio: 4/3) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah {
+    height: clamp(260px, 85vw, 620px);
+    aspect-ratio: auto;
+    margin-block: 24px;
+  }
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah img {
+    object-fit: contain;
+  }
+  #la-decouverte .scene-ch05-02 .calque-sarah,
+  #mmm-pizza .scene-ch06-08 .calque-sarah {
+    width: 220%;
+    height: 220%;
+    inset: -60%;
+    max-width: none;
+    object-fit: contain;
+  }
+  #mmm-pizza .scene-ch06-02 .scene-ch06-02-phone,
+  #mmm-pizza .scene-ch06-02 .scene-ch06-02-spritesheet {
+    width: 160%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  #le-grand-repas .scene-ch04-05 .calque-sarah {
+    object-fit: contain;
+  }
+  #le-grand-repas .scene-ch04-05 img[src$="sc-05-shock-lines.png"] {
+    object-fit: contain;
+  }
+}

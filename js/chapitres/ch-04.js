@@ -25,9 +25,11 @@ export function animate() {
     const apparition = gsap.timeline({
       scrollTrigger: {
         trigger: repas,
-        start: "top top",
-        end: "+=1200",
+        start: () => window.innerWidth < 768 ? "center center" : "top top",
+        end: () => "+=" + (window.innerWidth < 768 ? Math.round(window.innerHeight * 0.85) : 1200),
         pin: true,
+        pinSpacing: true,
+        invalidateOnRefresh: true,
         scrub: 0.4
       }
     });
@@ -106,9 +108,11 @@ export function animate() {
     const glissement = gsap.timeline({
       scrollTrigger: {
         trigger: scene5,
-        start: "top top",
-        end: "+=1000",
+        start: () => window.innerWidth < 768 ? "center center" : "top top",
+        end: () => "+=" + (window.innerWidth < 768 ? Math.round(window.innerHeight * 0.85) : 1000),
         pin: true,
+        pinSpacing: true,
+        invalidateOnRefresh: true,
         scrub: 0.4
       }
     });

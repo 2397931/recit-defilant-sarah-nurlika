@@ -83,9 +83,11 @@ export function animate() {
     afficher(0);
     ScrollTrigger.create({
       trigger: scene8,
-      start: "top top",
-      end: "+=1000",
+      start: () => window.innerWidth < 768 ? "center center" : "top top",
+      end: () => "+=" + (window.innerWidth < 768 ? Math.round(window.innerHeight * 0.65) : 1000),
       pin: true,
+      pinSpacing: true,
+      invalidateOnRefresh: true,
       onUpdate: self => afficher(Math.min(images.length - 1, Math.floor(self.progress * images.length))),
       onLeave: () => afficher(images.length - 1),
       onLeaveBack: () => afficher(0)
