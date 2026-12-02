@@ -85,6 +85,22 @@ export function animate() {
   // Scène 5 : les réactions glissent de gauche à droite, une après l'autre.
   const scene5 = document.querySelector(".scene-ch04-05");
   if (scene5) {
+    // Secousse unique des lignes de choc à l'entrée de la scène.
+    const lignes = scene5.querySelector('img[src$="sc-05-shock-lines.png"]');
+    if (lignes) {
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: scene5,
+          start: "top 60%",
+          once: true
+        }
+      })
+      .set(lignes, { scale: 1.04 })
+      .to(lignes, { x: -12, duration: 0.06 })
+      .to(lignes, { x: 12, duration: 0.09 })
+      .to(lignes, { x: -7, duration: 0.08 })
+      .to(lignes, { x: 0, scale: 1, duration: 0.12, ease: "power2.out" });
+    }
     const reactions = scene5.querySelectorAll(".ew-ch04");
     gsap.set(reactions, { xPercent: -35, autoAlpha: 0 });
     const glissement = gsap.timeline({
