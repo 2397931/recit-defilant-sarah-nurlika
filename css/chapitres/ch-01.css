@@ -1,4 +1,5 @@
-/* Titre du chapitre 1 */
+
+/* Style du titre du chapitre. */
 #la-tradition h2 {
     width: 100%;
     text-align: center;
@@ -9,8 +10,8 @@
     font-family: "Leckerli";
 }
 
-/* INTRO : spritesheet 4 x 4, 13 frames utiles (2048 x 1152).
-   Chaque cellule fait 512 x 288. La fenêtre reste fixe et sans déformation. */
+
+/* Disposition de l'introduction animée. */
 .scene1 {
     width: 100%;
     min-height: 100svh;
@@ -20,6 +21,7 @@
     overflow: hidden;
 }
 
+/* Spritesheet du titre Chatastrophe. */
 .intro-recit {
     position: relative;
     width: min(100%, 960px);
@@ -34,12 +36,13 @@
     animation: animation-chatastrophe 1.3s steps(1, end) infinite;
 }
 
-/* L'image HTML reste disponible comme fallback mais n'est pas affichée en double. */
+
 .intro-recit img {
     display: none;
 }
 
 
+/* Séquence d'animation : animation-chatastrophe. */
 @keyframes animation-chatastrophe {
     0.00000000% {
         background-position: 0% 0%;
@@ -99,9 +102,7 @@
 }
 
 
-
-
-
+/* Accessibilité : réduction des mouvements. */
 @media (prefers-reduced-motion: reduce) {
     .intro-recit {
         animation: none;
@@ -109,7 +110,7 @@
 }
 
 
-/*Pour les paragraphes du chapitre 1*/
+/* Typographie et disposition des paragraphes. */
 #la-tradition p {
     position: relative;
     top: 10vw;
@@ -122,16 +123,14 @@
     font-family: "SchoolBell";
 }
 
-/* MASQUE DES LIGNES DES PARAGRAPHES */
 
+/* Masquage des lignes pendant les animations SplitText. */
 #la-tradition p .line {
     overflow: hidden;
 }
 
 
-
-/* SCÈNE 4 : 13 frames dans une grille 4 x 4.
-   Le GSAP sur .scene4 est conservé dans le JavaScript. */
+/* Spritesheet du livre transmis. */
 .scene4 {
     position: relative;
     width: min(100%, 960px);
@@ -151,6 +150,7 @@
     display: none;
 }
 
+/* Séquence d'animation : livre-mains. */
 @keyframes livre-mains {
     0.00000000% {
         background-position: 0% 0%;
@@ -210,8 +210,7 @@
 }
 
 
-/* SCÈNE 7 : grille de 4 colonnes x 4 lignes, 13 images utiles.
-   Le conteneur reste immobile : seule la case affichée change. */
+/* Spritesheet du livre ouvert. */
 .scene7 {
     position: relative;
     width: min(100%, 960px);
@@ -229,11 +228,12 @@
     animation: scene7-images 1.3s steps(1, end) infinite;
 }
 
-/* L'image HTML est conservée comme contenu de secours, sans doubler la grille. */
+
 .scene7 img {
     display: none;
 }
 
+/* Séquence d'animation : scene7-images. */
 @keyframes scene7-images {
     0.00000000% {
         background-position: 0% 0%;
@@ -292,8 +292,8 @@
     }
 }
 
-/* SCÈNE 8 : spritesheet statique, 13 frames dans une grille 4 x 4.
-   Le mouvement GSAP sur .scene8 reste inchangé. */
+
+/* Spritesheet du père lisant la recette. */
 .scene8 {
     position: relative;
     width: min(100%, 960px);
@@ -313,6 +313,7 @@
     display: none;
 }
 
+/* Séquence d'animation : pere-livre. */
 @keyframes pere-livre {
     0.00000000% {
         background-position: 0% 0%;
@@ -371,7 +372,8 @@
     }
 }
 
-/* Médias supplémentaires chargés depuis data/data.json */
+
+/* Mise en page des médias chargés depuis data.json. */
 .media-nurlika {
     width: min(90%, 1100px);
     margin: 3rem auto;
@@ -398,9 +400,10 @@
     width: min(100%, 900px);
 }
 
-/* Écran de référence : aligner chaque texte avec son spritesheet. */
+
+/* Adaptation à l'écran de référence. */
 @media (min-width: 1920px) and (max-width: 1920px) {
-    /* Justification des lignes animées du chapitre 1. */
+    
     #la-tradition p {
         text-align-last: left;
     }
@@ -410,7 +413,7 @@
         text-align-last: justify;
     }
 
-    /* Une rangée par scène : texte et image centrés verticalement. */
+    
     #la-tradition {
         display: grid;
         width: min(100%, 1920px);
@@ -432,7 +435,7 @@
     #la-tradition #p3 { grid-area: 4 / 1; }
     #la-tradition .scene8 { grid-area: 4 / 2; }
 
-    /* Garder les paragraphes lisibles au-dessus des spritesheets. */
+    
     #la-tradition p {
         position: relative;
         top: 0;
@@ -454,9 +457,10 @@
     }
 }
 
-/*Grand écran responsive*/
+
+/* Adaptation aux grands écrans. */
 @media (min-width: 1921px) {
-    /* Justification des lignes animées du chapitre 1. */
+    
     #la-tradition p {
         text-align-last: left;
     }
@@ -470,12 +474,12 @@
         padding-block: 4rem;
     }
 
-    /* Agrandir le titre animé sur les grands écrans. */
+    
     .intro-recit {
         width: min(100%, 1440px);
     }
 
-    /* Une rangée par scène : texte et image centrés verticalement. */
+    
     #la-tradition {
         display: grid;
         width: min(100%, 2560px);
@@ -497,7 +501,7 @@
     #la-tradition #p3 { grid-area: 4 / 1; }
     #la-tradition .scene8 { grid-area: 4 / 2; }
 
-    /* Garder les paragraphes lisibles au-dessus des spritesheets. */
+    
     #la-tradition p {
         position: relative;
         top: 0;
@@ -566,6 +570,7 @@
 
 }
 
+/* Accessibilité : réduction des mouvements. */
 @media (prefers-reduced-motion: reduce) {
 
     .intro-recit,
@@ -577,12 +582,13 @@
     }
 }
 
-/* Espacement entre les chapitres 1 et 2, sur toutes les tailles d'écran. */
+
 #la-tradition {
     padding-bottom: clamp(8rem, 15vh, 14rem);
 }
 
-/* Responsive mobile : une seule zone pour les téléphones et petits écrans. */
+
+/* Mise en page responsive sur mobile. */
 @media (max-width: 800px) {
     #la-tradition {
         display: grid;
@@ -631,7 +637,7 @@
     }
     #la-tradition .media-nurlika { width: 100%; margin: 0; }
 
-    /* Justifier les lignes animées, sauf la dernière. */
+    
     #la-tradition p .ligne-justifiee {
         display: block;
         width: 100%;
