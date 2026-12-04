@@ -1,8 +1,10 @@
-/* Barre de progression Vue : remplissage vertical, couleurs par chapitre */
+
+/* Masquage du contenu Vue avant son initialisation. */
 [v-cloak] {
     display: none;
 }
 
+/* Position et dimensions du rail fixe de progression. */
 .progression {
     position: fixed;
     top: 0;
@@ -11,11 +13,12 @@
     height: 100vh;
     height: 100svh;
     z-index: 9999;
-    /*background-color: red;*/
+    
     background-color: rgba(65, 65, 65, 0.45);
     pointer-events: none;
 }
 
+/* Remplissage vertical et transition de couleur. */
 .barre_progression {
     position: absolute;
     top: 0;
@@ -26,6 +29,7 @@
     transition: background-color .4s ease;
 }
 
+/* Couleurs de progression selon le chapitre actif. */
 .progression[data-chapitre="intro"] .barre_progression {
     background-color: #fff;
 }
@@ -55,7 +59,7 @@
 }
 
 
-/* Mise en page fluide et lisible sur toutes les largeurs */
+/* Styles communs du défilement et de la mise en page. */
 html {
     scroll-behavior: smooth;
 }
@@ -86,6 +90,7 @@ body {
     font-family: "Leckerli";
 }
 
+/* Adaptation aux grands écrans. */
 @media (min-width: 1921px) {
     .chapitre {
         padding-inline: clamp(5rem, 8vw, 10rem);
@@ -93,7 +98,8 @@ body {
 
 }
 
-/* Menu Vue des chapitres : placé à droite, sans modifier la barre à gauche. */
+
+/* Présentation du menu de navigation. */
 .chapitres-nav {
     position: fixed;
     top: 50%;
@@ -131,6 +137,7 @@ body {
     outline: 2px solid white;
     outline-offset: 3px;
 }
+/* Mise en page responsive sur mobile. */
 @media (max-width: 700px) {
     .chapitres-nav {
         top: auto;
@@ -145,7 +152,7 @@ body {
     .chapitres-nav li + li { margin-top: .2rem; }
 }
 
-/* Menu repliable en haut à droite. */
+
 .chapitres-nav {
     top: 1rem;
     right: 1rem;
@@ -156,6 +163,7 @@ body {
     padding: .5rem;
 }
 .chapitres-nav ol { padding: .6rem .8rem .6rem 1.8rem; }
+/* Bouton d'ouverture du menu. */
 .menu-burger {
     display: flex;
     flex-direction: column;
