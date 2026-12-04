@@ -13,7 +13,7 @@
 /* Typographie et disposition des paragraphes. */
 #le-desastre p {
     position: relative;
-    text-align: justify !important;
+    text-align: justify;
     text-align-last: left;
     font-size: 1.5rem;
     line-height: 1.8;
@@ -27,12 +27,12 @@
 #le-desastre p .ligne-justifiee {
     display: block;
     width: 100%;
-    text-align: justify !important;
-    text-align-last: justify !important;
+    text-align: justify;
+    text-align-last: justify;
 }
 #le-desastre p .ligne-finale {
-    text-align: left !important;
-    text-align-last: left !important;
+    text-align: left;
+    text-align-last: left;
 }
 
 
@@ -153,7 +153,7 @@
         padding: 0;
         font-size: clamp(1.05rem, 4.5vw, 1.3rem);
         line-height: 1.6;
-        text-align: justify !important;
+        text-align: justify;
         text-align-last: left;
         overflow-wrap: break-word;
     }
@@ -177,12 +177,12 @@
     #le-desastre p .ligne-justifiee {
         display: block;
         width: 100%;
-        text-align: justify !important;
-        text-align-last: justify !important;
+        text-align: justify;
+        text-align-last: justify;
     }
     #le-desastre p .ligne-finale,
     #le-desastre p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
-        text-align: left !important;
-        text-align-last: left !important;
+        text-align: left;
+        text-align-last: left;
     }
 }
