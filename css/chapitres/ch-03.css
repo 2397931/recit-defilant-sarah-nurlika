@@ -1,4 +1,5 @@
-/* Chapitre 3 : Le désastre */
+
+/* Style du titre du chapitre. */
 #le-desastre h2 {
     width: 100%;
     text-align: center;
@@ -9,6 +10,7 @@
     font-family: "Leckerli";
 }
 
+/* Typographie et disposition des paragraphes. */
 #le-desastre p {
     position: relative;
     text-align: justify !important;
@@ -20,6 +22,7 @@
     padding: 0 20px;
     font-family: "SchoolBell";
 }
+/* Masquage des lignes pendant les animations SplitText. */
 #le-desastre p .line { overflow: hidden; }
 #le-desastre p .ligne-justifiee {
     display: block;
@@ -32,7 +35,8 @@
     text-align-last: left !important;
 }
 
-/* Spritesheets statiques : 13 images sur une grille 4 × 4. */
+
+/* Dimensions et affichage des trois spritesheets. */
 #le-desastre .desastre-sprite {
     position: relative;
     width: min(100%, 960px);
@@ -44,6 +48,7 @@
     background-repeat: no-repeat;
     z-index: 1;
 }
+/* Images initiales des scènes avant le chargement des spritesheets. */
 #le-desastre .desastre-scene1 {
     background-image: url("../../assets/images/ch-03/sc-01/sc1_0000.png");
 }
@@ -57,6 +62,7 @@
     background-size: 400% 400%;
     animation: desastre-frames 1.3s steps(1, end) infinite;
 }
+/* Séquence d'animation : desastre-frames. */
 @keyframes desastre-frames {
     0.000000% { background-position: 0% 0%; }
     7.692308% { background-position: 33.333333333333336% 0%; }
@@ -74,7 +80,8 @@
     100% { background-position: 0% 0%; }
 }
 
-/* Même grille que les chapitres 1 et 2 à 1920 px. */
+
+/* Adaptation à l'écran de référence. */
 @media (min-width: 1920px) {
     #le-desastre {
         display: grid;
@@ -103,7 +110,8 @@
     }
 }
 
-/* Grands écrans : mêmes dimensions que les chapitres précédents. */
+
+/* Adaptation aux grands écrans. */
 @media (min-width: 1921px) {
     #le-desastre {
         width: min(100%, 2560px);
@@ -117,11 +125,13 @@
 }
 
 
+/* Accessibilité : réduction des mouvements. */
 @media (prefers-reduced-motion: reduce) {
     #le-desastre .desastre-sprite.spritesheet-charge { animation: none; }
 }
 
-/* Responsive mobile : une seule zone pour les téléphones et petits écrans. */
+
+/* Mise en page responsive sur mobile. */
 @media (max-width: 800px) {
     #le-desastre {
         display: grid;
@@ -166,7 +176,7 @@
     #le-desastre .desastre-scene3 { grid-row: 7; }
     #le-desastre #p4 { grid-row: 8; }
 
-    /* Justifier les lignes animées, sauf la dernière. */
+    
     #le-desastre p .ligne-justifiee {
         display: block;
         width: 100%;
