@@ -81,10 +81,12 @@
 }
 
 
-/* Adaptation à l'écran de référence. */
+/* Responsive pour les grands écrans : 1920 px et plus. */
 @media (min-width: 1920px) {
     #le-desastre {
         display: grid;
+        width: min(100%, 2560px);
+        padding-inline: clamp(4rem, 5vw, 8rem);
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         column-gap: clamp(3rem, 5vw, 8rem);
         row-gap: clamp(3rem, 5vh, 6rem);
@@ -108,21 +110,16 @@
         padding: 0;
         overflow-wrap: break-word;
     }
-}
 
-
-/* Adaptation aux grands écrans. */
-@media (min-width: 1921px) {
-    #le-desastre {
-        width: min(100%, 2560px);
-        padding-inline: clamp(4rem, 5vw, 8rem);
-    }
     #le-desastre .desastre-sprite {
         width: min(100%, 1280px);
         height: auto;
         aspect-ratio: 16 / 9;
     }
 }
+
+
+
 
 
 /* Accessibilité : réduction des mouvements. */
