@@ -1,4 +1,5 @@
-/* Titre du chapitre 2 */
+
+/* Style du titre du chapitre. */
 #la-preparation h2 {
     width: 100%;
     text-align: center;
@@ -9,7 +10,8 @@
     font-family: "Leckerli";
 }
 
-/*Pour paragraphe 1 du chapitre 1*/
+
+/* Typographie et disposition des paragraphes. */
 #la-preparation p {
     position: relative;
     text-align: justify;
@@ -21,16 +23,14 @@
     font-family: "SchoolBell";
 }
 
-/* MASQUE DES LIGNES DU PARAGRAPHE */
 
+/* Masquage des lignes pendant les animations SplitText. */
 #la-preparation p .line {
     overflow: hidden;
 }
 
 
-
-/* SCÈNE 1 - PARALLAXE CHAPITRE 2 */
-
+/* Conteneur de la première parallaxe. */
 .scene-parallax {
     position: relative;
     width: 100%;
@@ -40,8 +40,8 @@
     view-timeline-name: --parallax;
 }
 
-/* STYLE COMMUN DES CALQUES */
 
+/* Positionnement et animation des calques. */
 .scene-parallax>div {
     position: absolute;
 
@@ -57,8 +57,8 @@
     animation-timeline: --parallax;
 }
 
-/* IMAGES - TAILLE ET POSITION */
 
+/* Dimensions des images de la parallaxe. */
 .scene-parallax img {
     display: block;
 
@@ -76,45 +76,39 @@
     transform: translate(-50%, -50%);
 }
 
-/* CALQUE 1 - ARRIÈRE-PLAN */
 
+/* Ordre et mouvement des cinq calques. */
 .parallax-arriere {
     z-index: 1;
     animation-name: mouvement-arriere;
 }
 
-/* CALQUE 2 - MILIEU 3 */
 
 .parallax-milieu3 {
     z-index: 2;
     animation-name: mouvement-milieu3;
 }
 
-/* CALQUE 3 - MILIEU 2 */
 
 .parallax-milieu2 {
     z-index: 3;
     animation-name: mouvement-milieu2;
 }
 
-/* CALQUE 4 - MILIEU 1 */
 
 .parallax-milieu1 {
     z-index: 4;
     animation-name: mouvement-milieu1;
 }
 
-/* CALQUE 5 - AVANT-PLAN */
 
 .parallax-avant {
     z-index: 5;
     animation-name: mouvement-avant;
 }
 
-/* ANIMATIONS PARALLAXE */
 
-/* L'arrière-plan part plus haut et rejoint la position verticale
-   finale de .parallax-milieu1 (translateY(13%)) pendant le défilement. */
+/* Séquence d'animation : mouvement-arriere. */
 @keyframes mouvement-arriere {
     from {
         transform: translateY(-20%);
@@ -125,6 +119,7 @@
     }
 }
 
+/* Séquence d'animation : mouvement-milieu3. */
 @keyframes mouvement-milieu3 {
     from {
         transform: translateY(-15%);
@@ -135,6 +130,7 @@
     }
 }
 
+/* Séquence d'animation : mouvement-milieu2. */
 @keyframes mouvement-milieu2 {
     from {
         transform: translateY(-4%);
@@ -145,6 +141,7 @@
     }
 }
 
+/* Séquence d'animation : mouvement-milieu1. */
 @keyframes mouvement-milieu1 {
     from {
         transform: translateY(-1%);
@@ -155,6 +152,7 @@
     }
 }
 
+/* Séquence d'animation : mouvement-avant. */
 @keyframes mouvement-avant {
     from {
         transform: translateY(-1%);
@@ -165,8 +163,8 @@
     }
 }
 
-/* ACCESSIBILITÉ */
 
+/* Accessibilité : réduction des mouvements. */
 @media (prefers-reduced-motion: reduce) {
 
     .scene-parallax>div {
@@ -176,7 +174,8 @@
 
 }
 
-/* Chapitre 2 : grande parallaxe à gauche, texte à droite */
+
+/* Disposition des scènes et des textes. */
 #la-preparation .preparation-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -204,7 +203,7 @@
     text-align: justify;
 }
 
-/* Mise en page de la scène 2 : parallaxe large à gauche, paragraphe p2 à droite. */
+
 #la-preparation .preparation-layout {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     align-items: center;
@@ -229,11 +228,11 @@
 }
 
 
-/* Scène 2 : images successives à gauche, paragraphe à droite */
 #la-preparation .preparation-layout--scene2 {
     min-height: 0;
 }
 
+/* Superposition des images de la deuxième scène. */
 #la-preparation .scene-parallax-frames {
     position: relative;
     width: 100%;
@@ -265,7 +264,6 @@
 }
 
 
-/* Renforcer le mouvement horizontal de la deuxième scène au défilement. */
 #la-preparation .preparation-layout--scene2 {
     min-height: 0;
     align-items: center;
@@ -285,7 +283,6 @@
 }
 
 
-/* Justification des lignes générées par SplitText. */
 #la-preparation p {
     text-align-last: left;
 }
@@ -303,10 +300,10 @@
 }
 
 
-/* Écran de référence : 1920 px. */
+/* Adaptation à l'écran de référence. */
 @media (min-width: 1920px) and (max-width: 1920px) {
 
-    /* Même grille que le chapitre 1 : deux colonnes et textes centrés. */
+    
     #la-preparation {
         width: min(100%, 1920px);
         padding-inline: clamp(4rem, 5vw, 8rem);
@@ -319,7 +316,7 @@
         margin-block: 0;
     }
 
-    /* Première scène : texte à gauche, image à droite. */
+    
     #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
         grid-area: 1 / 1;
     }
@@ -328,7 +325,7 @@
         grid-area: 1 / 2;
     }
 
-    /* Deuxième scène : image à gauche, texte à droite. */
+    
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames {
         grid-area: 1 / 1;
     }
@@ -357,7 +354,7 @@
         overflow-wrap: break-word;
     }
 
-    /* Les paragraphes sans image restent centrés et espacés. */
+    
     #la-preparation>p:not(:empty) {
         margin-block: clamp(3rem, 5vh, 6rem);
     }
@@ -374,7 +371,8 @@
     }
 }
 
-/* Grands écrans : 1921 px et plus. */
+
+/* Adaptation aux grands écrans. */
 @media (min-width: 1921px) {
 
     #la-preparation p,
@@ -384,7 +382,7 @@
         text-align-last: left;
     }
 
-    /* Conserver la justification des lignes animées du chapitre 2. */
+    
     #la-preparation p .ligne-justifiee {
     display: block;
     width: 100%;
@@ -398,7 +396,7 @@
     }
 
 
-    /* Grille principale : une rangée par scène, comme au chapitre 1. */
+    
     #la-preparation {
         display: grid;
         width: min(100%, 2560px);
@@ -413,8 +411,7 @@
         grid-column: 1 / -1;
     }
 
-    /* Les scènes utilisent les colonnes de la grille principale.
-       Garder les conteneurs pour les déclencheurs GSAP. */
+    
     #la-preparation .preparation-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -434,7 +431,7 @@
         grid-area: 3 / 1 / 4 / 3;
     }
 
-    /* Rangée 2 : paragraphe p2 à gauche, parallaxe à droite. */
+    
     #la-preparation .preparation-layout:not(.preparation-layout--scene2) .preparation-texte {
         grid-area: 1 / 1;
     }
@@ -443,7 +440,7 @@
         grid-area: 1 / 2;
     }
 
-    /* Rangée 3 : animation à gauche, paragraphe p3 à droite. */
+    
     #la-preparation .scene-parallax-frames {
         grid-area: 1 / 1;
     }
@@ -452,7 +449,7 @@
         grid-area: 1 / 2;
     }
 
-    /* Paragraphes sans illustration : centrés sur les deux colonnes. */
+    
     #la-preparation>#p1 {
         grid-column: 1 / -1;
     }
@@ -486,7 +483,7 @@
         overflow-wrap: break-word;
     }
 
-    /* Les paragraphes sans image restent centrés et espacés. */
+    
     #la-preparation>p:not(:empty):not(#p4):not(#p5):not(#p6) {
         margin-block: clamp(3rem, 5vh, 6rem);
     }
@@ -495,7 +492,7 @@
         display: none;
     }
 
-    /* Même format et dimensions que les spritesheets du chapitre 1. */
+    
     #la-preparation .preparation-layout .scene-parallax,
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames,
     #la-preparation.chapitre > .scene3-cuisson,
@@ -516,7 +513,8 @@
     }
 }
 
-/* Scène 3 : spritesheet de cuisson, 13 images sur une grille 4 × 4. */
+
+/* Dimensions et images des spritesheets de cuisson et du chat. */
 #la-preparation .scene3-cuisson,
 #la-preparation .scene4-chat,
 #la-preparation .scene5-traces {
@@ -542,6 +540,7 @@
     background-size: 400% 400%;
     animation: cuisson-frames 1.3s steps(1, end) infinite;
 }
+/* Séquence d'animation : cuisson-frames. */
 @keyframes cuisson-frames {
     0.000000% { background-position: 0% 0%; }
     7.692308% { background-position: 33.333333333333336% 0%; }
@@ -558,6 +557,7 @@
     92.307692% { background-position: 0% 100%; }
     100% { background-position: 0% 0%; }
 }
+/* Adaptation à l'écran de référence. */
 @media (min-width: 1920px) and (max-width: 1920px) {
     #la-preparation {
         display: grid;
@@ -577,6 +577,7 @@
     #la-preparation > #p6 { grid-area: 6 / 1; }
     #la-preparation .scene5-traces { grid-area: 6 / 2; }
 }
+/* Accessibilité : réduction des mouvements. */
 @media (prefers-reduced-motion: reduce) {
     #la-preparation .scene3-cuisson.spritesheet-charge,
     #la-preparation .scene4-chat.spritesheet-charge,
@@ -584,7 +585,7 @@
 }
 
 
-/* Même espacement vertical que le chapitre 1, sans hauteur vide autour des scènes. */
+/* Adaptation à l'écran de référence. */
 @media (min-width: 1920px) and (max-width: 1920px) {
     #la-preparation .preparation-layout {
         margin-block: 0;
@@ -608,7 +609,7 @@
     }
 }
 
-/* Justification des paragraphes et des lignes SplitText sur tous les écrans. */
+
 #la-preparation p {
     text-align: justify !important;
     text-align-last: left;
@@ -624,7 +625,8 @@
     text-align-last: left !important;
 }
 
-/* Responsive mobile : une seule zone pour les téléphones et petits écrans. */
+
+/* Mise en page responsive sur mobile. */
 @media (max-width: 800px) {
     #la-preparation {
         display: grid;
@@ -708,7 +710,7 @@
     #la-preparation > #p6 { grid-row: 8; }
     #la-preparation .scene5-traces { grid-row: 9; }
 
-    /* Justifier les lignes animées, sauf la dernière. */
+    
     #la-preparation p .ligne-justifiee {
         display: block;
         width: 100%;
