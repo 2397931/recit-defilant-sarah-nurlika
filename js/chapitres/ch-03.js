@@ -1,5 +1,5 @@
-// Mesurer toute la scène (texte et illustration), même sur les petits écrans.
-// Les deux limites utilisent le même repère au centre de la fenêtre.
+/* Mesurer toute la scène (texte et illustration), même sur les petits écrans. */
+/* Les deux limites utilisent le même repère au centre de la fenêtre. */
 function limitesScene(paragraphe, illustration) {
     const elements = [paragraphe, illustration].filter(Boolean);
     const rectangles = () => elements.map(element => element.getBoundingClientRect());
@@ -7,19 +7,19 @@ function limitesScene(paragraphe, illustration) {
         trigger: paragraphe,
         start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
         end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
-        // Révéler à chaque entrée et inverser progressivement à chaque sortie.
+        /* Révéler à chaque entrée et inverser progressivement à chaque sortie. */
         toggleActions: "play reverse play reverse",
         invalidateOnRefresh: true
     };
 }
 
-// Assembler les 13 images de chaque scène dans une grille 4 × 4.
+/* Assembler les 13 images de chaque scène dans une grille 4 × 4. */
 async function chargerSpritesheet(numero) {
     const scene = document.querySelector("#le-desastre .desastre-scene" + numero);
     if (!scene) return;
     try {
         const canvas = document.createElement("canvas");
-        // Résolution adaptée aux spritesheets pour limiter la mémoire utilisée.
+        /* Résolution adaptée aux spritesheets pour limiter la mémoire utilisée. */
         const mobile = window.matchMedia("(max-width: 800px)").matches;
         const largeur = mobile ? 512 : 960, hauteur = mobile ? 288 : 540;
         canvas.width = largeur * 4;
@@ -43,25 +43,31 @@ async function chargerSpritesheet(numero) {
     }
 }
 
+/* Chargement des trois spritesheets et animation des paragraphes. */
 export function animate() {
     [1, 2, 3].forEach(numero => chargerSpritesheet(numero));
     document.querySelectorAll("#le-desastre p").forEach((paragraphe) => {
         if (!paragraphe.textContent.trim()) return;
+        /* Découpage et justification des lignes du paragraphe. */
         const texte = SplitText.create(paragraphe, { type: "lines", mask: "lines" });
         texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
         texte.lines.at(-1)?.classList.add("ligne-finale");
+        /* Masquage initial des lignes avant leur apparition. */
         gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+        /* Création de la timeline liée aux limites de la scène. */
         const animationTexte = gsap.timeline({
             scrollTrigger: {
                 ...limitesScene(paragraphe, document.querySelector("#le-desastre .desastre-scene" + paragraphe.id.slice(1)))
             }
         });
+        /* Déplacement opposé du texte et de son illustration sur grand écran. */
         const numero = Number(paragraphe.id.slice(1));
         if (numero >= 1 && numero <= 3) {
             const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (numero === 2 ? -24 : 24) : 0;
             animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
             animationTexte.to("#le-desastre .desastre-scene" + numero, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
         }
+        /* Révélation progressive et disparition inversée des lignes. */
         animationTexte.to(texte.lines, { yPercent: 0, opacity: 1, stagger: 0.2, duration: 0.6, ease: "sine.out" }, 0);
     });
 }
