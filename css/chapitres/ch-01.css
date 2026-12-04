@@ -589,7 +589,7 @@
 
 
 /* Mise en page responsive sur mobile. */
-@media (max-width: 800px) {
+@media (max-width: 480px) {
     #la-tradition {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
