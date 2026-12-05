@@ -1,5 +1,4 @@
-
-/* Style du titre du chapitre. */
+/* Style du titre du chapitre */
 #la-preparation h2 {
     width: 100%;
     text-align: center;
@@ -11,7 +10,7 @@
 }
 
 
-/* Typographie et disposition des paragraphes. */
+/* Typographie et disposition des paragraphes */
 #la-preparation p {
     position: relative;
     text-align: justify;
@@ -24,13 +23,13 @@
 }
 
 
-/* Masquage des lignes pendant les animations SplitText. */
+/* Masquage des lignes pendant les animations SplitText */
 #la-preparation p .line {
     overflow: hidden;
 }
 
 
-/* Conteneur de la première parallaxe. */
+/* Conteneur de la première parallaxe = panier d'ingrédients */
 .scene-parallax {
     position: relative;
     width: 100%;
@@ -41,7 +40,7 @@
 }
 
 
-/* Positionnement et animation des calques. */
+/* Positionnement et animation des calques */
 .scene-parallax>div {
     position: absolute;
 
@@ -58,7 +57,7 @@
 }
 
 
-/* Dimensions des images de la parallaxe. */
+/* Dimensions des images de la parallaxe */
 .scene-parallax img {
     display: block;
 
@@ -77,7 +76,7 @@
 }
 
 
-/* Ordre et mouvement des cinq calques. */
+/* Ordre et mouvement des cinq calques */
 .parallax-arriere {
     z-index: 1;
     animation-name: mouvement-arriere;
@@ -108,7 +107,7 @@
 }
 
 
-/* Séquence d'animation : mouvement-arriere. */
+/* Séquence d'animation : mouvement-arriere */
 @keyframes mouvement-arriere {
     from {
         transform: translateY(-20%);
@@ -119,7 +118,7 @@
     }
 }
 
-/* Séquence d'animation : mouvement-milieu3. */
+/* Séquence d'animation : mouvement-milieu3 */
 @keyframes mouvement-milieu3 {
     from {
         transform: translateY(-15%);
@@ -130,7 +129,7 @@
     }
 }
 
-/* Séquence d'animation : mouvement-milieu2. */
+/* Séquence d'animation : mouvement-milieu2 */
 @keyframes mouvement-milieu2 {
     from {
         transform: translateY(-4%);
@@ -141,7 +140,7 @@
     }
 }
 
-/* Séquence d'animation : mouvement-milieu1. */
+/* Séquence d'animation : mouvement-milieu1 */
 @keyframes mouvement-milieu1 {
     from {
         transform: translateY(-1%);
@@ -152,7 +151,7 @@
     }
 }
 
-/* Séquence d'animation : mouvement-avant. */
+/* Séquence d'animation : mouvement-avant */
 @keyframes mouvement-avant {
     from {
         transform: translateY(-1%);
@@ -164,7 +163,7 @@
 }
 
 
-/* Accessibilité : réduction des mouvements. */
+/* Accessibilité : réduction des mouvements */
 @media (prefers-reduced-motion: reduce) {
 
     .scene-parallax>div {
@@ -175,7 +174,7 @@
 }
 
 
-/* Disposition des scènes et des textes. */
+/* Disposition des scènes et des textes */
 #la-preparation .preparation-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -232,7 +231,7 @@
     min-height: 0;
 }
 
-/* Superposition des images de la deuxième scène. */
+/* Superposition des images de la deuxième scène */
 #la-preparation .scene-parallax-frames {
     position: relative;
     width: 100%;
@@ -300,8 +299,9 @@
 }
 
 
-/* Responsive pour les grands écrans : 1920 px et plus. */
+/* Responsive pour les grands écrans : 1920 px et plus */
 @media (min-width: 1920px) {
+
     #la-preparation p,
     #la-preparation .preparation-texte #p2,
     #la-preparation .preparation-layout--scene2 #p3 {
@@ -374,13 +374,29 @@
         grid-column: 1 / -1;
     }
 
-    #la-preparation>#p4 { grid-area: 4 / 1; }
+    #la-preparation>#p4 {
+        grid-area: 4 / 1;
+    }
 
-    #la-preparation > #p5 { grid-area: 5 / 2; }
-    #la-preparation .scene4-chat { grid-area: 5 / 1; }
-    #la-preparation > #p6 { grid-area: 6 / 1; }
-    #la-preparation .scene5-traces { grid-area: 6 / 2; }
-    #la-preparation .scene3-cuisson { grid-area: 4 / 2; }
+    #la-preparation>#p5 {
+        grid-area: 5 / 2;
+    }
+
+    #la-preparation .scene4-chat {
+        grid-area: 5 / 1;
+    }
+
+    #la-preparation>#p6 {
+        grid-area: 6 / 1;
+    }
+
+    #la-preparation .scene5-traces {
+        grid-area: 6 / 2;
+    }
+
+    #la-preparation .scene3-cuisson {
+        grid-area: 4 / 2;
+    }
 
     #la-preparation .preparation-texte {
         min-width: 0;
@@ -413,9 +429,9 @@
 
     #la-preparation .preparation-layout .scene-parallax,
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames,
-    #la-preparation.chapitre > .scene3-cuisson,
-    #la-preparation.chapitre > .scene4-chat,
-    #la-preparation.chapitre > .scene5-traces {
+    #la-preparation.chapitre>.scene3-cuisson,
+    #la-preparation.chapitre>.scene4-chat,
+    #la-preparation.chapitre>.scene5-traces {
         position: relative;
         width: min(100%, 1280px);
         height: auto;
@@ -435,7 +451,7 @@
 
 
 
-/* Dimensions et images des spritesheets de cuisson et du chat. */
+/* Dimensions et images des spritesheets de cuisson et du chat */
 #la-preparation .scene3-cuisson,
 #la-preparation .scene4-chat,
 #la-preparation .scene5-traces {
@@ -449,41 +465,89 @@
     background-position: center;
     z-index: 1;
 }
+
 #la-preparation .scene4-chat {
     background-image: url("../../assets/images/ch-02/sc-04/sc4_0000.png");
 }
+
 #la-preparation .scene5-traces {
     background-image: url("../../assets/images/ch-02/sc-05/sc5_0000.png");
 }
+
 #la-preparation .scene3-cuisson.spritesheet-charge,
 #la-preparation .scene4-chat.spritesheet-charge,
 #la-preparation .scene5-traces.spritesheet-charge {
     background-size: 400% 400%;
     animation: cuisson-frames 1.3s steps(1, end) infinite;
 }
-/* Séquence d'animation : cuisson-frames. */
+
+/* Séquence d'animation : cuisson-frames */
 @keyframes cuisson-frames {
-    0.000000% { background-position: 0% 0%; }
-    7.692308% { background-position: 33.333333333333336% 0%; }
-    15.384615% { background-position: 66.66666666666667% 0%; }
-    23.076923% { background-position: 100% 0%; }
-    30.769231% { background-position: 0% 33.333333333333336%; }
-    38.461538% { background-position: 33.333333333333336% 33.333333333333336%; }
-    46.153846% { background-position: 66.66666666666667% 33.333333333333336%; }
-    53.846154% { background-position: 100% 33.333333333333336%; }
-    61.538462% { background-position: 0% 66.66666666666667%; }
-    69.230769% { background-position: 33.333333333333336% 66.66666666666667%; }
-    76.923077% { background-position: 66.66666666666667% 66.66666666666667%; }
-    84.615385% { background-position: 100% 66.66666666666667%; }
-    92.307692% { background-position: 0% 100%; }
-    100% { background-position: 0% 0%; }
+    0.000000% {
+        background-position: 0% 0%;
+    }
+
+    7.692308% {
+        background-position: 33.333333333333336% 0%;
+    }
+
+    15.384615% {
+        background-position: 66.66666666666667% 0%;
+    }
+
+    23.076923% {
+        background-position: 100% 0%;
+    }
+
+    30.769231% {
+        background-position: 0% 33.333333333333336%;
+    }
+
+    38.461538% {
+        background-position: 33.333333333333336% 33.333333333333336%;
+    }
+
+    46.153846% {
+        background-position: 66.66666666666667% 33.333333333333336%;
+    }
+
+    53.846154% {
+        background-position: 100% 33.333333333333336%;
+    }
+
+    61.538462% {
+        background-position: 0% 66.66666666666667%;
+    }
+
+    69.230769% {
+        background-position: 33.333333333333336% 66.66666666666667%;
+    }
+
+    76.923077% {
+        background-position: 66.66666666666667% 66.66666666666667%;
+    }
+
+    84.615385% {
+        background-position: 100% 66.66666666666667%;
+    }
+
+    92.307692% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
 }
 
-/* Accessibilité : réduction des mouvements. */
+/* Accessibilité : réduction des mouvements */
 @media (prefers-reduced-motion: reduce) {
+
     #la-preparation .scene3-cuisson.spritesheet-charge,
     #la-preparation .scene4-chat.spritesheet-charge,
-    #la-preparation .scene5-traces.spritesheet-charge { animation: none; }
+    #la-preparation .scene5-traces.spritesheet-charge {
+        animation: none;
+    }
 }
 
 
@@ -494,19 +558,21 @@
     text-align: justify;
     text-align-last: left;
 }
+
 #la-preparation p .ligne-justifiee {
     display: block;
     width: 100%;
     text-align: justify;
     text-align-last: justify;
 }
+
 #la-preparation p .ligne-finale {
     text-align: left;
     text-align-last: left;
 }
 
 
-/* Mise en page responsive sur mobile. */
+/* Mise en page responsive sur mobile */
 @media (max-width: 480px) {
     #la-preparation {
         display: grid;
@@ -516,11 +582,13 @@
         padding: 0 1rem 5rem 28px;
         align-items: center;
     }
+
     #la-preparation h2 {
         font-size: clamp(1.65rem, 5.5vw, 2.5rem);
         margin: 2rem 0 1rem;
         overflow-wrap: break-word;
     }
+
     #la-preparation p {
         position: relative;
         top: 0;
@@ -535,7 +603,11 @@
         text-align-last: left;
         overflow-wrap: break-word;
     }
-    #la-preparation > p:empty { display: none; }
+
+    #la-preparation>p:empty {
+        display: none;
+    }
+
     #la-preparation .preparation-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -545,11 +617,13 @@
         min-height: 0;
         margin: 0;
     }
+
     #la-preparation .preparation-texte {
         width: 100%;
         min-width: 0;
         grid-row: 1;
     }
+
     #la-preparation .preparation-texte #p2,
     #la-preparation .preparation-layout--scene2 #p3 {
         width: 100%;
@@ -557,21 +631,25 @@
         margin: 0;
         padding: 0;
     }
+
     #la-preparation .preparation-layout .scene-parallax {
         width: 100%;
         height: auto;
         min-height: 0;
         aspect-ratio: 16 / 10;
     }
-    #la-preparation .scene-parallax > div {
+
+    #la-preparation .scene-parallax>div {
         top: 0;
         bottom: 0;
     }
+
     #la-preparation .preparation-layout .scene-parallax img {
         width: 100%;
         height: 85%;
         object-fit: contain;
     }
+
     #la-preparation .preparation-layout--scene2 .scene-parallax-frames,
     #la-preparation :is(.scene3-cuisson, .scene4-chat, .scene5-traces) {
         width: 100%;
@@ -580,25 +658,53 @@
         aspect-ratio: 16 / 9;
         margin: 0;
     }
-    #la-preparation h2 { grid-row: 1; }
-    #la-preparation .preparation-layout:not(.preparation-layout--scene2) { grid-row: 2; }
-    #la-preparation .preparation-layout--scene2 { grid-row: 3; }
-    #la-preparation > #p4 { grid-row: 4; }
-    #la-preparation .scene3-cuisson { grid-row: 5; }
-    #la-preparation > #p5 { grid-row: 6; }
-    #la-preparation .scene4-chat { grid-row: 7; }
-    #la-preparation > #p6 { grid-row: 8; }
-    #la-preparation .scene5-traces { grid-row: 9; }
 
-    
+    #la-preparation h2 {
+        grid-row: 1;
+    }
+
+    #la-preparation .preparation-layout:not(.preparation-layout--scene2) {
+        grid-row: 2;
+    }
+
+    #la-preparation .preparation-layout--scene2 {
+        grid-row: 3;
+    }
+
+    #la-preparation>#p4 {
+        grid-row: 4;
+    }
+
+    #la-preparation .scene3-cuisson {
+        grid-row: 5;
+    }
+
+    #la-preparation>#p5 {
+        grid-row: 6;
+    }
+
+    #la-preparation .scene4-chat {
+        grid-row: 7;
+    }
+
+    #la-preparation>#p6 {
+        grid-row: 8;
+    }
+
+    #la-preparation .scene5-traces {
+        grid-row: 9;
+    }
+
+
     #la-preparation p .ligne-justifiee {
         display: block;
         width: 100%;
         text-align: justify;
         text-align-last: justify;
     }
+
     #la-preparation p .ligne-finale,
-    #la-preparation p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
+    #la-preparation p .ligne-justifiee+ :last-child:not(.ligne-justifiee) {
         text-align: left;
         text-align-last: left;
     }
