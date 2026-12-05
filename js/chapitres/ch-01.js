@@ -1,5 +1,4 @@
-/* Mesurer toute la scène (texte et illustration), même sur les petits écrans. */
-/* Les deux limites utilisent le même repère au centre de la fenêtre. */
+/* Définition des limites de déclenchement des animations GSAP (texte et spritesheet) */
 function limitesScene(paragraphe, illustration) {
   const elements = [paragraphe, illustration].filter(Boolean);
   const rectangles = () => elements.map(element => element.getBoundingClientRect());
@@ -7,14 +6,14 @@ function limitesScene(paragraphe, illustration) {
     trigger: paragraphe,
     start: () => window.scrollY + Math.min(...rectangles().map(rect => rect.top)) - window.innerHeight / 2,
     end: () => window.scrollY + Math.max(...rectangles().map(rect => rect.bottom)) - window.innerHeight / 2,
-    /* Révéler à chaque entrée et inverser progressivement à chaque sortie. */
+    /* Révéler à chaque entrée et inverser progressivement à chaque sortie */
     toggleActions: "play reverse play reverse",
     invalidateOnRefresh: true
   };
 }
 
 export function animate() {
-  /* Chaque paragraphe se révèle ligne par ligne et se déplace à l'opposé de son image. */
+  /* Chaque paragraphe se révèle ligne par ligne et se déplace à l'opposé de son image */
   const scenes = [
     { paragraphe: "#la-tradition #p1", scene: ".scene4", texteX: -400, imageX: 400 },
     { paragraphe: "#la-tradition #p2", scene: ".scene7", texteX: 400, imageX: -400 },
@@ -25,26 +24,31 @@ export function animate() {
     const paragraphe = document.querySelector(selecteur);
     if (!paragraphe || !paragraphe.textContent.trim()) return;
 
-    /* Découpage du paragraphe en lignes animées. */
+    /* Découpage du paragraphe en lignes animées */
     const texte = SplitText.create(paragraphe, {
       type: "lines",
       mask: "lines"
     });
 
-    /* Justifier toutes les lignes sauf la dernière sur les grands écrans. */
+    /* Justifier toutes les lignes sauf la dernière sur les grands écrans */
     texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
 
-    /* Les lignes restent cachées jusqu'à la zone de déclenchement. */
+    /* Les lignes sont cachées jusqu'à la zone de déclenchement */
     gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
 
-    /* Synchronisation de la scène avec ScrollTrigger. */
-    const animationTexte = gsap.timeline({
+    /* Synchronisation de la scène avec ScrollTrigger */
+    /*const animationTexte = gsap.timeline({
       scrollTrigger: {
         ...limitesScene(paragraphe, document.querySelector("#la-tradition " + scene)),
       }
+    });*/
+    const illustration = document.querySelector("#la-tradition " + scene);
+    const limites = limitesScene(paragraphe, illustration);
+    const animationTexte = gsap.timeline({
+      scrollTrigger: limites
     });
 
-    /* Limiter les déplacements sur les grands écrans pour garder chaque élément dans sa colonne. */
+    /* Limitation des déplacements sur les grands écrans pour garder chaque élément dans sa colonne. */
     const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
 
     /* Déplacer le paragraphe entier dans le sens opposé à son image. */
@@ -63,7 +67,7 @@ export function animate() {
       ease: "sine.out"
     }, 0);
 
-    /* Un seul ScrollTrigger synchronise le texte et son illustration. */
+    /* ScrollTrigger synchronise le texte et son illustration. */
     animationTexte.to(scene, {
       x: () => distance(imageX),
       duration: 1.2,

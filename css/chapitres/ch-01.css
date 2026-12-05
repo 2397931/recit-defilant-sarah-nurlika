@@ -1,4 +1,3 @@
-
 /* Style du titre du chapitre. */
 #la-tradition h2 {
     width: 100%;
@@ -11,7 +10,7 @@
 }
 
 
-/* Disposition de l'introduction animée. */
+/* Animation de la scène 1 */
 .scene1 {
     width: 100%;
     min-height: 100svh;
@@ -42,7 +41,7 @@
 }
 
 
-/* Séquence d'animation : animation-chatastrophe. */
+/* Séquence d'animation pour le spritesheet du titre : animation-chatastrophe. */
 @keyframes animation-chatastrophe {
     0.00000000% {
         background-position: 0% 0%;
@@ -102,13 +101,6 @@
 }
 
 
-/* Accessibilité : réduction des mouvements. */
-@media (prefers-reduced-motion: reduce) {
-    .intro-recit {
-        animation: none;
-    }
-}
-
 
 /* Typographie et disposition des paragraphes. */
 #la-tradition p {
@@ -130,7 +122,7 @@
 }
 
 
-/* Spritesheet du livre transmis. */
+/* Spritesheet de la scène 4 = livre transmis. */
 .scene4 {
     position: relative;
     width: min(100%, 960px);
@@ -150,7 +142,7 @@
     display: none;
 }
 
-/* Séquence d'animation : livre-mains. */
+/* Séquence d'animation pour le spritesheet de la scène 4 : livre-mains. */
 @keyframes livre-mains {
     0.00000000% {
         background-position: 0% 0%;
@@ -210,7 +202,7 @@
 }
 
 
-/* Spritesheet du livre ouvert. */
+/* Spritesheet de la scène 7 = livre ouvert. */
 .scene7 {
     position: relative;
     width: min(100%, 960px);
@@ -233,7 +225,7 @@
     display: none;
 }
 
-/* Séquence d'animation : scene7-images. */
+/* Séquence d'animation pour le spritesheet de la scène 7 : scene7-images. */
 @keyframes scene7-images {
     0.00000000% {
         background-position: 0% 0%;
@@ -293,7 +285,7 @@
 }
 
 
-/* Spritesheet du père lisant la recette. */
+/* Spritesheet de la scène 8 = père lit la recette. */
 .scene8 {
     position: relative;
     width: min(100%, 960px);
@@ -313,7 +305,7 @@
     display: none;
 }
 
-/* Séquence d'animation : pere-livre. */
+/* Séquence d'animation de la scène 8 : pere-livre. */
 @keyframes pere-livre {
     0.00000000% {
         background-position: 0% 0%;
@@ -434,12 +426,29 @@
         grid-column: 1 / -1;
     }
 
-    #la-tradition #p1 { grid-area: 2 / 1; }
-    #la-tradition .scene4 { grid-area: 2 / 2; }
-    #la-tradition #p2 { grid-area: 3 / 2; }
-    #la-tradition .scene7 { grid-area: 3 / 1; }
-    #la-tradition #p3 { grid-area: 4 / 1; }
-    #la-tradition .scene8 { grid-area: 4 / 2; }
+    #la-tradition #p1 {
+        grid-area: 2 / 1;
+    }
+
+    #la-tradition .scene4 {
+        grid-area: 2 / 2;
+    }
+
+    #la-tradition #p2 {
+        grid-area: 3 / 2;
+    }
+
+    #la-tradition .scene7 {
+        grid-area: 3 / 1;
+    }
+
+    #la-tradition #p3 {
+        grid-area: 4 / 1;
+    }
+
+    #la-tradition .scene8 {
+        grid-area: 4 / 2;
+    }
 
     #la-tradition p {
         position: relative;
@@ -500,11 +509,13 @@
         padding: 0 1rem 5rem 28px;
         align-items: center;
     }
+
     #la-tradition h2 {
         font-size: clamp(1.65rem, 5.5vw, 2.5rem);
         margin: 2rem 0 1rem;
         overflow-wrap: break-word;
     }
+
     #la-tradition p {
         position: relative;
         top: 0;
@@ -519,15 +530,18 @@
         text-align-last: left;
         overflow-wrap: break-word;
     }
+
     .scene1 {
         min-height: 75svh;
         padding: 1rem 1rem 1rem 28px;
     }
+
     .intro-recit {
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
     }
+
     #la-tradition :is(.scene4, .scene7, .scene8) {
         width: 100%;
         height: auto;
@@ -537,17 +551,22 @@
         inset: auto;
         scale: 1;
     }
-    #la-tradition .media-nurlika { width: 100%; margin: 0; }
 
-    
+    #la-tradition .media-nurlika {
+        width: 100%;
+        margin: 0;
+    }
+
+
     #la-tradition p .ligne-justifiee {
         display: block;
         width: 100%;
         text-align: justify;
         text-align-last: justify;
     }
+
     #la-tradition p .ligne-finale,
-    #la-tradition p .ligne-justifiee + :last-child:not(.ligne-justifiee) {
+    #la-tradition p .ligne-justifiee+ :last-child:not(.ligne-justifiee) {
         text-align: left;
         text-align-last: left;
     }
