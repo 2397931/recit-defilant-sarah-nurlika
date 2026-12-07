@@ -158,47 +158,74 @@ export function animate() {
         }
     }
 
-    paragraphes.forEach(paragraphe => {
-        if (!paragraphe.textContent.trim()) return;
+    const responsive = gsap.matchMedia();
 
-        /* Découpage du texte en lignes avec masque. */
-        const texte = SplitText.create(paragraphe, {
-            type: "lines",
-            mask: "lines"
+    /* Sur mobile, afficher le paragraphe entier sans découpage des lignes. */
+    responsive.add("(max-width: 480px)", () => {
+        paragraphes.forEach(paragraphe => {
+            if (!paragraphe.textContent.trim()) return;
+
+            gsap.from(paragraphe, {
+                opacity: 0,
+                duration: 0.4,
+                ease: "sine.out",
+                scrollTrigger: {
+                    trigger: paragraphe,
+                    start: "top 95%",
+                    once: true
+                }
+            });
         });
+    });
 
-        /* Justifier toutes les lignes sauf la dernière, quelle que soit la largeur. */
-        texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
-        texte.lines.at(-1)?.classList.add("ligne-finale");
+    /* Conserver les animations SplitText sur les autres écrans. */
+    responsive.add("(min-width: 480.01px)", () => {
+        const textes = [];
+        paragraphes.forEach(paragraphe => {
+            if (!paragraphe.textContent.trim()) return;
 
-        /* Les lignes sont cachées dès la création de l'animation. */
-        gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+            /* Découpage du texte en lignes avec masque. */
+            const texte = SplitText.create(paragraphe, {
+                type: "lines",
+                mask: "lines"
+            });
 
-        const illustrations = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
-        const zone = paragraphe.closest(".preparation-layout");
-        const illustration = document.querySelector("#la-preparation " + (illustrations[paragraphe.id] || ".illustration-inexistante"));
-        /* Définition des limites de la scène et de sa timeline. */
-        const animationTexte = gsap.timeline({
-            scrollTrigger: {
-                ...limitesScene(zone || paragraphe, illustration),
+            textes.push(texte);
+
+            /* Justifier toutes les lignes sauf la dernière, quelle que soit la largeur. */
+            texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+            texte.lines.at(-1)?.classList.add("ligne-finale");
+
+            /* Les lignes sont cachées dès la création de l'animation. */
+            gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+
+            const illustrations = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
+            const zone = paragraphe.closest(".preparation-layout");
+            const illustration = document.querySelector("#la-preparation " + (illustrations[paragraphe.id] || ".illustration-inexistante"));
+            /* Définition des limites de la scène et de sa timeline. */
+            const animationTexte = gsap.timeline({
+                scrollTrigger: {
+                    ...limitesScene(zone || paragraphe, illustration),
+                }
+            });
+
+            /* Déplacement opposé du texte et du spritesheet, comme au chapitre 1. */
+            if (["p4", "p5", "p6"].includes(paragraphe.id)) {
+                const scenes = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
+                const scene = scenes[paragraphe.id];
+                const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (paragraphe.id === "p5" ? -24 : 24) : 0;
+                animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
+                animationTexte.to("#la-preparation " + scene, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
             }
+
+            animationTexte.to(texte.lines, {
+                yPercent: 0,
+                opacity: 1,
+                stagger: 0.2,
+                duration: 0.6,
+                ease: "sine.out"
+            }, 0);
         });
-
-        /* Déplacement opposé du texte et du spritesheet, comme au chapitre 1. */
-        if (["p4", "p5", "p6"].includes(paragraphe.id)) {
-            const scenes = { p4: ".scene3-cuisson", p5: ".scene4-chat", p6: ".scene5-traces" };
-            const scene = scenes[paragraphe.id];
-            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (paragraphe.id === "p5" ? -24 : 24) : 0;
-            animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
-            animationTexte.to("#la-preparation " + scene, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
-        }
-
-        animationTexte.to(texte.lines, {
-            yPercent: 0,
-            opacity: 1,
-            stagger: 0.2,
-            duration: 0.6,
-            ease: "sine.out"
-        }, 0);
+        return () => textes.forEach(texte => texte.revert());
     });
 };
