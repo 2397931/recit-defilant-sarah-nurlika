@@ -106,37 +106,177 @@
     "titre": "Le grand repas",
     "responsable": "Sarah",
     "texte": [
-      "Le père annonce que le souper est prêt. La famille s'installe à table, impatiente de goûter le repas traditionnel.",
-      "Mais à la première bouchée, tout le monde fait la grimace : le plat est loin d'être réussi !"
+      "Après plusieurs minutes de préparation, le père termina enfin son repas. Tout semblait absolument délicieux. Fier de son travail, il posa les assiettes au centre de la table et invita toute la famille à venir manger.",
+      "Les enfants et la mère s’installèrent autour de la table, impatients de découvrir ce repas traditionnel. Le père servit une généreuse portion à chacun et tout le monde prit sa première bouchée en même temps.",
+      "Cependant, leurs expressions changèrent immédiatement. Les visages souriants se transformèrent en grimaces de dégoût. Le goût du repas était extrêmement désagréable et personne ne semblait capable de terminer sa portion.",
+      "Le père goûta à son tour et fut complètement surpris par cette saveur horrible. Malgré son apparence appétissante, le repas était immangeable. Même le chat noir, qui s’approchait de la table dans l’espoir de recevoir quelques restes, semblait peu intéressé par le plat.",
+      "Le souper traditionnel de la famille venait de se transformer en véritable catastrophe culinaire."
     ],
     "contenu": {
-      "calques": [
+      "medias": [
         {
-          "src": "assets/images/ch-04/sc-02/sc-02-fils.png"
+          "id": "media-ch4-1",
+          "src": "assets/images/ch-04/sc-01/spaghetti.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-1\"]",
+          "alt": "spaghetti"
         },
         {
-          "src": "assets/images/ch-04/sc-02/sc-02-forchette.png"
+          "id": "media-ch4-2",
+          "src": "assets/images/ch-04/sc-01/sc-01-line-0001.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-2\"]",
+          "alt": "sc 01 line ",
+          "frames": [
+            "assets/images/ch-04/sc-01/sc-01-line-0001.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0002.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0003.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0004.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0005.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0006.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0007.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0008.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0009.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0010.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0011.png",
+            "assets/images/ch-04/sc-01/sc-01-line-0012.png"
+          ]
         },
         {
-          "src": "assets/images/ch-04/sc-04/sc-04-face.png"
+          "id": "media-ch4-3",
+          "src": "assets/images/ch-04/sc-01/casserole.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-3\"]",
+          "alt": "casserole"
         },
         {
-          "src": "assets/images/ch-04/sc-04/sc-04-sourcils.png"
+          "id": "media-ch4-4",
+          "src": "assets/images/ch-04/sc-01/sc-01-line-casserole0001.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-4\"]",
+          "alt": "sc 01 line casserole",
+          "frames": [
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0001.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0002.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0003.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0004.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0005.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0006.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0007.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0008.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0009.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0010.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0011.png",
+            "assets/images/ch-04/sc-01/sc-01-line-casserole0012.png"
+          ]
         },
         {
-          "src": "assets/images/ch-04/sc-05/sc-05-ew-1.png"
+          "id": "media-ch4-5",
+          "src": "assets/images/ch-04/sc-01/salad.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-5\"]",
+          "alt": "salad"
         },
         {
-          "src": "assets/images/ch-04/sc-05/sc-05-ew-2.png"
+          "id": "media-ch4-6",
+          "src": "assets/images/ch-04/sc-01/sc-01-line-salad0001.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-6\"]",
+          "alt": "sc 01 line salad",
+          "frames": [
+            "assets/images/ch-04/sc-01/sc-01-line-salad0001.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0002.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0003.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0004.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0005.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0006.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0007.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0008.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0009.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0010.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0011.png",
+            "assets/images/ch-04/sc-01/sc-01-line-salad0012.png"
+          ]
         },
         {
-          "src": "assets/images/ch-04/sc-05/sc-05-ew-3.png"
+          "id": "media-ch4-7",
+          "src": "assets/images/ch-04/sc-01/soupe.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-7\"]",
+          "alt": "soupe"
         },
         {
-          "src": "assets/images/ch-04/sc-05/sc-05-ew-4.png"
+          "id": "media-ch4-8",
+          "src": "assets/images/ch-04/sc-01/sc-01-line-soupe0001.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-8\"]",
+          "alt": "sc 01 line soupe",
+          "frames": [
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0001.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0002.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0003.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0004.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0005.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0006.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0007.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0008.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0009.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0010.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0011.png",
+            "assets/images/ch-04/sc-01/sc-01-line-soupe0012.png"
+          ]
         },
         {
-          "src": "assets/images/ch-04/sc-05/sc-05-shock-lines.png"
+          "id": "media-ch4-9",
+          "src": "assets/images/ch-04/sc-02/sc-02-fils.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-9\"]",
+          "alt": "sc 02 fils"
+        },
+        {
+          "id": "media-ch4-10",
+          "src": "assets/images/ch-04/sc-02/sc-02-forchette.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-10\"]",
+          "alt": "sc 02 forchette"
+        },
+        {
+          "id": "media-ch4-11",
+          "src": "assets/images/ch-04/sc-03/bouche.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-11\"]",
+          "alt": "bouche"
+        },
+        {
+          "id": "media-ch4-12",
+          "src": "assets/images/ch-04/sc-04/sc-04-face.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-12\"]",
+          "alt": "sc 04 face"
+        },
+        {
+          "id": "media-ch4-13",
+          "src": "assets/images/ch-04/sc-04/sc-04-sourcils.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-13\"]",
+          "alt": "sc 04 sourcils"
+        },
+        {
+          "id": "media-ch4-14",
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-1.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-14\"]",
+          "alt": "Réaction 1"
+        },
+        {
+          "id": "media-ch4-15",
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-2.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-15\"]",
+          "alt": "Réaction 2"
+        },
+        {
+          "id": "media-ch4-16",
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-3.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-16\"]",
+          "alt": "Réaction 3"
+        },
+        {
+          "id": "media-ch4-17",
+          "src": "assets/images/ch-04/sc-05/sc-05-ew-4.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-17\"]",
+          "alt": "Réaction 4"
+        },
+        {
+          "id": "media-ch4-18",
+          "src": "assets/images/ch-04/sc-05/sc-05-shock-lines.png",
+          "cible": "#le-grand-repas [data-media=\"media-ch4-18\"]",
+          "alt": "sc 05 shock lines"
         }
       ]
     }
@@ -147,13 +287,75 @@
     "titre": "La découverte",
     "responsable": "Sarah",
     "texte": [
-      "Le père retourne au livre de recettes pour comprendre son erreur. Il découvre une note cachée qui interdit de mélanger deux ingrédients.",
-      "En apercevant le contenant tombé par terre, il comprend ce que le chat a fait."
+      "Complètement déçu par son repas, le père décida de retourner consulter le vieux livre de recettes. Il était certain d’avoir suivi toutes les instructions correctement et cherchait désespérément à comprendre ce qui avait pu mal tourner.",
+      "Il relut attentivement chaque étape et remarqua finalement une petite note écrite à la main dans un coin de la page. Celle-ci était presque cachée par le temps. Elle indiquait qu’un certain ingrédient ne devait jamais être ajouté à la préparation, car cela rendait le plat complètement immangeable.",
+      "Surpris par cette découverte, le père examina les ingrédients utilisés pendant la préparation. C’est alors qu’il aperçut le petit contenant renversé sous le comptoir. En le ramassant, il remarqua que son contenu avait presque entièrement disparu.",
+      "Il comprit enfin ce qui s’était passé. Le chat avait accidentellement fait tomber quelque chose dans son mélange sans qu’il s’en aperçoive. Le père regarda le chat, qui était tranquillement installé dans la cuisine, complètement inconscient du désastre qu’il avait provoqué."
     ],
     "contenu": {
-      "calques": [
+      "medias": [
         {
-          "src": "assets/images/ch-05/sc-01/sc-01-marche.png"
+          "id": "media-ch5-1",
+          "src": "assets/images/ch-05/sc-01/sc-01-marche.png",
+          "cible": "#la-decouverte [data-media=\"media-ch5-1\"]",
+          "alt": "sc 01 marche"
+        },
+        {
+          "id": "media-ch5-2",
+          "src": "assets/images/ch-05/sc-02/livre.png",
+          "cible": "#la-decouverte [data-media=\"media-ch5-2\"]",
+          "alt": "livre"
+        },
+        {
+          "id": "media-ch5-3",
+          "src": "assets/images/ch-05/sc-02/sc-01-line0001.png",
+          "cible": "#la-decouverte [data-media=\"media-ch5-3\"]",
+          "alt": "sc 01 line",
+          "frames": [
+            "assets/images/ch-05/sc-02/sc-01-line0001.png",
+            "assets/images/ch-05/sc-02/sc-01-line0002.png",
+            "assets/images/ch-05/sc-02/sc-01-line0003.png",
+            "assets/images/ch-05/sc-02/sc-01-line0004.png",
+            "assets/images/ch-05/sc-02/sc-01-line0005.png",
+            "assets/images/ch-05/sc-02/sc-01-line0006.png",
+            "assets/images/ch-05/sc-02/sc-01-line0007.png",
+            "assets/images/ch-05/sc-02/sc-01-line0008.png",
+            "assets/images/ch-05/sc-02/sc-01-line0009.png",
+            "assets/images/ch-05/sc-02/sc-01-line0010.png",
+            "assets/images/ch-05/sc-02/sc-01-line0011.png",
+            "assets/images/ch-05/sc-02/sc-01-line0012.png"
+          ]
+        },
+        {
+          "id": "media-ch5-4",
+          "src": "assets/images/ch-05/sc-03/epice.png",
+          "cible": "#la-decouverte [data-media=\"media-ch5-4\"]",
+          "alt": "epice"
+        },
+        {
+          "id": "media-ch5-5",
+          "src": "assets/images/ch-05/sc-04/pere.png",
+          "cible": "#la-decouverte [data-media=\"media-ch5-5\"]",
+          "alt": "pere"
+        },
+        {
+          "id": "media-ch5-6",
+          "src": "assets/images/ch-05/sc-04/sc-01-line0001.png",
+          "cible": "#la-decouverte [data-media=\"media-ch5-6\"]",
+          "alt": "sc 01 line",
+          "frames": [
+            "assets/images/ch-05/sc-04/sc-01-line0001.png",
+            "assets/images/ch-05/sc-04/sc-01-line0002.png",
+            "assets/images/ch-05/sc-04/sc-01-line0003.png",
+            "assets/images/ch-05/sc-04/sc-01-line0004.png",
+            "assets/images/ch-05/sc-04/sc-01-line0005.png",
+            "assets/images/ch-05/sc-04/sc-01-line0006.png",
+            "assets/images/ch-05/sc-04/sc-01-line0007.png",
+            "assets/images/ch-05/sc-04/sc-01-line0008.png",
+            "assets/images/ch-05/sc-04/sc-01-line0009.png",
+            "assets/images/ch-05/sc-04/sc-01-line0010.png",
+            "assets/images/ch-05/sc-04/sc-01-line0011.png"
+          ]
         }
       ]
     }
@@ -164,82 +366,135 @@
     "titre": "Mmm, PIZZA !",
     "responsable": "Sarah",
     "texte": [
-      "Finalement, le père commande une pizza. Toute la famille est heureuse de partager un nouveau repas.",
-      "Le chat noir s'installe fièrement devant le livre de recettes, qui se referme sur cette aventure."
+      "Après avoir découvert l’origine de son erreur, le père décida qu’il était inutile d’essayer de sauver le repas. Tout était complètement raté et toute la famille avait encore faim. Il fut donc décidé de commander plusieurs pizzas pour remplacer le souper traditionnel.",
+      "Peu de temps après, les pizzas arrivèrent à la maison. Toute la famille s’installa confortablement autour de la table et chacun choisit sa garniture préférée. Contrairement au repas précédent, les pizzas étaient délicieuses et tout le monde semblait enfin satisfait.",
+      "Les enfants mangeaient avec enthousiasme, la mère profitait du repas et le père retrouvait peu à peu sa bonne humeur. Malgré son échec en cuisine, il était heureux de partager un bon moment avec sa famille.",
+      "Pendant ce temps, le chat noir sauta sur la table et s’installa fièrement devant le vieux livre de recettes. Il semblait très satisfait de sa petite aventure. Le père rangea finalement le livre et le referma doucement.",
+      "Cette soirée resta gravée dans la mémoire de toute la famille comme celle du fameux repas raté. Le vieux livre de recettes avait transmis de nombreuses traditions au fil des générations, mais cette fois-ci, il avait aussi été témoin d’une drôle de catastrophe culinaire."
     ],
     "contenu": {
-      "calques": [
+      "medias": [
         {
-          "src": "assets/images/ch-06/sc-01/sc-01-pere.png"
+          "id": "media-ch6-1",
+          "src": "assets/images/ch-06/sc-01/sc-01-line-0001.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-1\"]",
+          "alt": "sc 01 line ",
+          "frames": [
+            "assets/images/ch-06/sc-01/sc-01-line-0001.png",
+            "assets/images/ch-06/sc-01/sc-01-line-0002.png",
+            "assets/images/ch-06/sc-01/sc-01-line-0003.png",
+            "assets/images/ch-06/sc-01/sc-01-line-0004.png",
+            "assets/images/ch-06/sc-01/sc-01-line-0005.png"
+          ]
         },
         {
-          "src": "assets/images/ch-06/sc-01/sc-01-line-0001.png"
+          "id": "media-ch6-2",
+          "src": "assets/images/ch-06/sc-01/sc-01-pere.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-2\"]",
+          "alt": "sc 01 pere"
         },
         {
-          "src": "assets/images/ch-06/sc-01/sc-01-line-0002.png"
+          "id": "media-ch6-3",
+          "src": "assets/images/ch-06/sc-02/sc-02-phone.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-3\"]",
+          "alt": "Téléphone du père"
         },
         {
-          "src": "assets/images/ch-06/sc-01/sc-01-line-0003.png"
+          "id": "media-ch6-4",
+          "src": "assets/images/ch-06/sc-03/sc-03-line-0001.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-4\"]",
+          "alt": "sc 03 line ",
+          "frames": [
+            "assets/images/ch-06/sc-03/sc-03-line-0001.png",
+            "assets/images/ch-06/sc-03/sc-03-line-0002.png",
+            "assets/images/ch-06/sc-03/sc-03-line-0003.png",
+            "assets/images/ch-06/sc-03/sc-03-line-0004.png",
+            "assets/images/ch-06/sc-03/sc-03-line-0005.png"
+          ]
         },
         {
-          "src": "assets/images/ch-06/sc-01/sc-01-line-0004.png"
+          "id": "media-ch6-5",
+          "src": "assets/images/ch-06/sc-03/sc-03-porte.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-5\"]",
+          "alt": "sc 03 porte"
         },
         {
-          "src": "assets/images/ch-06/sc-01/sc-01-line-0005.png"
+          "id": "media-ch6-6",
+          "src": "assets/images/ch-06/sc-04/sc-04-pizza.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-6\"]",
+          "alt": "sc 04 pizza"
         },
         {
-          "src": "assets/images/ch-06/sc-02/sc-02-phone.png"
+          "id": "media-ch6-7",
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-bas-droit.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-7\"]",
+          "alt": "sc 05 pointe bas droit"
         },
         {
-          "src": "assets/images/ch-06/sc-02/sc-02-line-0001.png"
+          "id": "media-ch6-8",
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-bas-gauche.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-8\"]",
+          "alt": "sc 05 pointe bas gauche"
         },
         {
-          "src": "assets/images/ch-06/sc-02/sc-02-line-0002.png"
+          "id": "media-ch6-9",
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-droite.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-9\"]",
+          "alt": "sc 05 pointe droite"
         },
         {
-          "src": "assets/images/ch-06/sc-02/sc-02-line-0003.png"
+          "id": "media-ch6-10",
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-gauche.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-10\"]",
+          "alt": "sc 05 pointe gauche"
         },
         {
-          "src": "assets/images/ch-06/sc-02/sc-02-line-0004.png"
+          "id": "media-ch6-11",
+          "src": "assets/images/ch-06/sc-05/sc-05-pointe-haut.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-11\"]",
+          "alt": "sc 05 pointe haut"
         },
         {
-          "src": "assets/images/ch-06/sc-02/sc-02-line-0005.png"
+          "id": "media-ch6-12",
+          "src": "assets/images/ch-06/sc-06/chat.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-12\"]",
+          "alt": "chat"
         },
         {
-          "src": "assets/images/ch-06/sc-03/sc-03-porte.png"
+          "id": "media-ch6-13",
+          "src": "assets/images/ch-06/sc-07/chat.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-13\"]",
+          "alt": "chat"
         },
         {
-          "src": "assets/images/ch-06/sc-03/sc-03-line-0001.png"
+          "id": "media-ch6-14",
+          "src": "assets/images/ch-06/sc-08/livre_1.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-14\"]",
+          "alt": "Livre, étape 1"
         },
         {
-          "src": "assets/images/ch-06/sc-03/sc-03-line-0002.png"
+          "id": "media-ch6-15",
+          "src": "assets/images/ch-06/sc-08/livre_2.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-15\"]",
+          "alt": "Livre, étape 2"
         },
         {
-          "src": "assets/images/ch-06/sc-03/sc-03-line-0003.png"
+          "id": "media-ch6-16",
+          "src": "assets/images/ch-06/sc-08/livre_3.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-16\"]",
+          "alt": "Livre, étape 3"
         },
         {
-          "src": "assets/images/ch-06/sc-03/sc-03-line-0004.png"
+          "id": "media-ch6-17",
+          "src": "assets/images/ch-06/sc-08/livre_4.png",
+          "cible": "#mmm-pizza [data-media=\"media-ch6-17\"]",
+          "alt": "Livre, étape 4"
         },
         {
-          "src": "assets/images/ch-06/sc-03/sc-03-line-0005.png"
-        },
-        {
-          "src": "assets/images/ch-06/sc-04/sc-04-pizza.png"
-        },
-        {
-          "src": "assets/images/ch-06/sc-05/sc-05-pointe-bas-droit.png"
-        },
-        {
-          "src": "assets/images/ch-06/sc-05/sc-05-pointe-bas-gauche.png"
-        },
-        {
-          "src": "assets/images/ch-06/sc-05/sc-05-pointe-droite.png"
-        },
-        {
-          "src": "assets/images/ch-06/sc-05/sc-05-pointe-gauche.png"
-        },
-        {
-          "src": "assets/images/ch-06/sc-05/sc-05-pointe-haut.png"
+          "id": "spritesheet-telephone",
+          "src": "assets/images/ch-06/sc-02/spritesheet.webp",
+          "cible": "#mmm-pizza .scene-ch06-02-spritesheet",
+          "type": "spritesheet"
         }
       ]
     }

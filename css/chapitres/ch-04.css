@@ -87,3 +87,160 @@
     font-size: clamp(1.1rem, 3.8vw, 1.5rem);
   }
 }
+
+/* Calques des nouvelles scènes de Sarah. */
+.scene-sarah:not(.scene-ch04-02):not(.scene-ch05-01):not(.scene-ch06-02) {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  margin: 2rem 0 2rem calc(50% - 50vw);
+  overflow: hidden;
+}
+.scene-sarah:not(.scene-ch04-02):not(.scene-ch05-01):not(.scene-ch06-02) .calque-sarah {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Scène 1 : un groupe par plat, avec son calque animé superposé. */
+.scene-ch04-01 .table-ch04,
+.scene-ch04-01 .assiette-ch04 {
+  position: absolute;
+  inset: 0;
+}
+.scene-ch04-01 .assiette-ch04 {
+  transform-origin: center center;
+}
+.scene-ch04-01 .assiette-ch04 img {
+  pointer-events: none;
+}
+
+/* Scène 5 : les lignes de choc couvrent tout le cadre, sans marges. */
+#le-grand-repas .scene-ch04-05 img[src$="sc-05-shock-lines.png"] {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Contours adoucis des illustrations de Sarah (chapitres 4 à 6). */
+#le-grand-repas .scene-sarah,
+#la-decouverte .scene-sarah,
+#mmm-pizza .scene-sarah {
+  --fondu-bord: 5%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent), linear-gradient(to bottom, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent), linear-gradient(to bottom, transparent, #000 var(--fondu-bord), #000 calc(100% - var(--fondu-bord)), transparent);
+  mask-composite: intersect;
+}
+/* Adoucir également les limites propres aux images cadrées en contain. */
+#le-grand-repas .scene-sarah img,
+#la-decouverte .scene-sarah img,
+#mmm-pizza .scene-sarah img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+/* Responsive — chapitres 4 à 6 uniquement. */
+:is(#le-grand-repas, #la-decouverte, #mmm-pizza) {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(24px, 4vw, 80px);
+}
+:is(#le-grand-repas, #la-decouverte, #mmm-pizza) p {
+  width: 100%;
+  max-width: 800px;
+  overflow-wrap: break-word;
+}
+:is(#le-grand-repas, #la-decouverte, #mmm-pizza) h2 {
+  overflow-wrap: break-word;
+}
+@media (min-width: 1920px) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p {
+    max-width: 1000px;
+    font-size: clamp(1.8rem, 1.5vw, 2.2rem);
+  }
+}
+@media (max-width: 1199px) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p {
+    font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+    margin-block: clamp(40px, 7vw, 75px);
+  }
+}
+@media (max-width: 767px) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) {
+    padding: 30px max(24px, env(safe-area-inset-right)) 65px max(24px, env(safe-area-inset-left));
+  }
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) h2 {
+    font-size: clamp(1.65rem, 6vw, 2.4rem);
+    margin-block: 35px 24px;
+  }
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p {
+    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+    line-height: 1.55;
+    margin-block: 36px;
+  }
+}
+/* Sur écran étroit ou vertical, conserver le cadre original des dessins
+   plutôt que de rogner les côtés pour remplir toute la hauteur. */
+@media (max-width: 1199px) and (max-aspect-ratio: 4/3), (max-width: 767px) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-block: clamp(20px, 5vw, 50px);
+  }
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah img {
+    object-fit: contain;
+    object-position: center;
+  }
+  #mmm-pizza .scene-ch06-02 .scene-ch06-02-phone,
+  #mmm-pizza .scene-ch06-02 .scene-ch06-02-spritesheet {
+    width: 100%;
+    height: 100%;
+  }
+  /* Les scènes épinglées restent au centre de l'écran pendant le défilement. */
+  #le-grand-repas .scene-ch04-01,
+  #le-grand-repas .scene-ch04-05,
+  #mmm-pizza .scene-ch06-08 {
+    height: 100vh;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
+}
+
+/* Cadrage mobile : même échelle pour tous les calques d'une scène. */
+@media (max-width: 767px), (max-width: 1199px) and (max-aspect-ratio: 4/3) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah {
+    height: clamp(260px, 85vw, 620px);
+    aspect-ratio: auto;
+    margin-block: 24px;
+  }
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah img {
+    object-fit: contain;
+  }
+  #la-decouverte .scene-ch05-02 .calque-sarah,
+  #mmm-pizza .scene-ch06-08 .calque-sarah {
+    width: 220%;
+    height: 220%;
+    inset: -60%;
+    max-width: none;
+    object-fit: contain;
+  }
+  #mmm-pizza .scene-ch06-02 .scene-ch06-02-phone,
+  #mmm-pizza .scene-ch06-02 .scene-ch06-02-spritesheet {
+    width: 160%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  #le-grand-repas .scene-ch04-05 .calque-sarah {
+    object-fit: contain;
+  }
+  #le-grand-repas .scene-ch04-05 img[src$="sc-05-shock-lines.png"] {
+    object-fit: contain;
+  }
+}
