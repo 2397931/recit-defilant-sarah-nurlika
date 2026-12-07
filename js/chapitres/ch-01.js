@@ -22,23 +22,38 @@ export function animate() {
 
   const responsive = gsap.matchMedia();
 
-  /* Sur mobile, afficher le paragraphe entier sans découpage des lignes. */
+  /* Sur mobile, révéler le texte ligne par ligne sans déplacement horizontal. */
   responsive.add("(max-width: 480px)", () => {
-    scenes.forEach(({ paragraphe: selecteur }) => {
-      const paragraphe = document.querySelector(selecteur);
-      if (!paragraphe || !paragraphe.textContent.trim()) return;
+      const textes = [];
+      scenes.forEach(({ paragraphe: selecteur }) => {
+        const paragraphe = document.querySelector(selecteur);
+          if (!paragraphe || !paragraphe.textContent.trim()) return;
 
-      gsap.from(paragraphe, {
-        opacity: 0,
-        duration: 0.4,
-        ease: "sine.out",
-        scrollTrigger: {
-          trigger: paragraphe,
-          start: "top 95%",
-          once: true
-        }
+          const texte = SplitText.create(paragraphe, {
+              type: "lines",
+              mask: "lines"
+          });
+          textes.push(texte);
+
+          gsap.fromTo(texte.lines, {
+              yPercent: 100,
+              opacity: 0
+          }, {
+              yPercent: 0,
+              opacity: 1,
+              stagger: 0.2,
+              duration: 0.6,
+              ease: "sine.out",
+              scrollTrigger: {
+                  trigger: paragraphe,
+                  start: "top 95%",
+                  end: "bottom top",
+                  toggleActions: "play reverse play reverse",
+                  invalidateOnRefresh: true
+              }
+          });
       });
-    });
+      return () => textes.forEach(texte => texte.revert());
   });
 
   /* Conserver les animations SplitText sur les autres écrans. */
