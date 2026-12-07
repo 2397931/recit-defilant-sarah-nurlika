@@ -20,58 +20,87 @@ export function animate() {
     { paragraphe: "#la-tradition #p3", scene: ".scene8", texteX: -400, imageX: 400 }
   ];
 
-  scenes.forEach(({ paragraphe: selecteur, scene, texteX, imageX }) => {
-    const paragraphe = document.querySelector(selecteur);
-    if (!paragraphe || !paragraphe.textContent.trim()) return;
+  const responsive = gsap.matchMedia();
 
-    /* Découpage du paragraphe en lignes animées */
-    const texte = SplitText.create(paragraphe, {
-      type: "lines",
-      mask: "lines"
+  /* Sur mobile, afficher le paragraphe entier sans découpage des lignes. */
+  responsive.add("(max-width: 480px)", () => {
+    scenes.forEach(({ paragraphe: selecteur }) => {
+      const paragraphe = document.querySelector(selecteur);
+      if (!paragraphe || !paragraphe.textContent.trim()) return;
+
+      gsap.from(paragraphe, {
+        opacity: 0,
+        duration: 0.4,
+        ease: "sine.out",
+        scrollTrigger: {
+          trigger: paragraphe,
+          start: "top 95%",
+          once: true
+        }
+      });
     });
-
-    /* Justifier toutes les lignes sauf la dernière sur les grands écrans */
-    texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
-
-    /* Les lignes sont cachées jusqu'à la zone de déclenchement */
-    gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
-
-    /* Synchronisation de la scène avec ScrollTrigger */
-    /*const animationTexte = gsap.timeline({
-      scrollTrigger: {
-        ...limitesScene(paragraphe, document.querySelector("#la-tradition " + scene)),
-      }
-    });*/
-    const illustration = document.querySelector("#la-tradition " + scene);
-    const limites = limitesScene(paragraphe, illustration);
-    const animationTexte = gsap.timeline({
-      scrollTrigger: limites
-    });
-
-    /* Limitation des déplacements sur les grands écrans pour garder chaque élément dans sa colonne. */
-    const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
-
-    /* Déplacer le paragraphe entier dans le sens opposé à son image. */
-    animationTexte.to(paragraphe, {
-      x: () => distance(texteX),
-      duration: 1.2,
-      ease: "sine.out"
-    }, 0);
-
-    /* Apparition progressive des lignes et disparition en sens inverse. */
-    animationTexte.to(texte.lines, {
-      yPercent: 0,
-      opacity: 1,
-      stagger: 0.2,
-      duration: 0.6,
-      ease: "sine.out"
-    }, 0);
-
-    /* ScrollTrigger synchronise le texte et son illustration. */
-    animationTexte.to(scene, {
-      x: () => distance(imageX),
-      duration: 1.2,
-      ease: "sine.out"
-    }, 0);
   });
+
+  /* Conserver les animations SplitText sur les autres écrans. */
+  responsive.add("(min-width: 480.01px)", () => {
+    const textes = [];
+    scenes.forEach(({ paragraphe: selecteur, scene, texteX, imageX }) => {
+      const paragraphe = document.querySelector(selecteur);
+      if (!paragraphe || !paragraphe.textContent.trim()) return;
+  
+      /* Découpage du paragraphe en lignes animées */
+      const texte = SplitText.create(paragraphe, {
+        type: "lines",
+        mask: "lines"
+      });
+  
+      textes.push(texte);
+
+      /* Justifier toutes les lignes sauf la dernière sur les grands écrans */
+      texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+  
+      /* Les lignes sont cachées jusqu'à la zone de déclenchement */
+      gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+  
+      /* Synchronisation de la scène avec ScrollTrigger */
+      /*const animationTexte = gsap.timeline({
+        scrollTrigger: {
+          ...limitesScene(paragraphe, document.querySelector("#la-tradition " + scene)),
+        }
+      });*/
+      const illustration = document.querySelector("#la-tradition " + scene);
+      const limites = limitesScene(paragraphe, illustration);
+      const animationTexte = gsap.timeline({
+        scrollTrigger: limites
+      });
+  
+      /* Limitation des déplacements sur les grands écrans pour garder chaque élément dans sa colonne. */
+      const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
+  
+      /* Déplacer le paragraphe entier dans le sens opposé à son image. */
+      animationTexte.to(paragraphe, {
+        x: () => distance(texteX),
+        duration: 1.2,
+        ease: "sine.out"
+      }, 0);
+  
+      /* Apparition progressive des lignes et disparition en sens inverse. */
+      animationTexte.to(texte.lines, {
+        yPercent: 0,
+        opacity: 1,
+        stagger: 0.2,
+        duration: 0.6,
+        ease: "sine.out"
+      }, 0);
+  
+      /* ScrollTrigger synchronise le texte et son illustration. */
+      animationTexte.to(scene, {
+        x: () => distance(imageX),
+        duration: 1.2,
+        ease: "sine.out"
+      }, 0);
+    });
+    return () => textes.forEach(texte => texte.revert());
+  });
+
 }
