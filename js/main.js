@@ -1,21 +1,3 @@
-/*
-import * as ch01 from "./js/chapitres/ch-01.js";
-import * as ch02 from "./js/chapitres/ch-02.js";
-import * as ch03 from "./js/chapitres/ch-03.js";
-import * as ch04 from "./js/chapitres/ch-04.js";
-import * as ch05 from "./js/chapitres/ch-05.js";
-import * as ch06 from "./js/chapitres/ch-06.js";
-
-import * as chap1 from "./css/chapitres/ch-01.css";
-import * as chap2 from "./css/chapitres/ch-02.css";
-import * as chap3 from "./css/chapitres/ch-03.css";
-import * as chap4 from "./css/chapitres/ch-04.css";
-import * as chap5 from "./css/chapitres/ch-05.css";
-import * as chap6 from "./css/chapitres/ch-06.css";
-*/
-
-
-
 import { obtenirIngredients } from "./chapitres/ch-02.js";
 import { animate as animateChapitre4 } from "./chapitres/ch-04.js";
 import { animate as animateChapitre5 } from "./chapitres/ch-05.js";
@@ -26,28 +8,32 @@ import { animate as animateChapitre1 } from "./chapitres/ch-01.js";
 import { animate as animateChapitre2 } from "./chapitres/ch-02.js";
 import { animate as animateChapitre3 } from "./chapitres/ch-03.js";
 
+/* Initialisation des extensions GSAP et de la barre de progression. */
 gsap.registerPlugin(ScrollTrigger, SplitText);
 window.bar = createProgressionBar();
 
-// Navigation Vue : même liste de chapitres que la barre de progression.
+/* Navigation Vue : même liste de chapitres que la barre de progression. */
 const chapitresNavigation = Array.from(document.querySelectorAll("#recit .chapitre")).map(section => ({
   id: section.id,
   titre: section.querySelector("h2").textContent
 }));
 window.nav = createNavigation(chapitresNavigation);
 
-// Charge les textes et les images des chapitres 1-3 du data.json et les affiche dans le HTML.
+/* Charge les textes et les images des chapitres 1-3 du data.json et les affiche dans le HTML. */
 async function chargerContenu() {
   const reponse = await fetch("./data/data.json");
   if (!reponse.ok) throw new Error("Impossible de charger data/data.json");
   const chapitres = await reponse.json();
 
+  chapitres.filter(c => c.responsable === "Nurlika").forEach(chapitre => {
+    /* Insertion des paragraphes selon leur identifiant dans le HTML. */
   chapitres.forEach(chapitre => {
     (chapitre.texte ?? []).forEach((texte, index) => {
       const paragraphe = document.querySelector("#" + chapitre.id + " #p" + (index + 1));
       if (paragraphe) paragraphe.textContent = texte;
     });
 
+    /* Chargement des médias et insertion des figures depuis data.json. */
     (chapitre.contenu?.medias ?? []).forEach(media => {
       if (media.cible) {
         const image = document.querySelector(media.cible);
@@ -150,6 +136,7 @@ obtenirIngredients();
 
 const contenuCharge = chargerContenu();
 
+/* Lancement des animations des chapitres 1 à 3 après le chargement du contenu. */
 contenuCharge
   .then(async () => {
     await document.fonts.ready;
@@ -166,6 +153,38 @@ contenuCharge
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
+animateChapitre4();
+animateChapitre5();
+animateChapitre6();
+
+/* Animation des titres lettre par lettre au défilement. */
+const titresChapitres = document.querySelectorAll(
+  "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
+  "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
+);
+titresChapitres.forEach(titre => {
+  const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
+  gsap.fromTo(split.chars,
+    { opacity: 0, y: 40, rotationX: -90 },
+    {
+      opacity: 1,
+      y: 0,
+      rotationX: 0,
+      duration: 0.6,
+      stagger: { each: 0.04, from: "start" },
+      ease: "elastic.out",
+      scrollTrigger: {
+        trigger: titre,
+        start: "top 80%",
+        end: "bottom 20%",
+        toggleActions: "play reverse play reverse"
+      }
+    }
+  );
+});
+
+
+
 
 function animerTitres() {
   const titresChapitres = document.querySelectorAll(

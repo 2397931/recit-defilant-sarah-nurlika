@@ -17,7 +17,7 @@
 
 <body>
 
-  <!-- BARRE DE PROGRESSION -->
+  <!-- Barre de progression Vue : hauteur et couleur liées au défilement. -->
   <div id="barre-progression" class="progression" :data-chapitre="chapitre">
     <div class="barre_progression" :style="{ height: (progress * 100) + '%' }"></div>
   </div>
@@ -41,7 +41,7 @@
   <main id="recit">
 
     <div class="scene1">
-      <!-- Image titre chatastrophe -->
+      <!-- Introduction : titre animé avec un spritesheet. -->
       <section class="intro-recit" id="titre-chatastrophe" data-chapitre="intro">
         <img src="./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png" alt="Titre animé Chatastrophe!"
           fetchpriority="high">
@@ -52,7 +52,7 @@
   CHAPITRES DE NURLIKA
   ================================== -->
 
-    <!-- Chapitre 1 : Nurlika -->
+    <!-- Chapitre 1 : paragraphes et spritesheets de la tradition. -->
     <section class="chapitre" id="la-tradition" data-chapitre="1">
       <h2>Chapitre 1 : La tradition</h2>
       <p id="p1"></p>
@@ -71,7 +71,7 @@
       </div>
     </section>
 
-    <!-- Chapitre 2 : Nurlika -->
+    <!-- Chapitre 2 : parallaxes, paragraphes et spritesheets de la préparation. -->
     <section class="chapitre" id="la-preparation" data-chapitre="2">
       <h2>Chapitre 2 : La préparation</h2>
       <p id="p1"></p>
@@ -106,7 +106,7 @@
       <div class="scene5-traces" role="img" aria-label="Animation du chat laissant des traces de pattes"></div>
     </section>
 
-    <!-- Chapitre 3 : Nurlika -->
+    <!-- Chapitre 3 : paragraphes et spritesheets du désastre. -->
     <section class="chapitre" id="le-desastre" data-chapitre="3">
       <h2>Chapitre 3 : Le désastre</h2>
       <p id="p1"></p>
