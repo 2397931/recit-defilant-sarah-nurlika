@@ -531,6 +531,10 @@
         overflow-wrap: break-word;
     }
 
+    #la-tradition p .line {
+    overflow: hidden;
+}
+
     .scene1 {
         min-height: 75svh;
         padding: 1rem 1rem 1rem 28px;
