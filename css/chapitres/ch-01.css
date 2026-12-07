@@ -504,7 +504,7 @@
     #la-tradition {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
+        gap: 3rem;
         width: 100%;
         padding: 0 1rem 5rem 28px;
         align-items: center;
@@ -524,9 +524,9 @@
         max-width: 100%;
         margin: 0;
         padding: 0;
-        font-size: clamp(1.05rem, 4.5vw, 1.3rem);
-        line-height: 1.6;
-        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.55;
+        text-align: left;
         text-align-last: left;
         overflow-wrap: break-word;
     }
@@ -555,19 +555,5 @@
     #la-tradition .media-nurlika {
         width: 100%;
         margin: 0;
-    }
-
-
-    #la-tradition p .ligne-justifiee {
-        display: block;
-        width: 100%;
-        text-align: justify;
-        text-align-last: justify;
-    }
-
-    #la-tradition p .ligne-finale,
-    #la-tradition p .ligne-justifiee+ :last-child:not(.ligne-justifiee) {
-        text-align: left;
-        text-align-last: left;
     }
 }
