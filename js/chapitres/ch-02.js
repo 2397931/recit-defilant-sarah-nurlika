@@ -160,22 +160,37 @@ export function animate() {
 
     const responsive = gsap.matchMedia();
 
-    /* Sur mobile, afficher le paragraphe entier sans découpage des lignes. */
+    /* Sur mobile, révéler le texte ligne par ligne sans déplacement horizontal. */
     responsive.add("(max-width: 480px)", () => {
+        const textes = [];
         paragraphes.forEach(paragraphe => {
-            if (!paragraphe.textContent.trim()) return;
+            if (!paragraphe || !paragraphe.textContent.trim()) return;
 
-            gsap.from(paragraphe, {
-                opacity: 0,
-                duration: 0.4,
+            const texte = SplitText.create(paragraphe, {
+                type: "lines",
+                mask: "lines"
+            });
+            textes.push(texte);
+
+            gsap.fromTo(texte.lines, {
+                yPercent: 100,
+                opacity: 0
+            }, {
+                yPercent: 0,
+                opacity: 1,
+                stagger: 0.2,
+                duration: 0.6,
                 ease: "sine.out",
                 scrollTrigger: {
                     trigger: paragraphe,
                     start: "top 95%",
-                    once: true
+                    end: "bottom top",
+                    toggleActions: "play reverse play reverse",
+                    invalidateOnRefresh: true
                 }
             });
         });
+        return () => textes.forEach(texte => texte.revert());
     });
 
     /* Conserver les animations SplitText sur les autres écrans. */
