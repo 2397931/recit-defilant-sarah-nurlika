@@ -46,28 +46,55 @@ async function chargerSpritesheet(numero) {
 /* Chargement des trois spritesheets et animation des paragraphes. */
 export function animate() {
     [1, 2, 3].forEach(numero => chargerSpritesheet(numero));
-    document.querySelectorAll("#le-desastre p").forEach((paragraphe) => {
-        if (!paragraphe.textContent.trim()) return;
-        /* Découpage et justification des lignes du paragraphe. */
-        const texte = SplitText.create(paragraphe, { type: "lines", mask: "lines" });
-        texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
-        texte.lines.at(-1)?.classList.add("ligne-finale");
-        /* Masquage initial des lignes avant leur apparition. */
-        gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
-        /* Création de la timeline liée aux limites de la scène. */
-        const animationTexte = gsap.timeline({
-            scrollTrigger: {
-                ...limitesScene(paragraphe, document.querySelector("#le-desastre .desastre-scene" + paragraphe.id.slice(1)))
-            }
+    const paragraphes = document.querySelectorAll("#le-desastre p");
+    const responsive = gsap.matchMedia();
+
+    /* Sur mobile, afficher le paragraphe entier sans découpage des lignes. */
+    responsive.add("(max-width: 480px)", () => {
+        paragraphes.forEach(paragraphe => {
+            if (!paragraphe.textContent.trim()) return;
+
+            gsap.from(paragraphe, {
+                opacity: 0,
+                duration: 0.4,
+                ease: "sine.out",
+                scrollTrigger: {
+                    trigger: paragraphe,
+                    start: "top 95%",
+                    once: true
+                }
+            });
         });
-        /* Déplacement opposé du texte et de son illustration sur grand écran. */
-        const numero = Number(paragraphe.id.slice(1));
-        if (numero >= 1 && numero <= 3) {
-            const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (numero === 2 ? -24 : 24) : 0;
-            animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
-            animationTexte.to("#le-desastre .desastre-scene" + numero, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
-        }
-        /* Révélation progressive et disparition inversée des lignes. */
-        animationTexte.to(texte.lines, { yPercent: 0, opacity: 1, stagger: 0.2, duration: 0.6, ease: "sine.out" }, 0);
+    });
+
+    /* Conserver les animations SplitText sur les autres écrans. */
+    responsive.add("(min-width: 480.01px)", () => {
+        const textes = [];
+        paragraphes.forEach((paragraphe) => {
+            if (!paragraphe.textContent.trim()) return;
+            /* Découpage et justification des lignes du paragraphe. */
+            const texte = SplitText.create(paragraphe, { type: "lines", mask: "lines" });
+            textes.push(texte);
+            texte.lines.slice(0, -1).forEach(ligne => ligne.classList.add("ligne-justifiee"));
+            texte.lines.at(-1)?.classList.add("ligne-finale");
+            /* Masquage initial des lignes avant leur apparition. */
+            gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+            /* Création de la timeline liée aux limites de la scène. */
+            const animationTexte = gsap.timeline({
+                scrollTrigger: {
+                    ...limitesScene(paragraphe, document.querySelector("#le-desastre .desastre-scene" + paragraphe.id.slice(1)))
+                }
+            });
+            /* Déplacement opposé du texte et de son illustration sur grand écran. */
+            const numero = Number(paragraphe.id.slice(1));
+            if (numero >= 1 && numero <= 3) {
+                const distance = () => window.matchMedia("(min-width: 1920px)").matches ? (numero === 2 ? -24 : 24) : 0;
+                animationTexte.to(paragraphe, { x: () => -distance(), duration: 1.2, ease: "sine.out" }, 0);
+                animationTexte.to("#le-desastre .desastre-scene" + numero, { x: distance, duration: 1.2, ease: "sine.out" }, 0);
+            }
+            /* Révélation progressive et disparition inversée des lignes. */
+            animationTexte.to(texte.lines, { yPercent: 0, opacity: 1, stagger: 0.2, duration: 0.6, ease: "sine.out" }, 0);
+        });
+        return () => textes.forEach(texte => texte.revert());
     });
 }
