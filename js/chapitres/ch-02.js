@@ -172,22 +172,31 @@ export function animate() {
             });
             textes.push(texte);
 
-            gsap.fromTo(texte.lines, {
-                yPercent: 100,
-                opacity: 0
-            }, {
+            /* Masquer les lignes avant l'entrée dans la zone. */
+            gsap.set(texte.lines, { yPercent: 100, opacity: 0 });
+
+            /* Jouer ou inverser l'animation selon la présence dans la zone. */
+            const animationTexte = gsap.timeline({ paused: true });
+            animationTexte.to(texte.lines, {
                 yPercent: 0,
                 opacity: 1,
                 stagger: 0.2,
                 duration: 0.6,
-                ease: "sine.out",
-                scrollTrigger: {
-                    trigger: paragraphe,
-                    start: "top 95%",
-                    end: "bottom top",
-                    toggleActions: "play reverse play reverse",
-                    invalidateOnRefresh: true
-                }
+                ease: "sine.out"
+            });
+
+            const actualiser = self => {
+                if (self.isActive) animationTexte.play();
+                else animationTexte.reverse();
+            };
+
+            ScrollTrigger.create({
+                trigger: paragraphe,
+                start: "top center",
+                end: "bottom top",
+                onToggle: actualiser,
+                onRefresh: actualiser,
+                onUpdate: actualiser
             });
         });
         return () => textes.forEach(texte => texte.revert());
