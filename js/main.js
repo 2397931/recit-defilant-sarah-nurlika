@@ -25,7 +25,7 @@ async function chargerContenu() {
   if (!reponse.ok) throw new Error("Impossible de charger data/data.json");
   const chapitres = await reponse.json();
 
-  chapitres.filter(c => c.responsable === "Nurlika").forEach(chapitre => {
+  
     /* Insertion des paragraphes selon leur identifiant dans le HTML. */
   chapitres.forEach(chapitre => {
     (chapitre.texte ?? []).forEach((texte, index) => {
