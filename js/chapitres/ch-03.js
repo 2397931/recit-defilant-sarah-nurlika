@@ -30,11 +30,11 @@ async function chargerSpritesheet(numero) {
                 const img = new Image();
                 img.onload = () => resolve(img);
                 img.onerror = reject;
-                img.src = "./assets/images/ch-03/sc-0" + numero + "/sc" + numero + "_" + String(i).padStart(4, "0") + ".png";
+                img.src = "./assets/images/ch-03/sc-0" + numero + "/sc" + numero + "_" + String(i).padStart(4, "0") + ".webp";
             });
             ctx.drawImage(image, (i % 4) * largeur, Math.floor(i / 4) * hauteur, largeur, hauteur);
         }
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp"));
         if (!blob) throw new Error("Spritesheet non généré");
         scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
         scene.classList.add("spritesheet-charge");

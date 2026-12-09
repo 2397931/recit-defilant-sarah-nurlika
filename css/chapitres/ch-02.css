@@ -459,7 +459,7 @@
     width: min(100%, 960px);
     aspect-ratio: 16 / 9;
     margin: 0 auto;
-    background-image: url("../../assets/images/ch-02/sc-03/sc3_0000.png");
+    background-image: url("../../assets/images/ch-02/sc-03/sc3_0000.webp");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -467,11 +467,11 @@
 }
 
 #la-preparation .scene4-chat {
-    background-image: url("../../assets/images/ch-02/sc-04/sc4_0000.png");
+    background-image: url("../../assets/images/ch-02/sc-04/sc4_0000.webp");
 }
 
 #la-preparation .scene5-traces {
-    background-image: url("../../assets/images/ch-02/sc-05/sc5_0000.png");
+    background-image: url("../../assets/images/ch-02/sc-05/sc5_0000.webp");
 }
 
 #la-preparation .scene3-cuisson.spritesheet-charge,

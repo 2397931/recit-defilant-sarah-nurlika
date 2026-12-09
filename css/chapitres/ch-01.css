@@ -49,7 +49,7 @@
     margin-inline: auto;
     overflow: hidden;
     scale: 1;
-    background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png");
+    background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.webp");
     background-size: 400% 400%;
     background-repeat: no-repeat;
     animation: animation-chatastrophe 1.3s steps(1, end) infinite;
@@ -132,7 +132,7 @@
     overflow: hidden;
     bottom: 15vw;
     scale: 0.8;
-    background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
+    background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.webp");
     background-repeat: no-repeat;
     background-size: 400% 400%;
     animation: livre-mains 1.3s steps(1, end) infinite;

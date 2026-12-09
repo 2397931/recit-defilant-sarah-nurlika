@@ -55,15 +55,15 @@
 
 /* Images initiales des scènes avant le chargement des spritesheets. */
 #le-desastre .desastre-scene1 {
-    background-image: url("../../assets/images/ch-03/sc-01/sc1_0000.png");
+    background-image: url("../../assets/images/ch-03/sc-01/sc1_0000.webp");
 }
 
 #le-desastre .desastre-scene2 {
-    background-image: url("../../assets/images/ch-03/sc-02/sc2_0000.png");
+    background-image: url("../../assets/images/ch-03/sc-02/sc2_0000.webp");
 }
 
 #le-desastre .desastre-scene3 {
-    background-image: url("../../assets/images/ch-03/sc-03/sc3_0000.png");
+    background-image: url("../../assets/images/ch-03/sc-03/sc3_0000.webp");
 }
 
 #le-desastre .desastre-sprite.spritesheet-charge {

@@ -13,13 +13,13 @@
       "medias": [
         {
           "id": "ch01-intro",
-          "src": "./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png",
+          "src": "./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.webp",
           "cible": ".intro-recit img",
           "alt": "Image animée du titre Chatastrophe"
         },
         {
           "id": "ch01-sc04",
-          "src": "./assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png",
+          "src": "./assets/images/ch-01/sc-04/spritesheet-ch1_sc4.webp",
           "cible": ".scene4 img",
           "alt": "Spritesheet du livre passé d'une main à une autre"
         },
@@ -55,31 +55,31 @@
       "medias": [
         {
           "id": "ch02-fond",
-          "src": "./assets/images/ch-02/sc-01/c50000.png",
+          "src": "./assets/images/ch-02/sc-01/c50000.webp",
           "cible": ".parallax-arriere img",
           "alt": "Calque d'arrière-plan"
         },
         {
           "id": "ch02-milieu3",
-          "src": "./assets/images/ch-02/sc-01/c40000.png",
+          "src": "./assets/images/ch-02/sc-01/c40000.webp",
           "cible": ".parallax-milieu3 img",
           "alt": "Calque intermédiaire 3"
         },
         {
           "id": "ch02-milieu2",
-          "src": "./assets/images/ch-02/sc-01/c30000.png",
+          "src": "./assets/images/ch-02/sc-01/c30000.webp",
           "cible": ".parallax-milieu2 img",
           "alt": "Calque intermédiaire 2"
         },
         {
           "id": "ch02-milieu1",
-          "src": "./assets/images/ch-02/sc-01/c20000.png",
+          "src": "./assets/images/ch-02/sc-01/c20000.webp",
           "cible": ".parallax-milieu1 img",
           "alt": "Calque intermédiaire 1"
         },
         {
           "id": "ch02-avant",
-          "src": "./assets/images/ch-02/sc-01/c10000.png",
+          "src": "./assets/images/ch-02/sc-01/c10000.webp",
           "cible": ".parallax-avant img",
           "alt": "Calque de premier plan"
         }
