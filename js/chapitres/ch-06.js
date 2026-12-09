@@ -52,7 +52,7 @@ export function animate() {
       trigger: scene,
       start: "top bottom",
       end: "bottom top",
-      onToggle: self => self.isActive ? animation.play() : animation.pause()
+      onToggle: self => self.isActive ? animation.play() : animation.pause(0)
     });
 
     // Seule l'opacité de la scène dépend de l'entrée dans l'écran.
@@ -90,7 +90,8 @@ export function animate() {
       invalidateOnRefresh: true,
       onUpdate: self => afficher(Math.min(images.length - 1, Math.floor(self.progress * images.length))),
       onLeave: () => afficher(images.length - 1),
-      onLeaveBack: () => afficher(0)
+      onLeaveBack: () => afficher(0),
+      onRefresh: self => afficher(Math.min(images.length - 1, Math.floor(self.progress * images.length)))
     });
   }
 }

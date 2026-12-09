@@ -30,7 +30,7 @@ export function animate() {
         pin: true,
         pinSpacing: true,
         invalidateOnRefresh: true,
-        scrub: 0.4
+        scrub: true
       }
     });
     assiettes.forEach((assiette, index) => {
@@ -94,7 +94,7 @@ export function animate() {
         scrollTrigger: {
           trigger: scene5,
           start: "top 60%",
-          once: true
+          toggleActions: "restart none none reset"
         }
       })
       .set(lignes, { scale: 1.04 })
@@ -104,7 +104,7 @@ export function animate() {
       .to(lignes, { x: 0, scale: 1, duration: 0.12, ease: "power2.out" });
     }
     const reactions = scene5.querySelectorAll(".ew-ch04");
-    gsap.set(reactions, { xPercent: -35, autoAlpha: 0 });
+    gsap.set(reactions, { xPercent: -8, autoAlpha: 0 });
     const glissement = gsap.timeline({
       scrollTrigger: {
         trigger: scene5,
@@ -113,7 +113,7 @@ export function animate() {
         pin: true,
         pinSpacing: true,
         invalidateOnRefresh: true,
-        scrub: 0.4
+        scrub: true
       }
     });
     reactions.forEach((reaction, index) => {
