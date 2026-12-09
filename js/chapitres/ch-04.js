@@ -21,12 +21,12 @@ export function animate() {
   const repas = document.querySelector(".scene-ch04-01");
   if (repas) {
     const assiettes = repas.querySelectorAll(".assiette-ch04");
-    gsap.set(assiettes, { scale: 0.65, autoAlpha: 0 });
+    
     const apparition = gsap.timeline({
       scrollTrigger: {
         trigger: repas,
-        start: () => window.innerWidth < 768 ? "center center" : "top top",
-        end: () => "+=" + (window.innerWidth < 768 ? Math.round(window.innerHeight * 0.85) : 1200),
+        start: () => window.innerWidth <= 800 ? "center center" : "top top",
+        end: () => "+=" + (window.innerWidth <= 800 ? Math.round(window.innerHeight * 1.25) : 1200),
         pin: true,
         pinSpacing: true,
         invalidateOnRefresh: true,
@@ -34,7 +34,7 @@ export function animate() {
       }
     });
     assiettes.forEach((assiette, index) => {
-      apparition.to(assiette, {
+      apparition.fromTo(assiette, { scale: 0.65, autoAlpha: 0 }, {
         scale: 1,
         autoAlpha: 1,
         duration: 0.6,
@@ -108,8 +108,8 @@ export function animate() {
     const glissement = gsap.timeline({
       scrollTrigger: {
         trigger: scene5,
-        start: () => window.innerWidth < 768 ? "center center" : "top top",
-        end: () => "+=" + (window.innerWidth < 768 ? Math.round(window.innerHeight * 0.85) : 1000),
+        start: () => window.innerWidth <= 800 ? "center center" : "top top",
+        end: () => "+=" + (window.innerWidth <= 800 ? Math.round(window.innerHeight * 0.85) : 1000),
         pin: true,
         pinSpacing: true,
         invalidateOnRefresh: true,
