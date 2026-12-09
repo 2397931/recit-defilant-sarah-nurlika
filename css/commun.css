@@ -188,17 +188,15 @@ body {
 }
 .menu-burger:focus-visible { outline: 2px solid white; }
 
-/* Dernière couche responsive commune, après les styles des chapitres. */
+/* Responsive mobile — chapitres 4 à 6 de Sarah uniquement. */
 @media (max-width: 800px) {
-  html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
-  .progression { width: 5px; }
-  #recit .chapitre { padding-inline: 16px; }
-  #recit .chapitre h2 {
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) { padding-inline: 16px; }
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) h2 {
     font-size: clamp(24px, 5.5vw, 32px);
     line-height: 1.2;
     margin: 32px auto 24px;
   }
-  #recit .chapitre p {
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p {
     position: relative; inset: auto;
     width: 100%; max-width: 100%;
     padding: 0; margin: 24px auto;
@@ -206,34 +204,19 @@ body {
     text-align: center; text-align-last: center;
     overflow-wrap: break-word;
   }
-  #recit .chapitre p, #recit .chapitre p * {
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p, #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p * {
     opacity: 1 !important; visibility: visible !important;
     transform: none !important;
   }
-  #recit .chapitre p .line { text-align: center; }
-  #recit #la-preparation .preparation-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  #recit #la-preparation .preparation-layout .scene-parallax {
-    min-height: 0; height: 65vw;
-  }
-  #recit :is(#la-tradition, #le-desastre) {
-    display: block;
-  }
-  #recit #la-tradition :is(.scene4,.scene7,.scene8),
-  #recit #le-desastre :is(.desastre-scene1,.desastre-scene2,.desastre-scene3) {
-    width: 100%; height: auto; aspect-ratio: 16 / 9;
-    inset: auto; scale: 1; margin: 16px auto;
-  }
-  #recit .chapitre .scene-sarah {
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p .line { text-align: center; }
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah {
     position: relative;
     width: 100vw; height: min(95vw, 65svh);
     aspect-ratio: auto;
     margin: 16px 0 16px calc(50% - 50vw);
     overflow: hidden;
   }
-  #recit .chapitre .scene-sarah .calque-sarah {
+  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah .calque-sarah {
     position: absolute; inset: 0; width: 100%; height: 100%;
     max-width: none; object-fit: contain; object-position: center;
   }
