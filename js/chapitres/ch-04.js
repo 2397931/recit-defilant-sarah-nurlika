@@ -4,10 +4,10 @@ export function animate() {
 
   paragraphes.forEach((paragraphe, index) => {
     gsap.from(paragraphe, {
-      x: index % 2 === 0 ? -80 : 80,
-      y: 25,
+      x: () => (index % 2 === 0 ? -1 : 1) * (window.innerWidth <= 800 ? 16 : 80),
+      y: () => window.innerWidth <= 800 ? 12 : 25,
       opacity: 0,
-      duration: 1,
+      duration: window.innerWidth <= 800 ? 0.55 : 1,
       ease: "power2.out",
       scrollTrigger: {
         trigger: paragraphe,
