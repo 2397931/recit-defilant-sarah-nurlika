@@ -125,7 +125,7 @@ function animerCalquesSarah() {
         }
         if (animation) animation.play();
       } else if (animation) {
-        animation.pause();
+        animation.pause(0);
       }
     }, { rootMargin: "200px 0px" });
     observer.observe(scene);
@@ -153,38 +153,6 @@ contenuCharge
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   })
   .catch(erreur => console.error("Chargement du récit :", erreur));
-animateChapitre4();
-animateChapitre5();
-animateChapitre6();
-
-/* Animation des titres lettre par lettre au défilement. */
-const titresChapitres = document.querySelectorAll(
-  "#la-tradition h2, #la-preparation h2, #le-desastre h2, " +
-  "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
-);
-titresChapitres.forEach(titre => {
-  const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
-  gsap.fromTo(split.chars,
-    { opacity: 0, y: 40, rotationX: -90 },
-    {
-      opacity: 1,
-      y: 0,
-      rotationX: 0,
-      duration: 0.6,
-      stagger: { each: 0.04, from: "start" },
-      ease: "elastic.out",
-      scrollTrigger: {
-        trigger: titre,
-        start: "top 80%",
-        end: "bottom 20%",
-        toggleActions: "play reverse play reverse"
-      }
-    }
-  );
-});
-
-
-
 
 function animerTitres() {
   const titresChapitres = document.querySelectorAll(
@@ -192,7 +160,6 @@ function animerTitres() {
     "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
   );
   titresChapitres.forEach(titre => {
-    const titreFinal = titre.closest("#la-decouverte, #mmm-pizza");
     const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
     gsap.fromTo(split.chars,
       { opacity: 0, y: 40, rotationX: -90 },
@@ -207,7 +174,7 @@ function animerTitres() {
           trigger: titre,
           start: "top 80%",
           end: "bottom 20%",
-          toggleActions: titreFinal ? "play none none none" : "play reverse play reverse",
+          toggleActions: "play none none reverse",
           invalidateOnRefresh: true
         }
       }
