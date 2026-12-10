@@ -1,5 +1,4 @@
-/* Mesurer toute la scène (texte et illustration), même sur les petits écrans. */
-/* Les deux limites utilisent le même repère au centre de la fenêtre. */
+/* Mesure le texte et illustration, même sur les petits écrans. */
 function limitesScene(paragraphe, illustration) {
     const elements = [paragraphe, illustration].filter(Boolean);
     const rectangles = () => elements.map(element => element.getBoundingClientRect());
