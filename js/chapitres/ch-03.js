@@ -15,7 +15,8 @@ function limitesScene(paragraphe, illustration) {
 /* Assembler les 13 images de chaque scène dans une grille 4 × 4. */
 async function chargerSpritesheet(numero) {
     const scene = document.querySelector("#le-desastre .desastre-scene" + numero);
-    if (!scene) return;
+    if (!scene || !scene.dataset.frames) return;
+    const frames = scene.dataset.frames.split("|");
     try {
         const canvas = document.createElement("canvas");
         /* Résolution adaptée aux spritesheets pour limiter la mémoire utilisée. */
@@ -24,12 +25,12 @@ async function chargerSpritesheet(numero) {
         canvas.width = largeur * 4;
         canvas.height = hauteur * 4;
         const ctx = canvas.getContext("2d");
-        for (let i = 0; i < 13; i++) {
+        for (let i = 0; i < frames.length; i++) {
             const image = await new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => resolve(img);
                 img.onerror = reject;
-                img.src = "./assets/images/ch-03/sc-0" + numero + "/sc" + numero + "_" + String(i).padStart(4, "0") + ".webp";
+                img.src = frames[i];
             });
             ctx.drawImage(image, (i % 4) * largeur, Math.floor(i / 4) * hauteur, largeur, hauteur);
         }

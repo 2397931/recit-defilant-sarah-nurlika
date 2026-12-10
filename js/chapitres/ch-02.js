@@ -53,9 +53,10 @@ export function obtenirIngredients() {
 }
 
 /* Assembler les 13 images originales en spritesheet dans le navigateur. */
-async function chargerSpritesheet(selecteur, dossier, prefixe) {
+async function chargerSpritesheet(selecteur) {
     const scene = document.querySelector(selecteur);
-    if (!scene) return;
+    if (!scene || !scene.dataset.frames) return;
+    const frames = scene.dataset.frames.split("|");
     try {
         /* Adaptation de la résolution du spritesheet selon la largeur de l'écran. */
         const mobile = window.matchMedia("(max-width: 800px)").matches;
@@ -65,12 +66,12 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
         canvas.width = largeur * 4;
         canvas.height = hauteur * 4;
         const ctx = canvas.getContext("2d");
-        for (let i = 0; i < 13; i++) {
+        for (let i = 0; i < frames.length; i++) {
             const image = await new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => resolve(img);
                 img.onerror = reject;
-                img.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".webp";
+                img.src = frames[i];
             });
             ctx.drawImage(image, (i % 4) * largeur, Math.floor(i / 4) * hauteur, largeur, hauteur);
         }
@@ -80,14 +81,14 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
         scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
         scene.classList.add("spritesheet-charge");
     } catch (erreur) {
-        console.error("Impossible de charger le spritesheet " + dossier, erreur);
+        console.error("Impossible de charger le spritesheet " + selecteur, erreur);
     }
 }
 
 export function animate() {
-    chargerSpritesheet("#la-preparation .scene3-cuisson", "sc-03", "sc3_");
-    chargerSpritesheet("#la-preparation .scene4-chat", "sc-04", "sc4_");
-    chargerSpritesheet("#la-preparation .scene5-traces", "sc-05", "sc5_");
+    chargerSpritesheet("#la-preparation .scene3-cuisson");
+    chargerSpritesheet("#la-preparation .scene4-chat");
+    chargerSpritesheet("#la-preparation .scene5-traces");
     /* Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone. */
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
 
