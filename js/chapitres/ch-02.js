@@ -1,5 +1,4 @@
-/* Mesurer toute la scène (texte et illustration), même sur les petits écrans. */
-/* Les deux limites utilisent le même repère au centre de la fenêtre. */
+/* Mesure le texte et illustration, même sur les petits écrans. */
 function limitesScene(paragraphe, illustration) {
     const elements = [paragraphe, illustration].filter(Boolean);
     const rectangles = () => elements.map(element => element.getBoundingClientRect());
@@ -15,49 +14,49 @@ function limitesScene(paragraphe, illustration) {
 
 /* Chapitre 2 - Scène 2 : préparation des pâtes */
 async function chargerIngredients() {
-  try {
-    const reponse = await fetch("https://exactcup.github.io/api/v1/ingredients.json");
-    if (!reponse.ok) {
-      throw new Error("Erreur API (" + reponse.status + ")");
+    try {
+        const reponse = await fetch("https://exactcup.github.io/api/v1/ingredients.json");
+        if (!reponse.ok) {
+            throw new Error("Erreur API (" + reponse.status + ")");
+        }
+        const data = await reponse.json();
+        console.log(data);
+
+        const farine = data.ingredients[0];
+        const huile = data.ingredients[22];
+
+        console.log("Farine :", farine.grams_per_us_cup, "g/tasse");
+        console.log("Huile d'olive :", huile.grams_per_us_tablespoon, "g/cuillère à soupe");
+        console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
+    } catch (erreur) {
+        console.error("Erreur API :", erreur);
+        console.log("Données hors ligne");
+        console.log("Farine :", 120, "g/tasse");
+        console.log("Huile d'olive :", 13.5, "g/cuillère à soupe");
+        console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
     }
-    const data = await reponse.json();
-    console.log(data);
-
-    const farine = data.ingredients[0];
-    const huile = data.ingredients[22];
-
-    console.log("Farine :", farine.grams_per_us_cup, "g/tasse");
-    console.log("Huile d'olive :", huile.grams_per_us_tablespoon, "g/cuillère à soupe");
-    console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
-  } catch (erreur) {
-    console.error("Erreur API :", erreur);
-    /* Valeurs de secours relevées le 26 novembre 2026. */
-    console.log("Données hors ligne");
-    console.log("Farine :", 120, "g/tasse");
-    console.log("Huile d'olive :", 13.5, "g/cuillère à soupe");
-    console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
-  }
 }
 
 /* Déclenchement de la requête API à proximité du paragraphe. */
 export function obtenirIngredients() {
-  const scene = document.querySelector("#la-preparation #p2");
-  if (!scene) return;
+    const scene = document.querySelector("#la-preparation #p2");
+    if (!scene) return;
 
-  const observateur = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      observateur.disconnect();
-      chargerIngredients();
-    }
-  }, { rootMargin: "200px 0px", threshold: 0 });
+    const observateur = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            observateur.disconnect();
+            chargerIngredients();
+        }
+    }, { rootMargin: "200px 0px", threshold: 0 });
 
-  observateur.observe(scene);
+    observateur.observe(scene);
 }
 
 /* Assembler les 13 images originales en spritesheet dans le navigateur. */
-async function chargerSpritesheet(selecteur, dossier, prefixe) {
+async function chargerSpritesheet(selecteur) {
     const scene = document.querySelector(selecteur);
-    if (!scene) return;
+    if (!scene || !scene.dataset.frames) return;
+    const frames = scene.dataset.frames.split("|");
     try {
         /* Adaptation de la résolution du spritesheet selon la largeur de l'écran. */
         const mobile = window.matchMedia("(max-width: 800px)").matches;
@@ -67,29 +66,29 @@ async function chargerSpritesheet(selecteur, dossier, prefixe) {
         canvas.width = largeur * 4;
         canvas.height = hauteur * 4;
         const ctx = canvas.getContext("2d");
-        for (let i = 0; i < 13; i++) {
+        for (let i = 0; i < frames.length; i++) {
             const image = await new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => resolve(img);
                 img.onerror = reject;
-                img.src = "./assets/images/ch-02/" + dossier + "/" + prefixe + String(i).padStart(4, "0") + ".png";
+                img.src = frames[i];
             });
             ctx.drawImage(image, (i % 4) * largeur, Math.floor(i / 4) * hauteur, largeur, hauteur);
         }
         /* Conversion du canvas en image et activation de l'animation CSS. */
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp"));
         if (!blob) throw new Error("Spritesheet non généré");
         scene.style.backgroundImage = 'url("' + URL.createObjectURL(blob) + '")';
         scene.classList.add("spritesheet-charge");
     } catch (erreur) {
-        console.error("Impossible de charger le spritesheet " + dossier, erreur);
+        console.error("Impossible de charger le spritesheet " + selecteur, erreur);
     }
 }
 
 export function animate() {
-    chargerSpritesheet("#la-preparation .scene3-cuisson", "sc-03", "sc3_");
-    chargerSpritesheet("#la-preparation .scene4-chat", "sc-04", "sc4_");
-    chargerSpritesheet("#la-preparation .scene5-traces", "sc-05", "sc5_");
+    chargerSpritesheet("#la-preparation .scene3-cuisson");
+    chargerSpritesheet("#la-preparation .scene4-chat");
+    chargerSpritesheet("#la-preparation .scene5-traces");
     /* Animation SplitText des paragraphes du chapitre 2, chacun dans sa propre zone. */
     const paragraphes = document.querySelectorAll("#la-preparation #p2, #la-preparation #p3, #la-preparation #p4, #la-preparation #p5, #la-preparation #p6");
 
@@ -100,7 +99,7 @@ export function animate() {
         const frames = gsap.utils.toArray(scene2.querySelectorAll(".frame-scene2"));
 
         if (zoneImages && frames.length) {
-            /* Les fichiers 1/4 et 2/3 sont identiques : les positions rendent */
+
             /* chaque étape visible même avec seulement deux poses différentes. */
             const poses = [
                 { x: -65, y: 45, rotation: -7, scale: 0.88 },
@@ -134,7 +133,7 @@ export function animate() {
                 }
             });
 
-            /* Ordre demandé : 0001, 0002, 0004, 0003. */
+
             /* La deuxième image apparaît vers le milieu de la section. */
             const ordreFrames = [0, 1, 3, 2];
             const actualiser = progression => {

@@ -49,7 +49,6 @@
     margin-inline: auto;
     overflow: hidden;
     scale: 1;
-    background-image: url("../../assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png");
     background-size: 400% 400%;
     background-repeat: no-repeat;
     animation: animation-chatastrophe 1.3s steps(1, end) infinite;
@@ -132,7 +131,6 @@
     overflow: hidden;
     bottom: 15vw;
     scale: 0.8;
-    background-image: url("../../assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png");
     background-repeat: no-repeat;
     background-size: 400% 400%;
     animation: livre-mains 1.3s steps(1, end) infinite;
@@ -214,7 +212,6 @@
     margin-inline: auto;
     overflow: hidden;
     scale: 1;
-    background-image: url("../../assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp");
     background-repeat: no-repeat;
     background-size: 400% 400%;
     animation: scene7-images 1.3s steps(1, end) infinite;
@@ -295,7 +292,6 @@
     overflow: hidden;
     bottom: 15vw;
     scale: 0.8;
-    background-image: url("../../assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp");
     background-repeat: no-repeat;
     background-size: 400% 400%;
     animation: pere-livre 1.3s steps(1, end) infinite;
@@ -519,10 +515,10 @@
     #la-tradition p {
         position: relative;
         top: 0;
-        width: 100%;
+        width: 85%;
         min-width: 0;
         max-width: 100%;
-        margin: 0;
+        margin: 0 auto;
         padding: 0;
         font-size: 17px;
         line-height: 1.55;

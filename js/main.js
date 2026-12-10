@@ -42,7 +42,13 @@ async function chargerContenu() {
           return;
         }
         if (media.type === "spritesheet") {
-          image.style.backgroundImage = 'url("./' + media.src + '")';
+          image.style.backgroundImage = 'url("' + media.src + '")';
+          if (media.frames) image.dataset.frames = media.frames.join("|");
+          const illustration = image.querySelector("img");
+          if (illustration) {
+            illustration.src = media.src;
+            illustration.alt = media.alt ?? "";
+          }
           return;
         }
         image.src = "./" + media.src;

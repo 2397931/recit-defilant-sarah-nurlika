@@ -13,27 +13,31 @@
       "medias": [
         {
           "id": "ch01-intro",
-          "src": "./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.png",
-          "cible": ".intro-recit img",
-          "alt": "Image animée du titre Chatastrophe"
+          "src": "./assets/images/ch-01/sc-01/spritesheet-ch-1_sc1.webp",
+          "cible": ".intro-recit",
+          "alt": "Image animée du titre Chatastrophe",
+          "type": "spritesheet"
         },
         {
           "id": "ch01-sc04",
-          "src": "./assets/images/ch-01/sc-04/spritesheet-ch1_sc4.png",
-          "cible": ".scene4 img",
-          "alt": "Spritesheet du livre passé d'une main à une autre"
+          "src": "./assets/images/ch-01/sc-04/spritesheet-ch1_sc4.webp",
+          "cible": ".scene4",
+          "alt": "Spritesheet du livre passé d'une main à une autre",
+          "type": "spritesheet"
         },
         {
           "id": "ch01-sc07",
           "src": "./assets/images/ch-01/sc-07/spritesheet-ch1_sc7.webp",
-          "cible": ".scene7 img",
-          "alt": "Spritesheet du livre ouvert"
+          "cible": ".scene7",
+          "alt": "Spritesheet du livre ouvert",
+          "type": "spritesheet"
         },
         {
           "id": "ch01-sc08",
           "src": "./assets/images/ch-01/sc-08/spritesheet-ch1_sc8.webp",
-          "cible": ".scene8 img",
-          "alt": "Spritesheet du père qui retrace les mots dans le livre"
+          "cible": ".scene8",
+          "alt": "Spritesheet du père qui retrace les mots dans le livre",
+          "type": "spritesheet"
         }
       ]
     }
@@ -55,33 +59,120 @@
       "medias": [
         {
           "id": "ch02-fond",
-          "src": "./assets/images/ch-02/sc-01/c50000.png",
+          "src": "./assets/images/ch-02/sc-01/c50000.webp",
           "cible": ".parallax-arriere img",
           "alt": "Calque d'arrière-plan"
         },
         {
           "id": "ch02-milieu3",
-          "src": "./assets/images/ch-02/sc-01/c40000.png",
+          "src": "./assets/images/ch-02/sc-01/c40000.webp",
           "cible": ".parallax-milieu3 img",
           "alt": "Calque intermédiaire 3"
         },
         {
           "id": "ch02-milieu2",
-          "src": "./assets/images/ch-02/sc-01/c30000.png",
+          "src": "./assets/images/ch-02/sc-01/c30000.webp",
           "cible": ".parallax-milieu2 img",
           "alt": "Calque intermédiaire 2"
         },
         {
           "id": "ch02-milieu1",
-          "src": "./assets/images/ch-02/sc-01/c20000.png",
+          "src": "./assets/images/ch-02/sc-01/c20000.webp",
           "cible": ".parallax-milieu1 img",
           "alt": "Calque intermédiaire 1"
         },
         {
           "id": "ch02-avant",
-          "src": "./assets/images/ch-02/sc-01/c10000.png",
+          "src": "./assets/images/ch-02/sc-01/c10000.webp",
           "cible": ".parallax-avant img",
           "alt": "Calque de premier plan"
+        },
+        {
+          "id": "ch02-sc02-1",
+          "src": "./assets/images/ch-02/sc-02/sc2_0001.webp",
+          "cible": "#la-preparation .frame-scene2:nth-child(1)",
+          "alt": "Animation du chat"
+        },
+        {
+          "id": "ch02-sc02-2",
+          "src": "./assets/images/ch-02/sc-02/sc2_0002.webp",
+          "cible": "#la-preparation .frame-scene2:nth-child(2)",
+          "alt": ""
+        },
+        {
+          "id": "ch02-sc02-3",
+          "src": "./assets/images/ch-02/sc-02/sc2_0003.webp",
+          "cible": "#la-preparation .frame-scene2:nth-child(3)",
+          "alt": ""
+        },
+        {
+          "id": "ch02-sc02-4",
+          "src": "./assets/images/ch-02/sc-02/sc2_0004.webp",
+          "cible": "#la-preparation .frame-scene2:nth-child(4)",
+          "alt": ""
+        },
+        {
+          "id": "ch02-sc03",
+          "type": "spritesheet",
+          "cible": "#la-preparation .scene3-cuisson",
+          "src": "./assets/images/ch-02/sc-03/sc3_0000.webp",
+          "frames": [
+            "./assets/images/ch-02/sc-03/sc3_0000.webp",
+            "./assets/images/ch-02/sc-03/sc3_0001.webp",
+            "./assets/images/ch-02/sc-03/sc3_0002.webp",
+            "./assets/images/ch-02/sc-03/sc3_0003.webp",
+            "./assets/images/ch-02/sc-03/sc3_0004.webp",
+            "./assets/images/ch-02/sc-03/sc3_0005.webp",
+            "./assets/images/ch-02/sc-03/sc3_0006.webp",
+            "./assets/images/ch-02/sc-03/sc3_0007.webp",
+            "./assets/images/ch-02/sc-03/sc3_0008.webp",
+            "./assets/images/ch-02/sc-03/sc3_0009.webp",
+            "./assets/images/ch-02/sc-03/sc3_0010.webp",
+            "./assets/images/ch-02/sc-03/sc3_0011.webp",
+            "./assets/images/ch-02/sc-03/sc3_0012.webp"
+          ]
+        },
+        {
+          "id": "ch02-sc04",
+          "type": "spritesheet",
+          "cible": "#la-preparation .scene4-chat",
+          "src": "./assets/images/ch-02/sc-04/sc4_0000.webp",
+          "frames": [
+            "./assets/images/ch-02/sc-04/sc4_0000.webp",
+            "./assets/images/ch-02/sc-04/sc4_0001.webp",
+            "./assets/images/ch-02/sc-04/sc4_0002.webp",
+            "./assets/images/ch-02/sc-04/sc4_0003.webp",
+            "./assets/images/ch-02/sc-04/sc4_0004.webp",
+            "./assets/images/ch-02/sc-04/sc4_0005.webp",
+            "./assets/images/ch-02/sc-04/sc4_0006.webp",
+            "./assets/images/ch-02/sc-04/sc4_0007.webp",
+            "./assets/images/ch-02/sc-04/sc4_0008.webp",
+            "./assets/images/ch-02/sc-04/sc4_0009.webp",
+            "./assets/images/ch-02/sc-04/sc4_0010.webp",
+            "./assets/images/ch-02/sc-04/sc4_0011.webp",
+            "./assets/images/ch-02/sc-04/sc4_0012.webp"
+          ]
+        },
+        {
+          "id": "ch02-sc05",
+          "type": "spritesheet",
+          "cible": "#la-preparation .scene5-traces",
+          "src": "./assets/images/ch-02/sc-05/sc5_0000.webp",
+          "frames": [
+            "./assets/images/ch-02/sc-05/sc5_0000.webp",
+            "./assets/images/ch-02/sc-05/sc5_0001.webp",
+            "./assets/images/ch-02/sc-05/sc5_0002.webp",
+            "./assets/images/ch-02/sc-05/sc5_0003.webp",
+            "./assets/images/ch-02/sc-05/sc5_0004.webp",
+            "./assets/images/ch-02/sc-05/sc5_0005.webp",
+            "./assets/images/ch-02/sc-05/sc5_0006.webp",
+            "./assets/images/ch-02/sc-05/sc5_0007.webp",
+            "./assets/images/ch-02/sc-05/sc5_0008.webp",
+            "./assets/images/ch-02/sc-05/sc5_0009.webp",
+            "./assets/images/ch-02/sc-05/sc5_0010.webp",
+            "./assets/images/ch-02/sc-05/sc5_0011.webp",
+            "./assets/images/ch-02/sc-05/sc5_0012.webp"
+          ]
         }
       ]
     }
@@ -97,7 +188,71 @@
       "Après avoir terminé la préparation du repas, le père nettoya son espace de travail et attendit patiemment que tout soit prêt. Pendant ce temps, les membres de la famille commencèrent à mettre la table, disposant les assiettes, les verres et les ustensiles. Une délicieuse odeur commençait à remplir la cuisine et le repas prenait progressivement une apparence appétissante."
     ],
     "contenu": {
-      "medias": []
+      "medias": [
+        {
+          "id": "ch03-sc01",
+          "type": "spritesheet",
+          "cible": "#le-desastre .desastre-scene1",
+          "src": "./assets/images/ch-03/sc-01/sc1_0000.webp",
+          "frames": [
+            "./assets/images/ch-03/sc-01/sc1_0000.webp",
+            "./assets/images/ch-03/sc-01/sc1_0001.webp",
+            "./assets/images/ch-03/sc-01/sc1_0002.webp",
+            "./assets/images/ch-03/sc-01/sc1_0003.webp",
+            "./assets/images/ch-03/sc-01/sc1_0004.webp",
+            "./assets/images/ch-03/sc-01/sc1_0005.webp",
+            "./assets/images/ch-03/sc-01/sc1_0006.webp",
+            "./assets/images/ch-03/sc-01/sc1_0007.webp",
+            "./assets/images/ch-03/sc-01/sc1_0008.webp",
+            "./assets/images/ch-03/sc-01/sc1_0009.webp",
+            "./assets/images/ch-03/sc-01/sc1_0010.webp",
+            "./assets/images/ch-03/sc-01/sc1_0011.webp",
+            "./assets/images/ch-03/sc-01/sc1_0012.webp"
+          ]
+        },
+        {
+          "id": "ch03-sc02",
+          "type": "spritesheet",
+          "cible": "#le-desastre .desastre-scene2",
+          "src": "./assets/images/ch-03/sc-02/sc2_0000.webp",
+          "frames": [
+            "./assets/images/ch-03/sc-02/sc2_0000.webp",
+            "./assets/images/ch-03/sc-02/sc2_0001.webp",
+            "./assets/images/ch-03/sc-02/sc2_0002.webp",
+            "./assets/images/ch-03/sc-02/sc2_0003.webp",
+            "./assets/images/ch-03/sc-02/sc2_0004.webp",
+            "./assets/images/ch-03/sc-02/sc2_0005.webp",
+            "./assets/images/ch-03/sc-02/sc2_0006.webp",
+            "./assets/images/ch-03/sc-02/sc2_0007.webp",
+            "./assets/images/ch-03/sc-02/sc2_0008.webp",
+            "./assets/images/ch-03/sc-02/sc2_0009.webp",
+            "./assets/images/ch-03/sc-02/sc2_0010.webp",
+            "./assets/images/ch-03/sc-02/sc2_0011.webp",
+            "./assets/images/ch-03/sc-02/sc2_0012.webp"
+          ]
+        },
+        {
+          "id": "ch03-sc03",
+          "type": "spritesheet",
+          "cible": "#le-desastre .desastre-scene3",
+          "src": "./assets/images/ch-03/sc-03/sc3_0000.webp",
+          "frames": [
+            "./assets/images/ch-03/sc-03/sc3_0000.webp",
+            "./assets/images/ch-03/sc-03/sc3_0001.webp",
+            "./assets/images/ch-03/sc-03/sc3_0002.webp",
+            "./assets/images/ch-03/sc-03/sc3_0003.webp",
+            "./assets/images/ch-03/sc-03/sc3_0004.webp",
+            "./assets/images/ch-03/sc-03/sc3_0005.webp",
+            "./assets/images/ch-03/sc-03/sc3_0006.webp",
+            "./assets/images/ch-03/sc-03/sc3_0007.webp",
+            "./assets/images/ch-03/sc-03/sc3_0008.webp",
+            "./assets/images/ch-03/sc-03/sc3_0009.webp",
+            "./assets/images/ch-03/sc-03/sc3_0010.webp",
+            "./assets/images/ch-03/sc-03/sc3_0011.webp",
+            "./assets/images/ch-03/sc-03/sc3_0012.webp"
+          ]
+        }
+      ]
     }
   },
   {

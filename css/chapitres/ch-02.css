@@ -459,20 +459,17 @@
     width: min(100%, 960px);
     aspect-ratio: 16 / 9;
     margin: 0 auto;
-    background-image: url("../../assets/images/ch-02/sc-03/sc3_0000.png");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
     z-index: 1;
 }
 
-#la-preparation .scene4-chat {
-    background-image: url("../../assets/images/ch-02/sc-04/sc4_0000.png");
+/*#la-preparation .scene4-chat {
 }
 
 #la-preparation .scene5-traces {
-    background-image: url("../../assets/images/ch-02/sc-05/sc5_0000.png");
-}
+}*/
 
 #la-preparation .scene3-cuisson.spritesheet-charge,
 #la-preparation .scene4-chat.spritesheet-charge,
@@ -592,10 +589,10 @@
     #la-preparation p {
         position: relative;
         top: 0;
-        width: 100%;
+        width: 85%;
         min-width: 0;
         max-width: 100%;
-        margin: 0;
+        margin: 0 auto;
         padding: 0;
         font-size: 17px;
         line-height: 1.55;
@@ -626,9 +623,9 @@
 
     #la-preparation .preparation-texte #p2,
     #la-preparation .preparation-layout--scene2 #p3 {
-        width: 100%;
+        width: 85%;
         max-width: 100%;
-        margin: 0;
+        margin: 0 auto;
         padding: 0;
     }
 
