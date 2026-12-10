@@ -204,10 +204,6 @@ body {
     text-align: center; text-align-last: center;
     overflow-wrap: break-word;
   }
-  #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p, #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p * {
-    opacity: 1 !important; visibility: visible !important;
-    transform: none !important;
-  }
   #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) p .line { text-align: center; }
   #recit :is(#le-grand-repas, #la-decouverte, #mmm-pizza) .scene-sarah {
     position: relative;
