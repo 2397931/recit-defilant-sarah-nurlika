@@ -1,5 +1,7 @@
 // Chapitre 6 — Sarah : les paragraphes arrivent en douceur au défilement.
 export function animate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const paragraphes = gsap.utils.toArray("#mmm-pizza p");
 
   paragraphes.forEach((paragraphe, index) => {

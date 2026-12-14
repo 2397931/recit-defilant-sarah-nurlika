@@ -1,5 +1,7 @@
 // Chapitre 5 — Sarah : le texte se révèle ligne par ligne au défilement.
 export function animate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const paragraphes = gsap.utils.toArray("#la-decouverte p");
 
   paragraphes.forEach((paragraphe) => {

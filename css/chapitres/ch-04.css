@@ -244,3 +244,17 @@
     object-fit: contain;
   }
 }
+
+/* Mouvement réduit : chapitres 4 à 6. */
+@media (prefers-reduced-motion: reduce) {
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza),
+  :is(#le-grand-repas, #la-decouverte, #mmm-pizza) * {
+    animation: none !important;
+    transition: none !important;
+  }
+  #le-grand-repas .ew-ch04, #le-grand-repas .assiette-ch04 {
+    opacity: 1; visibility: visible;
+  }
+  #mmm-pizza .livre-ch06 { opacity: 0; visibility: hidden; }
+  #mmm-pizza .livre-ch06:last-child { opacity: 1; visibility: visible; }
+}

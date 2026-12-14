@@ -1,5 +1,7 @@
 // Chapitre 4 — Sarah : les paragraphes apparaissent au défilement.
 export function animate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const paragraphes = gsap.utils.toArray("#le-grand-repas p");
 
   paragraphes.forEach((paragraphe, index) => {
