@@ -344,4 +344,14 @@
     #le-desastre #p4 {
         grid-row: 8;
     }
+
+    /* Conservation du placement et de l'alignement sur mobile. */
+    #le-desastre > * {
+        grid-column: 1 / -1;
+    }
+    #le-desastre > p:empty { display: none; }
+    #le-desastre p :is(.line, .ligne-justifiee, .ligne-finale) {
+        text-align: center;
+        text-align-last: center;
+    }
 }
