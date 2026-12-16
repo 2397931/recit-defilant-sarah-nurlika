@@ -54,12 +54,12 @@
 }
 
 /* Images initiales des scènes avant le chargement des spritesheets. */
-#le-desastre .desastre-scene1 {}
+/*#le-desastre .desastre-scene1 {}
 
 #le-desastre .desastre-scene2 {}
 
 #le-desastre .desastre-scene3 {}
-
+*/
 #le-desastre .desastre-sprite.spritesheet-charge {
     background-size: 400% 400%;
     animation: desastre-frames 1.3s steps(1, end) infinite;
