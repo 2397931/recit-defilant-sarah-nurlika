@@ -41,3 +41,10 @@
 3. Qu'est-ce que j'ai appris que je ne savais pas avant? Comment faire des spritesheets et des parallaxes. Faire une barre de progression en utilisant vue.js.
 4. Quelle est ma prochaine étape concrète? Terminer la création de mes médias. Commencer à arranger la structure de mon code.
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris? J'ai demander à l'IA pourquoi ma barre de progression ne voulais pas fonctionner avec la structure de vue.js que j'ai utiliser en classe et il a ajouter un peu plus de chose pour que le tout fonctionne tout en gardant la structure vue en classe.
+
+# Bilan Final
+
+1. Mon plus grand défi dans ce projet, et comment je l'ai surmonté : Arriver à terminer la création de tous mes médias à temps et à faire des choix avec lesquels je devrais garder.
+2. Ma plus grande fierté personnelle (un chapitre, une animation, un bout de code), et pourquoi : Je dirais que ma plus grande fierté personnelle est mes médias puisque c'était la première fois que j'ai commencé à utiliser une tablette pour dessiner. J'ai du apprendre et à me familiariser rapidement avec Krita pour arriver à tout faire.
+3. Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement : Ce qui a bien marché, c'est qu'on a bien réparti les tâches et que chacune a pu avancer sur sa partie du récit. Si c'était à refaire, j'aimerais qu'on se fixe des objectifs chaque semaine pour mieux gérer notre temps et éviter d'avoir trop de choses à terminer à la dernière minute.
+4. Ce que j'ai appris dans ce projet et que je vais réutiliser : J'ai appris à faire plusieurs types d'animations avec GSAP et ScrollTrigger, comme les parallaxes, les spritesheets et les animations de texte. J'aimerais surtout continuer à utiliser Krita et ma tablette graphique pour créer mes propres médias dans mes futurs projets.
