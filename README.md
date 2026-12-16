@@ -14,10 +14,10 @@ et Sarah Muller François.
 
 | Élément | Chapitre | Fichier et ligne | Qui |
 |---|---|---|---|
-| La dataviz et l'appel à l'API | | | Sarah |
+| La dataviz et l'appel à l'API | 2 | ch-2 (40)| Sarah |
 | L'extension GSAP | 1-6 | main.js (12) et index.html (241-242)  | Nurlika |
 | Le moment surprenant | | | |
-| Le navigateur de chapitres (Vue) | 1-6 | | Sarah |
+| Le navigateur de chapitres (Vue) | 1-6 | Navigation.js| Sarah |
 | La barre de progression (Vue) | 1-6 | progression.js | Nurlika |
 | Le panneau de l'équipe (Vue, équipe de 3) | | | |
 | Le média animable de chacun | 1-3 / 4-6 | ch-01-03.js / ch-04-6.js | Nurlika et Sarah|
