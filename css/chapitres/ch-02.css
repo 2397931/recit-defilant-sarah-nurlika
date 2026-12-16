@@ -849,4 +849,23 @@
     #la-preparation .scene5-traces {
         grid-row: 9;
     }
+
+    /* Conservation du placement et de l'alignement sur mobile. */
+    #la-preparation > * {
+        grid-column: 1 / -1;
+    }
+    #la-preparation .preparation-layout > * {
+        grid-column: 1 / -1;
+    }
+    #la-preparation .preparation-texte { grid-row: 1; }
+    #la-preparation :is(.scene-parallax, .scene-parallax-frames) { grid-row: 2; }
+    #la-preparation .preparation-texte #p2,
+    #la-preparation .preparation-layout--scene2 #p3 {
+        text-align: center;
+        text-align-last: center;
+    }
+    #la-preparation p :is(.line, .ligne-justifiee, .ligne-finale) {
+        text-align: center;
+        text-align-last: center;
+    }
 }
