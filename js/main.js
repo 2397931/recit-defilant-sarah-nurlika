@@ -83,6 +83,8 @@ async function chargerContenu() {
 
 // Précharger les images d'une scène avant de lancer sa lecture.
 function animerCalquesSarah() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   document.querySelectorAll(".scene-sarah").forEach(scene => {
     const calques = Array.from(scene.querySelectorAll("img[data-frames]"));
     if (!calques.length) return;
@@ -166,6 +168,8 @@ function animerTitres() {
     "#le-grand-repas h2, #la-decouverte h2, #mmm-pizza h2"
   );
   titresChapitres.forEach(titre => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        titre.closest("#le-grand-repas, #la-decouverte, #mmm-pizza")) return;
     const split = new SplitText(titre, { type: "chars", charsClass: "titre-lettre" });
     gsap.fromTo(split.chars,
       { opacity: 0, y: 40, rotationX: -90 },
