@@ -130,16 +130,16 @@ Je n'ai pas encore utiliser l’IA.
 
 ## Bilan Final
 
-**1. Mon plus grand défi dans ce projet, et comment je l'ai surmonté : Mon plus grand défi était d'arriver à terminer la création de tous mes médias à temps. Pour y arriver, j'ai dû faire des choix sur les médias que je voulais garder et prioriser les plus importants.
+**1. Mon plus grand défi dans ce projet, et comment je l'ai surmonté :** Mon plus grand défi était d'arriver à terminer la création de tous mes médias à temps. Pour y arriver, j'ai dû faire des choix sur les médias que je voulais garder et prioriser les plus importants.
 
-**2. Ma plus grande fierté personnelle (un chapitre, une animation, un bout de code), et pourquoi : Ma plus grande fierté personnelle est la création de mes médias, surtout ceux de la scène 1 du chapitre 4, puisque leur
+**2. Ma plus grande fierté personnelle (un chapitre, une animation, un bout de code), et pourquoi :** Ma plus grande fierté personnelle est la création de mes médias, surtout ceux de la scène 1 du chapitre 4, puisque leur
 
 création et leur animation m'ont pris beaucoup de temps. Je suis contente du résultat final.
 
-**3. Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement : Ce qui a bien marché dans notre collaboration, c'est qu'on pouvait compter l'une sur l'autre pour accomplir les 
+**3. Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement :** Ce qui a bien marché dans notre collaboration, c'est qu'on pouvait compter l'une sur l'autre pour accomplir les 
 
 tâches nécessaires à chaque remise en équipe. Si c'était à refaire, je ne créerais pas tous mes médias moi-même afin de pouvoir me concentrer davantage sur les exercices donnés en classe.
 
-**4. Ce que j'ai appris dans ce projet et que je vais réutiliser : J'ai appris à faire différents types d'animations avec GSAP et ScrollTrigger, comme les effets de parallaxe, les animations de texte et les 
+**4. Ce que j'ai appris dans ce projet et que je vais réutiliser :** J'ai appris à faire différents types d'animations avec GSAP et ScrollTrigger, comme les effets de parallaxe, les animations de texte et les 
 
 spritesheets. Je vais sûrement continuer à utiliser des effets de parallaxe dans mes futurs sites web.
