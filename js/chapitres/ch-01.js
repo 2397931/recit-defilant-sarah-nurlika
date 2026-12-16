@@ -94,7 +94,7 @@ export function animate() {
       });
 
       /* Limitation des déplacements sur les grands écrans pour garder chaque élément dans sa colonne. */
-      const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : window.matchMedia("(min-width: 1920px)").matches ? Math.sign(valeur) * 24 : valeur;
+      const distance = valeur => window.matchMedia("(max-width: 800px)").matches ? 0 : Math.sign(valeur) * Math.min(24, window.innerWidth * 0.0125);
 
       /* Déplacer le paragraphe entier dans le sens opposé à son image. */
       animationTexte.to(paragraphe, {
