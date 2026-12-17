@@ -28,18 +28,30 @@ async function chargerIngredients() {
         console.log("Farine :", farine.grams_per_us_cup, "g/tasse");
         console.log("Huile d'olive :", huile.grams_per_us_tablespoon, "g/cuillère à soupe");
         console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
+
+        // Affichage des données sur le site
+        document.querySelector("#quantite-farine").textContent =
+            farine.grams_per_us_cup + " g";
+        document.querySelector("#quantite-huile").textContent =
+            huile.grams_per_us_tablespoon + " g";
     } catch (erreur) {
         console.error("Erreur API :", erreur);
         console.log("Données hors ligne");
         console.log("Farine :", 120, "g/tasse");
         console.log("Huile d'olive :", 13.5, "g/cuillère à soupe");
         console.log("Source : https://exactcup.github.io/ (CC BY 4.0)");
+
+        // Données hors ligne
+        document.querySelector("#quantite-farine").textContent = "120 g";
+        document.querySelector("#quantite-huile").textContent = "13,5 g";
+        document.querySelector("#source-ingredients").textContent =
+            "Source : ExactCup — Données hors ligne";
     }
 }
 
-/* Déclenchement de la requête API à proximité du paragraphe. */
+/* Déclenchement de la requête API à proximité de la scène 2. */
 export function obtenirIngredients() {
-    const scene = document.querySelector("#la-preparation #p2");
+    const scene = document.querySelector("#la-preparation .preparation-layout--scene2");
     if (!scene) return;
 
     const observateur = new IntersectionObserver((entries) => {
